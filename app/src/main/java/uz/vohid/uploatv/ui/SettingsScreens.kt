@@ -1459,6 +1459,7 @@ private fun SettingsPage(
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun SectionLabel(text: String) {
     val focused = SettingsFocus.section == text

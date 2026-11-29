@@ -1,5 +1,8 @@
 package uz.vohid.uploatv.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+
 /** Sozlamalar ichidagi qidiruv natijasi: bosilganda tegishli sahifa ochiladi. */
 data class SettingsEntry(
     val title: String,
