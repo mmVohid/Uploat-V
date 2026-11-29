@@ -94,7 +94,7 @@ fun friendlyError(e: Throwable): String {
         ?.trim()
         ?.take(140)
         ?.ifBlank { null }
-        ?: "Yuklab bo'lmadi"
+        ?: if (msg.isBlank()) "Yuklab bo'lmadi (${e.javaClass.simpleName})" else "Yuklab bo'lmadi"
 }
 
 /** Saqlangan texnik xato matniga qarab, xato yonida ko'rsatiladigan harakat. */
@@ -118,3 +118,18 @@ fun isLoginError(msg: String): Boolean {
 
 /** Texnik xato matni (nusxalash uchun): oxirgi qismi, qisqartirilgan. */
 fun rawError(e: Throwable): String = e.message.orEmpty().trim().takeLast(1500)
+
+/**
+ * Xato jurnali uchun to'liq hisobot: xabar + istisno turlari zanjiri + stack boshi.
+ * yt-dlp'ning o'z xabari (stderr) o'zi yetarli bo'lgani uchun unga qo'shimcha yozilmaydi.
+ */
+fun errorReport(e: Throwable): String {
+    val base = rawError(e)
+    if (e.javaClass.name.endsWith("YoutubeDLException") && e.cause == null && base.isNotBlank()) return base
+    val chain = generateSequence(e) { t -> t.cause?.takeIf { it !== t } }.take(4).toList()
+    val kinds = chain.joinToString(" ← ") { t ->
+        t.javaClass.name + t.message?.trim()?.takeIf { it.isNotEmpty() }?.let { ": ${it.take(120)}" }.orEmpty()
+    }
+    val frames = chain.last().stackTrace.take(4).joinToString("\n") { "  at $it" }
+    return (base + "\n[" + kinds + "]" + if (frames.isNotEmpty()) "\n$frames" else "").trim()
+}

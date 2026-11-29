@@ -80,3 +80,16 @@ class FormatTest {
         assertEquals(1500, rawError(RuntimeException("a".repeat(5000))).length)
     }
 }
+
+class ErrorReportTest {
+    @org.junit.Test fun reportKeepsMessageAndAddsChain() {
+        val e = RuntimeException("tashqi", IllegalStateException())
+        val r = uz.vohid.uploatv.download.errorReport(e)
+        org.junit.Assert.assertTrue(r.startsWith("tashqi"))
+        org.junit.Assert.assertTrue("java.lang.IllegalStateException" in r)
+    }
+
+    @org.junit.Test fun blankMessageGetsClassInFriendlyText() {
+        org.junit.Assert.assertEquals("Yuklab bo'lmadi (IllegalStateException)", uz.vohid.uploatv.download.friendlyError(IllegalStateException()))
+    }
+}
