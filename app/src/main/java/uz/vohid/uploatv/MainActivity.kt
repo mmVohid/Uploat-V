@@ -12,7 +12,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.core.content.ContextCompat
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -91,7 +91,7 @@ import uz.vohid.uploatv.ui.theme.UploatTheme
 
 private const val HOME = "home"
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
 
     private var sharedUrl by mutableStateOf<String?>(null)
 
@@ -113,6 +113,12 @@ class MainActivity : ComponentActivity() {
     }
 
     // Android 11 va undan eski: ijro paytida ilovadan chiqilsa, video ekran ustiga o'tadi (12+ da avtomatik)
+    override fun onStop() {
+        // Ilova fonga ketsa, Yuklashlar qulfi qayta yopiladi
+        uz.vohid.uploatv.ui.AppLock.relock()
+        super.onStop()
+    }
+
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         if (PlayerPip.active && PlayerPip.playing && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
@@ -292,23 +298,28 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             composable("downloads/{type}") { entry ->
                 val format = runCatching { uz.vohid.uploatv.data.MediaFormat.valueOf(entry.arguments?.getString("type").orEmpty()) }
                     .getOrDefault(uz.vohid.uploatv.data.MediaFormat.MP4)
-                DownloadsScreen(
-                    format = format,
-                    snackbar = snackbar,
-                    onErrorAction = { action, id ->
-                        when (action) {
-                            ErrorAction.OPEN_COOKIES -> nav.navigate(SettingsRoutes.COOKIES)
-                            ErrorAction.UPDATE_ENGINE -> nav.navigate(SettingsRoutes.ENGINE)
-                            ErrorAction.BEST_QUALITY -> DownloadManager.retry(id, uz.vohid.uploatv.data.Quality.BEST)
-                            ErrorAction.NONE -> Unit
-                        }
-                    },
-                    onPlay = { id ->
-                        val isMusic = DownloadManager.items.value.firstOrNull { it.id == id }?.format == uz.vohid.uploatv.data.MediaFormat.MP3
-                        nav.navigate(if (isMusic) "music/$id" else "player/$id")
-                    },
+                uz.vohid.uploatv.ui.LockGate(
+                    enabled = settingsVm.settings.collectAsStateWithLifecycle().value.lockDownloads,
                     onBack = { nav.popBackStack() },
-                )
+                ) {
+                    DownloadsScreen(
+                        format = format,
+                        snackbar = snackbar,
+                        onErrorAction = { action, id ->
+                            when (action) {
+                                ErrorAction.OPEN_COOKIES -> nav.navigate(SettingsRoutes.COOKIES)
+                                ErrorAction.UPDATE_ENGINE -> nav.navigate(SettingsRoutes.ENGINE)
+                                ErrorAction.BEST_QUALITY -> DownloadManager.retry(id, uz.vohid.uploatv.data.Quality.BEST)
+                                ErrorAction.NONE -> Unit
+                            }
+                        },
+                        onPlay = { id ->
+                            val isMusic = DownloadManager.items.value.firstOrNull { it.id == id }?.format == uz.vohid.uploatv.data.MediaFormat.MP3
+                            nav.navigate(if (isMusic) "music/$id" else "player/$id")
+                        },
+                        onBack = { nav.popBackStack() },
+                    )
+                }
             }
             composable("music/{id}") { entry ->
                 uz.vohid.uploatv.ui.MusicPlayerScreen(id = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })

@@ -79,6 +79,11 @@ object Changelog {
                     "Og'ir yuklovchi dvigatel birinchi ekran chizilgach ishga tushadi, shuning uchun ochilish yengilroq",
                 ),
                 ChangeItem(
+                    Icons.Rounded.Shield,
+                    "Yuklashlarni qulflash",
+                    "Maxfiylik bo'limida yoqing: Video va Musiqa yuklashlari sahifasi barmoq izi yoki ekran qulfi bilan ochiladi",
+                ),
+                ChangeItem(
                     Icons.Rounded.Tune,
                     "Yuklashni pauza qilish",
                     "Yuklanayotgan faylni «Pauza» bilan to'xtating va keyin «Davom ettirish» bosing: yarim fayl saqlanadi, noldan boshlanmaydi",

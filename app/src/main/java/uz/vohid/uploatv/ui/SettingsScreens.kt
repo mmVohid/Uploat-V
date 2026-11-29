@@ -80,6 +80,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Campaign
@@ -1978,6 +1979,31 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
                 onChange = vm::setIncognito,
             )
         }
+
+        SectionLabel("Qulf")
+        val lockContext = LocalContext.current
+        val lockAvailable = remember { AppLock.available(lockContext) }
+        SettingsCard {
+            SwitchRow(
+                icon = Icons.Rounded.Lock,
+                title = "Yuklashlarni qulflash",
+                subtitle = if (lockAvailable) {
+                    "Video va Musiqa yuklashlari sahifasi barmoq izi yoki ekran qulfi bilan ochiladi"
+                } else {
+                    "Telefonda ekran qulfi (PIN, grafik kalit yoki barmoq izi) o'rnatilmagan"
+                },
+                checked = settings.lockDownloads && lockAvailable,
+                onChange = { on ->
+                    if (!lockAvailable) return@SwitchRow
+                    // Yoqishdan oldin tasdiqlanadi, shunda o'zingiz qulfdan chiqib qolmaysiz
+                    AppLock.authenticate(lockContext, if (on) "Qulfni yoqish" else "Qulfni o'chirish") {
+                        vm.setLockDownloads(on)
+                        if (on) AppLock.unlock()
+                    }
+                },
+            )
+        }
+        Caption("Ilova fonga ketsa, qulf qayta yopiladi. Bosh ekrandagi faol yuklashlar ro'yxati qulflanmaydi.")
 
         SectionLabel("Tarix")
         SettingsCard {

@@ -58,6 +58,7 @@ class SettingsRepository(private val context: Context) {
         val PLAYER_REPEAT = intPreferencesKey("player_repeat")
         val PLAYER_SHUFFLE = booleanPreferencesKey("player_shuffle")
         val EXTRA_ARGS = stringPreferencesKey("extra_args")
+        val LOCK_DOWNLOADS = booleanPreferencesKey("lock_downloads")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -108,6 +109,7 @@ class SettingsRepository(private val context: Context) {
             playerRepeat = (p[Keys.PLAYER_REPEAT] ?: 0).coerceIn(0, 2),
             playerShuffle = p[Keys.PLAYER_SHUFFLE] ?: false,
             extraArgs = p[Keys.EXTRA_ARGS] ?: "",
+            lockDownloads = p[Keys.LOCK_DOWNLOADS] ?: false,
         )
     }
 
@@ -170,6 +172,7 @@ class SettingsRepository(private val context: Context) {
         }
         keys.forEach { p.remove(it) }
     }
+    suspend fun setLockDownloads(on: Boolean) = context.dataStore.edit { it[Keys.LOCK_DOWNLOADS] = on }
     suspend fun setExtraArgs(v: String) = context.dataStore.edit { it[Keys.EXTRA_ARGS] = v.trim().take(500) }
     suspend fun setClipShortcut(on: Boolean) = context.dataStore.edit { it[Keys.CLIP_SHORTCUT] = on }
     suspend fun setAutoCookies(on: Boolean) = context.dataStore.edit { it[Keys.AUTO_COOKIES] = on }

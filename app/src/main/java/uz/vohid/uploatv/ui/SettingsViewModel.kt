@@ -61,6 +61,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setAccent(a: uz.vohid.uploatv.data.AccentColor) = viewModelScope.launch { repo.setAccent(a) }
+    fun setLockDownloads(on: Boolean) = viewModelScope.launch { repo.setLockDownloads(on) }
     fun setExtraArgs(v: String) = viewModelScope.launch { repo.setExtraArgs(v) }
     fun resetPage(page: String) = viewModelScope.launch { repo.resetPage(page) }
     fun setAmoled(on: Boolean) = viewModelScope.launch { repo.setAmoled(on) }

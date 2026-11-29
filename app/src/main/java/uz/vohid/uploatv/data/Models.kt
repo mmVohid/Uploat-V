@@ -160,6 +160,8 @@ data class AppSettings(
     val playerShuffle: Boolean = false,
     /** Foydalanuvchi yozgan qo'shimcha yt-dlp argumentlari (ilg'or sozlama). */
     val extraArgs: String = "",
+    /** Yuklashlar sahifalari ochilganda barmoq izi / ekran qulfi so'raladi. */
+    val lockDownloads: Boolean = false,
 )
 
 /** Standart qiymatdan farq qiladigan sozlamalar sahifalari: "video", "network", "links", "comfort", "music", "player", "appearance", "engine". */

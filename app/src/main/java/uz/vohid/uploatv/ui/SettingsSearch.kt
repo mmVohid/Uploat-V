@@ -40,6 +40,7 @@ object SettingsIndex {
         SettingsEntry("Keshni tozalash", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "kesh xotira tozalash vaqtinchalik", section = "Kesh"),
         SettingsEntry("Inkognito rejimi", "Maxfiylik", SettingsRoutes.PRIVACY, "inkognito maxfiy tarix"),
         SettingsEntry("Tarixni saqlash muddati", "Maxfiylik", SettingsRoutes.PRIVACY, "tarix muddat o'chirish", section = "Tarix"),
+        SettingsEntry("Yuklashlarni qulflash", "Maxfiylik", SettingsRoutes.PRIVACY, "qulf pin barmoq izi parol biometrik himoya", section = "Qulf"),
         SettingsEntry("Cookies va akkauntlar", "Maxfiylik › Cookies", SettingsRoutes.COOKIES, "cookies kuki akkaunt kirish login yosh cheklov"),
         SettingsEntry("Mavzu: yorug' yoki qorong'i", "Tashqi ko'rinish", SettingsRoutes.APPEARANCE, "mavzu tema qorong'i yorug' dark"),
         SettingsEntry("Aksent rangi", "Tashqi ko'rinish", SettingsRoutes.APPEARANCE, "rang aksent ko'k yashil", section = "Aksent rangi"),
