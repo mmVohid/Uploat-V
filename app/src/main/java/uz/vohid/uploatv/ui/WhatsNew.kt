@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -345,21 +346,13 @@ private fun Modifier.softReveal(index: Int): Modifier {
 fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { onSeen() }
     val scheme = MaterialTheme.colorScheme
-    // Faqat ✕ yoki «Tushunarli» yopadi: pastga surish va tashqariga bosish o'chirilgan.
-    // Orqaga tugmasi tizim qoidasi bo'yicha oynani yopadi.
-    ModalBottomSheet(
-        onDismissRequest = {},
-        sheetState = rememberModalBottomSheetState(
-            skipPartiallyExpanded = true,
-            confirmValueChange = { it != androidx.compose.material3.SheetValue.Hidden },
-        ),
-        properties = androidx.compose.material3.ModalBottomSheetProperties(shouldDismissOnBackPress = false),
-        containerColor = scheme.surface,
-        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-        dragHandle = null,
+    // To'liq ekranli oyna: pastga surib bo'lmaydi. ✕, «Tushunarli» yoki orqaga tugmasi yopadi.
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onDismiss,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-        androidx.activity.compose.BackHandler(onBack = onDismiss)
-        Column(Modifier.fillMaxWidth()) {
+      androidx.compose.material3.Surface(modifier = Modifier.fillMaxSize(), color = scheme.surface) {
+        Column(Modifier.fillMaxSize()) {
             // Yumshoq rangli sarlavha
             Box(
                 Modifier
@@ -404,7 +397,7 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
             }
 
             LazyColumn(
-                modifier = Modifier.weight(1f, fill = false),
+                modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -425,6 +418,7 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
                 Text("Tushunarli", style = MaterialTheme.typography.titleMedium)
             }
         }
+      }
     }
 }
 
