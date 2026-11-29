@@ -570,13 +570,16 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                         shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, 2),
                         icon = {},
                     ) {
-                        Icon(
-                            if (f == uz.vohid.uploatv.data.MediaFormat.MP3) Icons.Rounded.MusicNote else Icons.Rounded.Movie,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(label, maxLines = 1)
+                        // Ikona va yozuv bitta qatorda: aks holda ustma-ust tushadi
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                if (f == uz.vohid.uploatv.data.MediaFormat.MP3) Icons.Rounded.MusicNote else Icons.Rounded.Movie,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(label, maxLines = 1)
+                        }
                     }
                 }
             }
