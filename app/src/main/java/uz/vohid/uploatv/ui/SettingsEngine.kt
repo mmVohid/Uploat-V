@@ -219,7 +219,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
             )
             RowDivider()
         }
-        SectionLabel("Yangilanish kanali")
+        CollapsibleSection("Yangilanish kanali", summary = settings.ytdlpChannel.label, startExpanded = false) {
         SettingsCard {
             uz.vohid.uploatv.data.EngineChannel.entries.forEachIndexed { i, c ->
                 if (i > 0) RowDivider()
@@ -251,9 +251,10 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 }
             }
         }
+        }
         Caption("Kanalni almashtirgandan keyin tepadagi «Yangilash» ni bosing. Sayt o'zgarib video yuklanmay qolsa, avval yuklovchini (yt-dlp) yangilang")
 
-        SectionLabel("Qo'shimcha argumentlar")
+        CollapsibleSection("Qo'shimcha argumentlar", startExpanded = false) {
         SettingsCard {
             var text by remember { mutableStateOf(settings.extraArgs) }
             LaunchedEffect(settings.extraArgs) { text = settings.extraArgs }
@@ -281,9 +282,10 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 ) { Text("Saqlash") }
             }
         }
-        Caption("Ilg'or foydalanuvchilar uchun. Noto'g'ri argument yuklashlarni buzishi mumkin: shunda ↺ bilan tozalang. Chiqish yo'li (-o), cookies, --exec va playlist argumentlari taqiqlangan.")
+        }
+        Caption("Faqat mutaxassislar uchun: yt-dlp'ga qo'shimcha buyruq yozish. Noto'g'ri yozilsa yuklash buziladi, shunda ↺ bilan tozalang.")
 
-        SectionLabel("Jonli log")
+        CollapsibleSection("Jonli log", startExpanded = false) {
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Code,
@@ -291,6 +293,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 subtitle = "Yuklash paytida dvigatel yozgan qatorlar",
                 onClick = onOpenLog,
             )
+        }
         }
     }
 }

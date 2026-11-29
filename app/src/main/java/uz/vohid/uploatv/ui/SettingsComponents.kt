@@ -578,3 +578,50 @@ internal fun InfoRow(title: String, value: String) {
 
 
 // ======================= Cookies =======================
+
+
+/**
+ * Yig'iladigan bo'lim: sarlavha bosilsa ochiladi/yopiladi, yopiq paytda qisqa holat (summary) ko'rinadi.
+ * Qidiruvdan shu bo'limga o'tilsa, o'zi ochiladi.
+ */
+@Composable
+internal fun CollapsibleSection(
+    title: String,
+    summary: String? = null,
+    startExpanded: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable(title) { mutableStateOf(startExpanded) }
+    val focused = SettingsFocus.section == title
+    LaunchedEffect(focused) { if (focused) expanded = true }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(role = Role.Button, onClickLabel = if (expanded) "Yig'ish" else "Ochish") { expanded = !expanded },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.weight(1f)) { SectionLabel(title) }
+            if (!expanded && summary != null) {
+                Text(
+                    summary,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    modifier = Modifier.padding(end = 4.dp),
+                )
+            }
+            Icon(
+                if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(end = 4.dp),
+            )
+        }
+        androidx.compose.animation.AnimatedVisibility(visible = expanded) {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
+        }
+    }
+}

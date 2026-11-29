@@ -228,15 +228,16 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             )
         }
 
-        SectionLabel("Tovush")
+        CollapsibleSection("Tovush", startExpanded = false) {
         SettingsCard {
             SoundRow("Tugash tovushi", settings.doneSound, uz.vohid.uploatv.notify.ResultChannels.KIND_DONE, vm::setDoneSound)
             RowDivider()
             SoundRow("Xato tovushi", settings.errorSound, uz.vohid.uploatv.notify.ResultChannels.KIND_ERROR, vm::setErrorSound)
         }
+        }
         Caption("Tizim ro'yxatidan melodiya tanlanadi. Jim soatlarda tovush chalinmaydi")
 
-        SectionLabel("Jim soatlar")
+        CollapsibleSection("Jim soatlar", summary = if (settings.quietEnabled) "${uz.vohid.uploatv.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.uploatv.notify.QuietHours.format(settings.quietEnd)}" else "O'chiq", startExpanded = false) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Bedtime,
@@ -256,8 +257,9 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 QuietTimeRow("Tugashi", settings.quietEnd, vm::setQuietEnd)
             }
         }
+        }
 
-        SectionLabel("Xabar ko'rinishi")
+        CollapsibleSection("Xabar ko'rinishi", startExpanded = false) {
         SettingsCard {
             SwitchRow(
                 title = "Hamma tugaganda bitta xabar",
@@ -281,11 +283,12 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             )
             RowDivider()
             SwitchRow(
-                title = "Holat qatori",
-                subtitle = "Jarayon xabarida tezlik va qolgan vaqt ko'rinadi",
+                title = "Tezlik va qolgan vaqt",
+                subtitle = "Yuklash xabarida tezlik va qolgan vaqt yoziladi",
                 checked = settings.notifyDetail,
                 onChange = vm::setNotifyDetail,
             )
+        }
         }
     }
 }

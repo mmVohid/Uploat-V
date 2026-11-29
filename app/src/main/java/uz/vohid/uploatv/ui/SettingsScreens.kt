@@ -307,6 +307,23 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )
         }
+        var confirmAll by remember { mutableStateOf(false) }
+        TextButton(
+            onClick = { confirmAll = true },
+            enabled = settings.changedPages().isNotEmpty(),
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Hamma sozlamalarni standartga qaytarish") }
+        if (confirmAll) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { confirmAll = false },
+                title = { Text("Hammasi standartga qaytarilsinmi?") },
+                text = { Text("Yuklash, pleer, tashqi ko'rinish va yuklovchi sozlamalari boshlang'ich holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.") },
+                confirmButton = {
+                    TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text("Qaytarish") }
+                },
+                dismissButton = { TextButton(onClick = { confirmAll = false }) { Text("Bekor qilish") } },
+            )
+        }
         }
     }
 }

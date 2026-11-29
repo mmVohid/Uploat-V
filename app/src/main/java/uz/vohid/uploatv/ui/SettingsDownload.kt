@@ -220,19 +220,20 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
 
-        SectionLabel("Qismni yuklash")
+        CollapsibleSection("Qismni yuklash", summary = if (settings.preciseCut) "Aniq" else "Tez", startExpanded = false) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.ContentCut,
                 title = "Aniq kesish",
                 subtitle = if (settings.preciseCut) {
-                    "Qism aniq kesiladi, lekin video qayta kodlanadi va ancha sekin bo'ladi"
+                    "Qism aniq kesiladi, lekin ancha sekin bo'ladi"
                 } else {
-                    "Tez: kesish joyi eng yaqin kalit kadrga tushadi va bir necha soniyaga farq qilishi mumkin"
+                    "Tez, lekin boshlanish va tugash joyi bir necha soniyaga farq qilishi mumkin"
                 },
                 checked = settings.preciseCut,
                 onChange = vm::setPreciseCut,
             )
+        }
         }
         }
         if (page == "network") {
@@ -267,7 +268,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
 
-        SectionLabel("Tezlik")
+        CollapsibleSection("Tezlik", summary = settings.speedLimit.label, startExpanded = false) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -327,9 +328,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Bolt)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Parcha oqimlari", style = MaterialTheme.typography.bodyLarge)
+                        Text("Tezlashtirish", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Bitta video bir vaqtda nechta parchada yuklanadi",
+                            "Video bir necha bo'lakda bir vaqtda tushadi: ko'p bo'lsa tezroq",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -347,7 +348,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 }
             }
         }
-        Caption("Tez internetda katta videolar tezroq tushadi. Juda yuqori qiymatda sayt so'rovlarni cheklashi (429/403) mumkin. Xato chiqsa, 4 ga qaytaring")
+        }
+        Caption("Tez internetda katta videolar tezroq tushadi. Juda ko'p qilsangiz, sayt vaqtincha to'sib qo'yishi mumkin. Xato chiqsa, 4 ga qaytaring")
         }
         if (page == "links") {
         SectionLabel("Ko'p havola")
@@ -373,7 +375,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         }
         Caption("Bir nechta havola birdan joylanganda (yoki nusxalanganda) qanday ishlashi")
 
-        SectionLabel("Playlist")
+        CollapsibleSection("Playlist", startExpanded = false) {
         SettingsCard {
             val appContext = LocalContext.current.applicationContext
             var archived by remember { mutableStateOf(uz.vohid.uploatv.download.PlaylistArchive.count(appContext)) }
@@ -388,8 +390,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
-                title = "Yodlangan videolarni tozalash",
-                subtitle = if (archived == 0) "Hozircha bo'sh" else "$archived ta video yodlangan",
+                title = "Yuklangan videolar ro'yxatini tozalash",
+                subtitle = if (archived == 0) "Hozircha bo'sh" else "$archived ta video ro'yxatda",
                 onClick = { if (archived > 0) confirmClear = true },
                 trailing = null,
             )
@@ -409,9 +411,10 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 )
             }
         }
+        }
         Caption("Playlistdagi videolar qaysi havola orqali kelganidan qat'i nazar, bir marta yuklangani yodda qoladi. Inkognito rejimida yodlanmaydi")
 
-        SectionLabel("Fayl nomi")
+        CollapsibleSection("Fayl nomi", summary = settings.fileNameTemplate.label, startExpanded = false) {
         SettingsCard {
             uz.vohid.uploatv.data.FileNameTemplate.entries.forEachIndexed { i, t ->
                 if (i > 0) RowDivider()
@@ -426,6 +429,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 RowDivider()
                 CustomNameEditor(settings.customFileName, vm::setCustomFileName)
             }
+        }
         }
         Caption("Playlistda nomlar takrorlanmasligi uchun oxiriga [id] qo'shiladi. O'zgarish keyingi yuklashlarga ta'sir qiladi")
         }
@@ -469,7 +473,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
 
         NotificationsSection(vm)
 
-        SectionLabel("Tugash signali")
+        CollapsibleSection("Tugash signali", summary = settings.doneVibration.label, startExpanded = false) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val modes = uz.vohid.uploatv.data.DoneVibration.entries
@@ -488,9 +492,10 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 }
             }
         }
+        }
         Caption("Hamma yuklashlar tugaganda telefon tebranadi. Tanlaganingizda namuna tebranadi")
 
-        SectionLabel("Xotira")
+        CollapsibleSection("Xotira", startExpanded = false) {
         SettingsCard {
             val storage by vm.storage.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { vm.refreshStorage() }
@@ -498,9 +503,10 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             RowDivider()
             InfoRow("Musiqa fayllari", storage.music?.let { formatBytes(it) } ?: "Hisoblanmoqda…")
         }
+        }
         Caption("Faqat tarixda turgan yuklashlar hisoblanadi. Katta fayllarni Yuklashlar sahifasida tanlab o'chirishingiz mumkin")
 
-        SectionLabel("Kesh")
+        CollapsibleSection("Kesh", startExpanded = false) {
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
@@ -523,6 +529,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     }
                 },
             )
+        }
         }
         }
     }

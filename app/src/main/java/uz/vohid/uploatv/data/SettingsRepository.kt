@@ -217,6 +217,11 @@ class SettingsRepository(private val context: Context) {
     suspend fun setPlayerSpeed(v: Float) = context.dataStore.edit { it[Keys.PLAYER_SPEED] = v.takeIf { s -> s in PLAYER_SPEEDS } ?: 1f }
     suspend fun setPlayerRepeat(v: Int) = context.dataStore.edit { it[Keys.PLAYER_REPEAT] = v.coerceIn(0, 2) }
     suspend fun setPlayerShuffle(on: Boolean) = context.dataStore.edit { it[Keys.PLAYER_SHUFFLE] = on }
+    /** Barcha sahifalarni standart holatga qaytaradi (papkalar, akkauntlar va maxfiylikka tegilmaydi). */
+    suspend fun resetAll() {
+        listOf("video", "network", "links", "comfort", "music", "player", "appearance", "engine").forEach { resetPage(it) }
+    }
+
     /** Sahifadagi sozlamalarni standart holatga qaytaradi (papkalar va akkauntlarga tegilmaydi). */
     suspend fun resetPage(page: String) = context.dataStore.edit { p ->
         val keys: List<androidx.datastore.preferences.core.Preferences.Key<*>> = when (page) {
