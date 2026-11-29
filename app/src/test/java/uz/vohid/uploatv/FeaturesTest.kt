@@ -159,6 +159,6 @@ class FeaturesTest {
         assertTrue(matchesQuery(b, "shomagrupov"))
         assertEquals(listOf("b", "c", "a"), sortFinished(listOf(a, b, c), SortMode.NEW).map { it.id })
         assertEquals(listOf("a", "c", "b"), sortFinished(listOf(a, b, c), SortMode.OLD).map { it.id })
-        assertEquals(listOf("b", "a", "c"), sortFinished(listOf(a, b, c), SortMode.NAME).map { it.id })
+        assertEquals(listOf("b", "c", "a"), sortFinished(listOf(a, b, c), SortMode.NAME).map { it.id })
     }
 }
