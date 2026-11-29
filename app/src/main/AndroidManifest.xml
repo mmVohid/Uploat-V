@@ -31,12 +31,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <!-- Ulashish menyusida "Ilovani ochish": alias bo'lgani uchun bosh ekrandagi ilova nomi o'zgarmaydi -->
+        <activity-alias
+            android:name=".OpenShareAlias"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Ilovani ochish"
+            android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <activity
             android:name=".quick.ClipboardDownloadActivity"
@@ -71,7 +80,23 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Tezkor yuklash"
+            android:label="Tezkor video yuklash"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".QuickShareAudioActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Tezkor musiqa yuklash"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">

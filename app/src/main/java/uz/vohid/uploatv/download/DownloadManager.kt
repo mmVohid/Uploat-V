@@ -162,7 +162,7 @@ object DownloadManager {
      * "Tezkor yuklash": havola ulashilganda ilova ochilmasdan, sozlamalardagi standart
      * tur/sifat bilan orqa fonda yuklashni boshlaydi.
      */
-    fun quickDownload(rawUrl: String) {
+    fun quickDownload(rawUrl: String, format: MediaFormat? = null) {
         val url = UrlCleaner.clean(rawUrl)
         val id = UUID.randomUUID().toString()
         scope.launch {
@@ -174,7 +174,7 @@ object DownloadManager {
                 thumbnail = null,
                 uploader = null,
                 quality = s.defaultQuality,
-                format = s.format,
+                format = format ?: s.format,
                 playlist = false,
                 incognito = s.incognito,
                 detail = "Ma'lumot olinmoqda…",
