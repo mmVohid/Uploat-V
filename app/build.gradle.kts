@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("androidx.baselineprofile")
 }
 
 android {
@@ -19,7 +20,8 @@ android {
         versionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "dev.$build"
 
         // yt-dlp + Python + ffmpeg juda og'ir, shu sabab faqat arm64 (deyarli barcha zamonaviy telefonlar)
-        ndk { abiFilters += listOf("arm64-v8a") }
+        // Baseline Profile emulyatorda (x86_64) olinadi: -Pabi=x86_64. Oddiy build'larda o'zgarmaydi.
+        ndk { abiFilters += listOf(providers.gradleProperty("abi").getOrElse("arm64-v8a")) }
     }
 
     // Doimiy imzo kaliti: CI uni GitHub Secrets'dan oladi (KEYSTORE_FILE, KEYSTORE_PASSWORD).
@@ -68,6 +70,7 @@ android {
 }
 
 dependencies {
+    baselineProfile(project(":baselineprofile"))
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")

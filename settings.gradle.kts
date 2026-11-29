@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Uploat-V"
 include(":app")
+include(":baselineprofile")
