@@ -270,7 +270,6 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
             skipPartiallyExpanded = true,
             confirmValueChange = { it != androidx.compose.material3.SheetValue.Hidden },
         ),
-        sheetGesturesEnabled = false,
         properties = androidx.compose.material3.ModalBottomSheetProperties(shouldDismissOnBackPress = false),
         containerColor = scheme.surface,
         shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
