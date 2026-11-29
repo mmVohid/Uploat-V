@@ -1500,7 +1500,7 @@ private fun openUrl(context: android.content.Context, url: String) {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SettingsPage(
+internal fun SettingsPage(
     title: String,
     onBack: () -> Unit,
     onReset: (() -> Unit)? = null,
@@ -1619,7 +1619,7 @@ private fun SectionLabel(text: String) {
 
 /** Karta ostidagi kichik tushuntirish matni. */
 @Composable
-private fun Caption(text: String) {
+internal fun Caption(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall,
@@ -1629,7 +1629,7 @@ private fun Caption(text: String) {
 }
 
 @Composable
-private fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
+internal fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(24.dp)),
         shape = RoundedCornerShape(24.dp),
@@ -1688,7 +1688,7 @@ private fun ChoiceRow(title: String, subtitle: String, selected: Boolean, onClic
 }
 
 @Composable
-private fun RowDivider() {
+internal fun RowDivider() {
     HorizontalDivider(
         modifier = Modifier.padding(start = 72.dp, end = 16.dp),
         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
