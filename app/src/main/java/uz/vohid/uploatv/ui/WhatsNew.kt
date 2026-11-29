@@ -75,6 +75,11 @@ object Changelog {
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Tune,
+                    "Sozlamalarda yangiliklar",
+                    "Qidiruvdan kerakli bo'limga o'tiladi va u ajratib ko'rsatiladi. Har sahifada «Standartga qaytarish» tugmasi, aniq kesish, xato xabarlari, band joy va Pleer sahifasi bor",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
                     "Musiqa pleeri",
                     "Alohida pleer: muqova, navbat, aralashtirish, takrorlash, tezlik va uyqu taymeri. Ilovadan chiqsangiz ham, ekran o'chsa ham chalinadi; pastdagi mini-pleer va bildirishnomadan boshqariladi",
                 ),

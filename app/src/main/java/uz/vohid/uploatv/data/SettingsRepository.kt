@@ -153,6 +153,20 @@ class SettingsRepository(private val context: Context) {
     suspend fun setPlayerSpeed(v: Float) = context.dataStore.edit { it[Keys.PLAYER_SPEED] = v.takeIf { s -> s in PLAYER_SPEEDS } ?: 1f }
     suspend fun setPlayerRepeat(v: Int) = context.dataStore.edit { it[Keys.PLAYER_REPEAT] = v.coerceIn(0, 2) }
     suspend fun setPlayerShuffle(on: Boolean) = context.dataStore.edit { it[Keys.PLAYER_SHUFFLE] = on }
+    /** Sahifadagi sozlamalarni standart holatga qaytaradi (papkalar va akkauntlarga tegilmaydi). */
+    suspend fun resetPage(page: String) = context.dataStore.edit { p ->
+        val keys: List<androidx.datastore.preferences.core.Preferences.Key<*>> = when (page) {
+            "video" -> listOf(Keys.QUALITY, Keys.PRECISE_CUT)
+            "network" -> listOf(Keys.NETWORK_MODE, Keys.MAX_PARALLEL, Keys.SPEED_LIMIT, Keys.FRAGMENT_THREADS)
+            "links" -> listOf(Keys.BULK_MODE, Keys.SKIP_DOWNLOADED, Keys.FILE_TEMPLATE)
+            "comfort" -> listOf(Keys.NOTIFY_DONE, Keys.NOTIFY_ERROR, Keys.CLIP_SHORTCUT, Keys.DONE_VIBRATION)
+            "music" -> listOf(Keys.MUSIC_QUALITY, Keys.MUSIC_COVER)
+            "player" -> listOf(Keys.PLAYER_SPEED, Keys.PLAYER_REPEAT, Keys.PLAYER_SHUFFLE)
+            "appearance" -> listOf(Keys.THEME, Keys.ACCENT, Keys.AMOLED)
+            else -> emptyList()
+        }
+        keys.forEach { p.remove(it) }
+    }
     suspend fun setClipShortcut(on: Boolean) = context.dataStore.edit { it[Keys.CLIP_SHORTCUT] = on }
     suspend fun setAutoCookies(on: Boolean) = context.dataStore.edit { it[Keys.AUTO_COOKIES] = on }
 

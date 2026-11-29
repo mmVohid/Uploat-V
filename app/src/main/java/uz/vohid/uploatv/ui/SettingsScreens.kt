@@ -107,6 +107,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -202,7 +203,10 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                             icon = searchIcon(e.route),
                             title = e.title,
                             subtitle = e.path,
-                            onClick = { onNavigate(e.route) },
+                            onClick = {
+                                SettingsFocus.section = e.section.takeIf { it.isNotBlank() }
+                                onNavigate(e.route)
+                            },
                         )
                     }
                 }
@@ -426,7 +430,7 @@ private fun NotificationsSection(vm: SettingsViewModel) {
 @Composable
 fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
-    SettingsPage(title = "Pleer", onBack = onBack) {
+    SettingsPage(title = "Pleer", onBack = onBack, onReset = { vm.resetPage("player") }) {
         SectionLabel("Standart tezlik")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -481,7 +485,7 @@ fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Tashqi ko'rinish", onBack = onBack) {
+    SettingsPage(title = "Tashqi ko'rinish", onBack = onBack, onReset = { vm.resetPage("appearance") }) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Rang mavzusi", style = MaterialTheme.typography.titleMedium)
@@ -724,7 +728,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
     val cache by vm.cache.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refreshCache() }
 
-    SettingsPage(title = downloadPageTitle(page), onBack = onBack) {
+    SettingsPage(title = downloadPageTitle(page), onBack = onBack, onReset = { vm.resetPage(page) }) {
         if (page == "video") {
         SectionLabel("Video")
         SettingsCard {
@@ -1148,7 +1152,7 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             vm.setMusicTree(uri.toString())
         }
     }
-    SettingsPage(title = "Musiqa", onBack = onBack) {
+    SettingsPage(title = "Musiqa", onBack = onBack, onReset = { vm.resetPage("music") }) {
         SectionLabel("Sifat")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -1373,8 +1377,28 @@ private fun openUrl(context: android.content.Context, url: String) {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SettingsPage(title: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+private fun SettingsPage(
+    title: String,
+    onBack: () -> Unit,
+    onReset: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    var confirmReset by remember { mutableStateOf(false) }
+    if (confirmReset && onReset != null) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmReset = false },
+            title = { Text("Standartga qaytarilsinmi?") },
+            text = { Text("Shu sahifadagi sozlamalar boshlang'ich holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    confirmReset = false
+                    onReset()
+                }) { Text("Qaytarish") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text("Bekor qilish") } },
+        )
+    }
     val side = adaptiveSidePadding()
 
     Scaffold(
@@ -1387,6 +1411,13 @@ private fun SettingsPage(title: String, onBack: () -> Unit, content: @Composable
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
+                    }
+                },
+                actions = {
+                    if (onReset != null) {
+                        IconButton(onClick = { confirmReset = true }) {
+                            Icon(Icons.Rounded.RestartAlt, contentDescription = "Standartga qaytarish")
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.largeTopAppBarColors(
@@ -1430,11 +1461,32 @@ private fun SettingsPage(title: String, onBack: () -> Unit, content: @Composable
 
 @Composable
 private fun SectionLabel(text: String) {
+    val focused = SettingsFocus.section == text
+    val bring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val bg by androidx.compose.animation.animateColorAsState(
+        if (focused) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+        animationSpec = androidx.compose.animation.core.tween(400),
+        label = "focusBg",
+    )
+    // Qidiruvdan kelganda: bo'limni ko'rinadigan joyga keltirib, qisqa vaqt ajratib ko'rsatadi
+    LaunchedEffect(focused) {
+        if (focused) {
+            kotlinx.coroutines.delay(350)
+            runCatching { bring.bringIntoView() }
+            kotlinx.coroutines.delay(1800)
+            if (SettingsFocus.section == text) SettingsFocus.section = null
+        }
+    }
     Text(
         text = text,
         style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 12.dp, top = 4.dp),
+        color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .padding(start = 4.dp, top = 4.dp)
+            .bringIntoViewRequester(bring)
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
 

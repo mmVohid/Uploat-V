@@ -1,45 +1,57 @@
 package uz.vohid.uploatv.ui
 
 /** Sozlamalar ichidagi qidiruv natijasi: bosilganda tegishli sahifa ochiladi. */
-data class SettingsEntry(val title: String, val path: String, val route: String, val keywords: String = "")
+data class SettingsEntry(
+    val title: String,
+    val path: String,
+    val route: String,
+    val keywords: String = "",
+    /** Sahifa ichidagi bo'lim sarlavhasi: qidiruvdan ochilganda shu joyga o'tkazilib, ajratib ko'rsatiladi. */
+    val section: String = "",
+)
+
+/** Qidiruvdan ochilgan sahifada qaysi bo'lim ajratib ko'rsatilishi (bir martalik). */
+object SettingsFocus {
+    var section by androidx.compose.runtime.mutableStateOf<String?>(null)
+}
 
 object SettingsIndex {
     val entries: List<SettingsEntry> = listOf(
-        SettingsEntry("Standart video sifati", "Yuklash › Video", SettingsRoutes.DL_VIDEO, "1080p 720p 480p 360p sifat video"),
-        SettingsEntry("Saqlash joyi (video)", "Yuklash › Video", SettingsRoutes.DL_VIDEO, "papka joy fayl saqlash"),
-        SettingsEntry("MP3 sifati", "Yuklash › Musiqa", SettingsRoutes.DL_MUSIC, "musiqa mp3 bitrate kbps 320 192 128 audio ovoz"),
-        SettingsEntry("Muqova rasmi", "Yuklash › Musiqa", SettingsRoutes.DL_MUSIC, "musiqa mp3 rasm cover muqova metadata nom ijrochi"),
-        SettingsEntry("Musiqa papkasi", "Yuklash › Musiqa", SettingsRoutes.DL_MUSIC, "musiqa mp3 papka joy saqlash"),
-        SettingsEntry("Tarmoq: Wi-Fi yoki mobil", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "wifi mobil internet tarmoq"),
-        SettingsEntry("Bir vaqtda yuklashlar soni", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "parallel navbat tezlik"),
-        SettingsEntry("Tezlik chegarasi", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "limit tezlik sekin"),
-        SettingsEntry("Parcha oqimlari", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "fragment oqim 4 8 16 tezlik"),
-        SettingsEntry("Ko'p havola rejimi", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "bulk bir nechta havola joylash"),
-        SettingsEntry("Playlist: yuklanganlarini o'tkazish", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "playlist arxiv yangi video takror"),
-        SettingsEntry("Yodlangan videolarni tozalash", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "playlist arxiv tozalash"),
-        SettingsEntry("Fayl nomi shabloni", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "nom shablon fayl"),
-        SettingsEntry("Batareya cheklovisiz ishlash", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "batareya optimallashtirish fon"),
-        SettingsEntry("Bildirishnomada «Buferdan yuklash»", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "bildirishnoma bufer tugma plitka"),
-        SettingsEntry("Bildirishnomalar", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "xabar bildirishnoma ruxsat"),
-        SettingsEntry("Tugash signali (tebranish)", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "vibratsiya tebranish signal"),
-        SettingsEntry("Keshni tozalash", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "kesh xotira tozalash vaqtinchalik"),
+        SettingsEntry("Standart video sifati", "Yuklash › Video", SettingsRoutes.DL_VIDEO, "1080p 720p 480p 360p sifat video", section = "Video"),
+        SettingsEntry("Saqlash joyi (video)", "Yuklash › Video", SettingsRoutes.DL_VIDEO, "papka joy fayl saqlash", section = "Video"),
+        SettingsEntry("MP3 sifati", "Yuklash › Musiqa", SettingsRoutes.DL_MUSIC, "musiqa mp3 bitrate kbps 320 192 128 audio ovoz", section = "Sifat"),
+        SettingsEntry("Muqova rasmi", "Yuklash › Musiqa", SettingsRoutes.DL_MUSIC, "musiqa mp3 rasm cover muqova metadata nom ijrochi", section = "Muqova va ma'lumot"),
+        SettingsEntry("Musiqa papkasi", "Yuklash › Musiqa", SettingsRoutes.DL_MUSIC, "musiqa mp3 papka joy saqlash", section = "Saqlash joyi"),
+        SettingsEntry("Tarmoq: Wi-Fi yoki mobil", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "wifi mobil internet tarmoq", section = "Tarmoq"),
+        SettingsEntry("Bir vaqtda yuklashlar soni", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "parallel navbat tezlik", section = "Tarmoq"),
+        SettingsEntry("Tezlik chegarasi", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "limit tezlik sekin", section = "Tezlik"),
+        SettingsEntry("Parcha oqimlari", "Yuklash › Tarmoq va tezlik", SettingsRoutes.DL_NETWORK, "fragment oqim 4 8 16 tezlik", section = "Tezlik"),
+        SettingsEntry("Ko'p havola rejimi", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "bulk bir nechta havola joylash", section = "Ko'p havola"),
+        SettingsEntry("Playlist: yuklanganlarini o'tkazish", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "playlist arxiv yangi video takror", section = "Playlist"),
+        SettingsEntry("Yodlangan videolarni tozalash", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "playlist arxiv tozalash", section = "Playlist"),
+        SettingsEntry("Fayl nomi shabloni", "Yuklash › Havolalar va fayl nomi", SettingsRoutes.DL_LINKS, "nom shablon fayl", section = "Fayl nomi"),
+        SettingsEntry("Batareya cheklovisiz ishlash", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "batareya optimallashtirish fon", section = "Qulaylik"),
+        SettingsEntry("Bildirishnomada «Buferdan yuklash»", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "bildirishnoma bufer tugma plitka", section = "Qulaylik"),
+        SettingsEntry("Bildirishnomalar", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "xabar bildirishnoma ruxsat", section = "Bildirishnomalar"),
+        SettingsEntry("Tugash signali (tebranish)", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "vibratsiya tebranish signal", section = "Tugash signali"),
+        SettingsEntry("Keshni tozalash", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "kesh xotira tozalash vaqtinchalik", section = "Kesh"),
         SettingsEntry("Inkognito rejimi", "Maxfiylik", SettingsRoutes.PRIVACY, "inkognito maxfiy tarix"),
-        SettingsEntry("Tarixni saqlash muddati", "Maxfiylik", SettingsRoutes.PRIVACY, "tarix muddat o'chirish"),
+        SettingsEntry("Tarixni saqlash muddati", "Maxfiylik", SettingsRoutes.PRIVACY, "tarix muddat o'chirish", section = "Tarix"),
         SettingsEntry("Cookies va akkauntlar", "Maxfiylik › Cookies", SettingsRoutes.COOKIES, "cookies kuki akkaunt kirish login yosh cheklov"),
         SettingsEntry("Mavzu: yorug' yoki qorong'i", "Tashqi ko'rinish", SettingsRoutes.APPEARANCE, "mavzu tema qorong'i yorug' dark"),
-        SettingsEntry("Aksent rangi", "Tashqi ko'rinish", SettingsRoutes.APPEARANCE, "rang aksent ko'k yashil"),
-        SettingsEntry("AMOLED (sof qora fon)", "Tashqi ko'rinish", SettingsRoutes.APPEARANCE, "amoled qora fon"),
-        SettingsEntry("yt-dlp yangilash", "Yuklovchi", SettingsRoutes.ENGINE, "dvigatel yuklovchi yangilash versiya yt-dlp"),
-        SettingsEntry("Aniq kesish (qismni yuklash)", "Yuklash › Video", SettingsRoutes.DL_VIDEO, "qism kesish keyframe aniq tez bo'lak"),
-        SettingsEntry("Xatolik haqida xabar", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "xato bildirishnoma xabar muvaffaqiyatsiz"),
-        SettingsEntry("Band joy (video va musiqa hajmi)", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "xotira hajm joy megabayt gigabayt"),
-        SettingsEntry("Pleer: standart tezlik", "Pleer", SettingsRoutes.PLAYER, "musiqa tezlik 1.5x 2x ijro"),
-        SettingsEntry("Pleer: takrorlash", "Pleer", SettingsRoutes.PLAYER, "musiqa takrorlash repeat bitta hammasi"),
-        SettingsEntry("Pleer: aralashtirish", "Pleer", SettingsRoutes.PLAYER, "musiqa shuffle aralashtirish tasodifiy"),
+        SettingsEntry("Aksent rangi", "Tashqi ko'rinish", SettingsRoutes.APPEARANCE, "rang aksent ko'k yashil", section = "Aksent rangi"),
+        SettingsEntry("AMOLED (sof qora fon)", "Tashqi ko'rinish", SettingsRoutes.APPEARANCE, "amoled qora fon", section = "Qorong'i rejim"),
+        SettingsEntry("yt-dlp yangilash", "Yuklovchi", SettingsRoutes.ENGINE, "dvigatel yuklovchi yangilash versiya yt-dlp", section = "Yangilanish"),
+        SettingsEntry("Aniq kesish (qismni yuklash)", "Yuklash › Video", SettingsRoutes.DL_VIDEO, "qism kesish keyframe aniq tez bo'lak", section = "Qismni yuklash"),
+        SettingsEntry("Xatolik haqida xabar", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "xato bildirishnoma xabar muvaffaqiyatsiz", section = "Bildirishnomalar"),
+        SettingsEntry("Band joy (video va musiqa hajmi)", "Yuklash › Qulaylik va xotira", SettingsRoutes.DL_COMFORT, "xotira hajm joy megabayt gigabayt", section = "Xotira"),
+        SettingsEntry("Pleer: standart tezlik", "Pleer", SettingsRoutes.PLAYER, "musiqa tezlik 1.5x 2x ijro", section = "Standart tezlik"),
+        SettingsEntry("Pleer: takrorlash", "Pleer", SettingsRoutes.PLAYER, "musiqa takrorlash repeat bitta hammasi", section = "Takrorlash"),
+        SettingsEntry("Pleer: aralashtirish", "Pleer", SettingsRoutes.PLAYER, "musiqa shuffle aralashtirish tasodifiy", section = "Tartib"),
         SettingsEntry("Yangiliklar", "Ilova haqida", SettingsRoutes.ABOUT, "yangilik versiya o'zgarishlar"),
-        SettingsEntry("Ilova yangilanishini tekshirish", "Ilova haqida", SettingsRoutes.ABOUT, "yangilanish versiya reliz"),
-        SettingsEntry("Yordam va qo'llanma", "Ilova haqida › Yordam", SettingsRoutes.GUIDE, "yordam qo'llanma yo'riqnoma"),
-        SettingsEntry("Xato jurnali", "Ilova haqida", SettingsRoutes.ABOUT, "xato jurnal log"),
+        SettingsEntry("Ilova yangilanishini tekshirish", "Ilova haqida", SettingsRoutes.ABOUT, "yangilanish versiya reliz", section = "Yangilanishlar"),
+        SettingsEntry("Yordam va qo'llanma", "Ilova haqida › Yordam", SettingsRoutes.GUIDE, "yordam qo'llanma yo'riqnoma", section = "Yordam"),
+        SettingsEntry("Xato jurnali", "Ilova haqida", SettingsRoutes.ABOUT, "xato jurnal log", section = "Xato jurnali"),
     )
 
     /** Apostrof, tire va registr farqlarini yo'qotadi: "Ko'p" va "kop" bir xil topiladi. */
