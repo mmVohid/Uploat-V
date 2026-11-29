@@ -78,6 +78,21 @@ object Changelog {
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Speed,
+                    "O'z fayl nomi shabloni",
+                    "Yuklash sozlamalarida {uploader} - {title} kabi shablon yozing: oldindan ko'rish va tez qo'shish tugmalari bor",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Speed,
+                    "yt-dlp kanallari va qaytish",
+                    "Barqaror, Nightly yoki Master kanalini tanlang. Yangi versiya buzsa, oldingi versiyaga qaytish mumkin",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Speed,
+                    "cookies.txt import",
+                    "Kirish talab qiladigan saytlar uchun brauzerdan saqlangan cookies.txt faylini qo'shing",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Speed,
                     "Ilova tezroq ochiladi",
                     "Og'ir yuklovchi dvigatel birinchi ekran chizilgach ishga tushadi, shuning uchun ochilish yengilroq",
                 ),

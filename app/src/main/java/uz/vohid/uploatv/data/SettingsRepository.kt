@@ -27,6 +27,9 @@ class SettingsRepository(private val context: Context) {
         val INCOGNITO = booleanPreferencesKey("incognito")
         val AUTO_COOKIES = booleanPreferencesKey("auto_cookies")
         val YTDLP_NIGHTLY = booleanPreferencesKey("ytdlp_nightly")
+        val YTDLP_CHANNEL = stringPreferencesKey("ytdlp_channel")
+        val YTDLP_PREV = stringPreferencesKey("ytdlp_prev_version")
+        val CUSTOM_NAME = stringPreferencesKey("custom_file_name")
         val WIFI_ONLY = booleanPreferencesKey("wifi_only") // eski sozlama: faqat ko'chirish uchun
         val NETWORK_MODE = stringPreferencesKey("network_mode")
         val ENGINE_BANNER_DISMISSED = stringPreferencesKey("engine_banner_dismissed")
@@ -74,7 +77,9 @@ class SettingsRepository(private val context: Context) {
             notifyOnDone = p[Keys.NOTIFY_DONE] ?: true,
             incognito = p[Keys.INCOGNITO] ?: false,
             autoCookies = p[Keys.AUTO_COOKIES] ?: false,
-            ytdlpNightly = p[Keys.YTDLP_NIGHTLY] ?: false,
+            ytdlpChannel = p[Keys.YTDLP_CHANNEL].toEnum(if (p[Keys.YTDLP_NIGHTLY] == true) EngineChannel.NIGHTLY else EngineChannel.STABLE),
+            ytdlpPrevVersion = p[Keys.YTDLP_PREV],
+            customFileName = p[Keys.CUSTOM_NAME] ?: "{title} [{id}]",
             networkMode = p[Keys.NETWORK_MODE].toEnum(
                 if (p[Keys.WIFI_ONLY] == true) NetworkMode.WIFI else NetworkMode.ANY,
             ),
@@ -119,7 +124,12 @@ class SettingsRepository(private val context: Context) {
         it[Keys.AUTO_UPDATE] = autoUpdate
         it[Keys.AUTO_COOKIES] = autoCookies
     }
-    suspend fun setYtdlpNightly(on: Boolean) = context.dataStore.edit { it[Keys.YTDLP_NIGHTLY] = on }
+    suspend fun setYtdlpChannel(c: EngineChannel) = context.dataStore.edit {
+        it[Keys.YTDLP_CHANNEL] = c.name
+        it.remove(Keys.YTDLP_NIGHTLY)
+    }
+    suspend fun setYtdlpPrevVersion(v: String?) = context.dataStore.edit { if (v == null) it.remove(Keys.YTDLP_PREV) else it[Keys.YTDLP_PREV] = v }
+    suspend fun setCustomFileName(v: String) = context.dataStore.edit { it[Keys.CUSTOM_NAME] = v }
     suspend fun setEngineBannerDismissed(tag: String) = context.dataStore.edit { it[Keys.ENGINE_BANNER_DISMISSED] = tag }
     suspend fun setNetworkMode(m: NetworkMode) = context.dataStore.edit { it[Keys.NETWORK_MODE] = m.name }
     suspend fun setRetention(r: Retention) = context.dataStore.edit { it[Keys.RETENTION] = r.name }
@@ -162,12 +172,12 @@ class SettingsRepository(private val context: Context) {
         val keys: List<androidx.datastore.preferences.core.Preferences.Key<*>> = when (page) {
             "video" -> listOf(Keys.QUALITY, Keys.PRECISE_CUT)
             "network" -> listOf(Keys.NETWORK_MODE, Keys.MAX_PARALLEL, Keys.SPEED_LIMIT, Keys.FRAGMENT_THREADS)
-            "links" -> listOf(Keys.BULK_MODE, Keys.SKIP_DOWNLOADED, Keys.FILE_TEMPLATE)
+            "links" -> listOf(Keys.BULK_MODE, Keys.SKIP_DOWNLOADED, Keys.FILE_TEMPLATE, Keys.CUSTOM_NAME)
             "comfort" -> listOf(Keys.NOTIFY_DONE, Keys.NOTIFY_ERROR, Keys.CLIP_SHORTCUT, Keys.DONE_VIBRATION)
             "music" -> listOf(Keys.MUSIC_QUALITY, Keys.MUSIC_COVER)
             "player" -> listOf(Keys.PLAYER_SPEED, Keys.PLAYER_REPEAT, Keys.PLAYER_SHUFFLE)
             "appearance" -> listOf(Keys.THEME, Keys.ACCENT, Keys.AMOLED)
-            "engine" -> listOf(Keys.EXTRA_ARGS)
+            "engine" -> listOf(Keys.EXTRA_ARGS, Keys.YTDLP_CHANNEL, Keys.YTDLP_NIGHTLY)
             else -> emptyList()
         }
         keys.forEach { p.remove(it) }

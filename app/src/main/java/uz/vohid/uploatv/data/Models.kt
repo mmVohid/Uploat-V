@@ -76,6 +76,14 @@ enum class FileNameTemplate(val label: String, val example: String, val pattern:
     TITLE("Faqat sarlavha", "Video nomi.mp4", "%(title).80s"),
     UPLOADER_TITLE("Muallif – Sarlavha", "Kanal nomi - Video nomi.mp4", "%(uploader|Noma'lum).40s - %(title).80s"),
     DATE_TITLE("Sana – Sarlavha", "2026-11-27 - Video nomi.mp4", "%(upload_date>%Y-%m-%d|Sanasiz)s - %(title).80s"),
+    CUSTOM("O'z shablonim", "Quyida o'zingiz yozasiz", "%(title).80s [%(id)s]"),
+}
+
+/** yt-dlp yangilanish kanali. */
+enum class EngineChannel(val label: String, val hint: String) {
+    STABLE("Barqaror", "Sinalgan reliz. Ko'pchilik uchun eng ma'qul"),
+    NIGHTLY("Nightly", "Har kuni chiqadi, sayt tuzatishlari tezroq keladi, ba'zan beqaror"),
+    MASTER("Master", "Eng yangi tuzatishlar, har o'zgarishdan keyin yig'iladi. Eng xavfli"),
 }
 
 /** Ko'p havola joylanganda nima qilinishi. */
@@ -109,7 +117,11 @@ data class AppSettings(
     val incognito: Boolean = false,
     /** Cookie'larni avtomatik boshqarish. */
     val autoCookies: Boolean = false,
-    val ytdlpNightly: Boolean = false,
+    val ytdlpChannel: EngineChannel = EngineChannel.STABLE,
+    /** Yangilashdan oldingi versiya (qaytish uchun zaxira fayl bor bo'lsa). */
+    val ytdlpPrevVersion: String? = null,
+    /** «O'z shablonim» uchun yozilgan shablon, masalan {uploader} - {title}. */
+    val customFileName: String = "{title} [{id}]",
     /** Bildirishnoma panelida doimiy "Buferdan yuklash" tugmasi. */
     val clipShortcut: Boolean = false,
     /** Foydalanuvchi yopib qo'ygan dvigatel versiyasi: shu versiya uchun taklif qayta chiqmaydi. */
@@ -170,12 +182,12 @@ fun AppSettings.changedPages(): Set<String> {
     return buildSet {
         if (defaultQuality != d.defaultQuality || preciseCut != d.preciseCut) add("video")
         if (networkMode != d.networkMode || maxParallel != d.maxParallel || speedLimit != d.speedLimit || fragmentThreads != d.fragmentThreads) add("network")
-        if (bulkMode != d.bulkMode || skipDownloaded != d.skipDownloaded || fileNameTemplate != d.fileNameTemplate) add("links")
+        if (bulkMode != d.bulkMode || skipDownloaded != d.skipDownloaded || fileNameTemplate != d.fileNameTemplate || customFileName != d.customFileName) add("links")
         if (notifyOnDone != d.notifyOnDone || notifyOnError != d.notifyOnError || clipShortcut != d.clipShortcut || doneVibration != d.doneVibration) add("comfort")
         if (musicQuality != d.musicQuality || musicCover != d.musicCover) add("music")
         if (playerSpeed != d.playerSpeed || playerRepeat != d.playerRepeat || playerShuffle != d.playerShuffle) add("player")
         if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled) add("appearance")
-        if (extraArgs.isNotBlank()) add("engine")
+        if (extraArgs.isNotBlank() || ytdlpChannel != d.ytdlpChannel) add("engine")
     }
 }
 

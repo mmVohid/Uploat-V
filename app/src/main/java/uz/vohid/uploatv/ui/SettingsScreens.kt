@@ -75,7 +75,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -734,15 +736,40 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 onChange = vm::setAutoUpdate,
             )
             RowDivider()
-            SwitchRow(
-                icon = Icons.Rounded.Science,
-                title = "Nightly (eng yangi) versiya",
-                subtitle = "Instagram kabi saytlar tuzatishlari tezroq keladi, lekin ba'zan beqaror. Yoqqandan keyin «Yangilash» ni bosing",
-                checked = settings.ytdlpNightly,
-                onChange = vm::setYtdlpNightly,
-            )
         }
-        Caption("Sayt o'zgarib video yuklanmay qolsa, avval yuklovchini (yt-dlp) yangilang")
+        SectionLabel("Yangilanish kanali")
+        SettingsCard {
+            uz.vohid.uploatv.data.EngineChannel.entries.forEachIndexed { i, c ->
+                if (i > 0) RowDivider()
+                ChoiceRow(
+                    title = c.label,
+                    subtitle = c.hint,
+                    selected = settings.ytdlpChannel == c,
+                    onClick = { vm.setYtdlpChannel(c) },
+                )
+            }
+            settings.ytdlpPrevVersion?.let { prev ->
+                RowDivider()
+                var confirmRollback by remember { mutableStateOf(false) }
+                TextButton(
+                    onClick = { confirmRollback = true },
+                    enabled = !engine.updating,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                ) { Text("Oldingi versiyaga qaytish ($prev)") }
+                if (confirmRollback) {
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { confirmRollback = false },
+                        title = { Text("Oldingi versiyaga qaytish") },
+                        text = { Text("Yuklovchi $prev versiyasiga qaytariladi. Yangi versiya yuklashni buzgan bo'lsa shu yordam beradi. Avtomatik yangilash keyingi kunga qadar o'tkazib yuboriladi.") },
+                        confirmButton = {
+                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text("Qaytarish") }
+                        },
+                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text("Bekor qilish") } },
+                    )
+                }
+            }
+        }
+        Caption("Kanalni almashtirgandan keyin tepadagi «Yangilash» ni bosing. Sayt o'zgarib video yuklanmay qolsa, avval yuklovchini (yt-dlp) yangilang")
 
         SectionLabel("Qo'shimcha argumentlar")
         SettingsCard {
@@ -1054,6 +1081,10 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     selected = settings.fileNameTemplate == t,
                     onClick = { vm.setFileNameTemplate(t) },
                 )
+            }
+            if (settings.fileNameTemplate == uz.vohid.uploatv.data.FileNameTemplate.CUSTOM) {
+                RowDivider()
+                CustomNameEditor(settings.customFileName, vm::setCustomFileName)
             }
         }
         Caption("Playlistda nomlar takrorlanmasligi uchun oxiriga [id] qo'shiladi. O'zgarish keyingi yuklashlarga ta'sir qiladi")
@@ -2102,6 +2133,43 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
             ) { Text("Ochish") }
         }
 
+        SectionLabel("Fayldan import")
+        SettingsCard {
+            val context = LocalContext.current
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            var importMsg by remember { mutableStateOf<String?>(null) }
+            var importing by remember { mutableStateOf(false) }
+            val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                if (uri != null) {
+                    importing = true
+                    scope.launch {
+                        importMsg = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                            CookieStore.importFrom(context, uri)
+                        }
+                        importing = false
+                        refresh++
+                    }
+                }
+            }
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    "Brauzer kengaytmasidan (masalan «Get cookies.txt») saqlangan cookies.txt faylini tanlang. " +
+                        "Mavjud cookie'lar o'chmaydi, yangilari qo'shiladi.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FilledTonalButton(
+                    onClick = { pick.launch(arrayOf("*/*")) },
+                    enabled = !importing,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) { Text(if (importing) "O'qilmoqda…" else "cookies.txt tanlash") }
+                importMsg?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
+        Caption("Cookie fayli akkauntingizga kirish imkonini beradi: uni hech kimga bermang. Ilova uni faqat shu telefonda, o'z yopiq xotirasida saqlaydi va faqat mos saytlar uchun ishlatadi.")
+
         if (count > 0) {
             SettingsCard {
                 TextButton(
@@ -2473,5 +2541,51 @@ fun FaqScreen(onBack: () -> Unit) {
                 }
             }
         }
+    }
+}
+
+
+/** «O'z shablonim» maydoni: tez qo'shish chiplari, tekshiruv va oldindan ko'rish. */
+@Composable
+private fun CustomNameEditor(saved: String, onSave: (String) -> Unit) {
+    var text by remember { mutableStateOf(saved) }
+    LaunchedEffect(saved) { text = saved }
+    val check = remember(text) { uz.vohid.uploatv.download.FileNameBuilder.check(text) }
+    val preview = remember(text) { uz.vohid.uploatv.download.FileNameBuilder.preview(text) }
+    val max = uz.vohid.uploatv.download.FileNameBuilder.MAX_LENGTH
+    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it.take(max) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            label = { Text("Shablon") },
+            placeholder = { Text("{uploader} - {title}") },
+            isError = check is uz.vohid.uploatv.download.FileNameBuilder.Check.Bad,
+            supportingText = {
+                Text(
+                    when (check) {
+                        is uz.vohid.uploatv.download.FileNameBuilder.Check.Bad -> check.reason
+                        else -> "Ko'rinishi: ${preview.orEmpty()}"
+                    },
+                )
+            },
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            uz.vohid.uploatv.download.FileNameBuilder.tokens.forEach { t ->
+                androidx.compose.material3.AssistChip(
+                    onClick = { text = (text + "{${t.key}}").take(max) },
+                    label = { Text(t.label) },
+                )
+            }
+        }
+        FilledTonalButton(
+            onClick = { onSave(text) },
+            enabled = check is uz.vohid.uploatv.download.FileNameBuilder.Check.Ok && text.trim() != saved,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) { Text("Saqlash") }
     }
 }

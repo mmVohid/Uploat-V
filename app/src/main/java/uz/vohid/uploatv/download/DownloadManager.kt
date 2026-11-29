@@ -509,7 +509,7 @@ object DownloadManager {
     private fun buildRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
         YoutubeDLRequest(item.url).apply {
             // Playlistda bir xil sarlavhalar bir-birini bosib ketmasligi uchun shablonda [id] bo'lmasa, qo'shiladi
-            val base = s.fileNameTemplate.pattern
+            val base = FileNameBuilder.patternFor(s.fileNameTemplate, s.customFileName)
             val name = if (item.playlist && "%(id)s" !in base) "$base [%(id)s]" else base
             addOption("-o", "${dir.absolutePath}/$name.%(ext)s")
             s.speedLimit.arg?.let { addOption("--limit-rate", it) }

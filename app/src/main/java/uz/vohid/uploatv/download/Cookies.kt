@@ -141,6 +141,36 @@ object CookieStore {
         }
     }
 
+    /** cookies.txt faylini o'qib, mavjud cookie'larga qo'shadi. Foydalanuvchiga ko'rsatiladigan xabarni qaytaradi. */
+    fun importFrom(context: Context, uri: Uri): String = try {
+        val buf = java.io.ByteArrayOutputStream()
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            val chunk = ByteArray(16 * 1024)
+            while (true) {
+                val n = input.read(chunk)
+                if (n < 0) break
+                buf.write(chunk, 0, n)
+                if (buf.size() > CookieParser.MAX_BYTES) return "Fayl juda katta (2 MB dan oshmasin)"
+            }
+        } ?: return "Faylni ochib bo'lmadi"
+        val parsed = CookieParser.parse(String(buf.toByteArray(), Charsets.UTF_8))
+        if (parsed.cookies.isEmpty()) {
+            "Faylda cookie topilmadi. Netscape formatidagi cookies.txt kerak"
+        } else {
+            val all = read()
+            all.putAll(parsed.cookies)
+            file().writeText("# Netscape HTTP Cookie File\n" + all.values.joinToString("\n") + "\n")
+            val sites = parsed.cookies.keys.map { it.substringBefore('|') }.distinct().size
+            buildString {
+                append("${parsed.cookies.size} ta cookie qo'shildi ($sites ta sayt)")
+                if (parsed.expired > 0) append(" · ${parsed.expired} tasi muddati o'tgan")
+                if (parsed.skipped > 0) append(" · ${parsed.skipped} qator o'qilmadi")
+            }
+        }
+    } catch (e: Exception) {
+        "O'qishda xato: ${e.message.orEmpty().take(80)}"
+    }
+
     fun clear() {
         file().delete()
         val cm = CookieManager.getInstance()

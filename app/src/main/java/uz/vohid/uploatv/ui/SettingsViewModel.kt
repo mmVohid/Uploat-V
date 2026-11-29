@@ -147,7 +147,18 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun setNotifyOnDone(on: Boolean) = viewModelScope.launch { repo.setNotifyOnDone(on) }
     fun setSaveTree(uri: String?) = viewModelScope.launch { repo.setSaveTree(uri) }
     fun setIncognito(on: Boolean) = viewModelScope.launch { repo.setIncognito(on) }
-    fun setYtdlpNightly(on: Boolean) = viewModelScope.launch { repo.setYtdlpNightly(on) }
+    fun setYtdlpChannel(c: uz.vohid.uploatv.data.EngineChannel) = viewModelScope.launch { repo.setYtdlpChannel(c) }
+    fun setCustomFileName(v: String) = viewModelScope.launch { repo.setCustomFileName(v.trim()) }
+
+    fun rollbackEngine() {
+        if (_engine.value.updating) return
+        _engine.update { it.copy(updating = true, message = null) }
+        viewModelScope.launch {
+            val result = EngineUpdater.rollback(getApplication())
+            _engine.update { it.copy(updating = false, message = result.message, messageOk = result.ok) }
+            loadVersion()
+        }
+    }
     fun setClipShortcut(on: Boolean) = viewModelScope.launch {
         repo.setClipShortcut(on)
         uz.vohid.uploatv.quick.QuickNotifications.syncShortcut(getApplication(), on)

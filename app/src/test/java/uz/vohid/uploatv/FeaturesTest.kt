@@ -183,3 +183,43 @@ class FeaturesTest {
         assertEquals(setOf("video", "music"), AppSettings(preciseCut = true, musicCover = false).changedPages())
     }
 }
+
+class NameAndCookieTest {
+    private fun pattern(s: String) = (uz.vohid.uploatv.download.FileNameBuilder.check(s) as uz.vohid.uploatv.download.FileNameBuilder.Check.Ok).pattern
+
+    @org.junit.Test
+    fun customNamePattern() {
+        assertEquals("%(uploader|Noma'lum).40s - %(title).80s", pattern("{uploader} - {title}"))
+        assertEquals("100%% %(title).80s", pattern("100% {title}"))
+    }
+
+    @org.junit.Test
+    fun customNameRejectsBad() {
+        val c = uz.vohid.uploatv.download.FileNameBuilder::check
+        assertTrue(c("") is uz.vohid.uploatv.download.FileNameBuilder.Check.Bad)
+        assertTrue(c("a/b {title}") is uz.vohid.uploatv.download.FileNameBuilder.Check.Bad)
+        assertTrue(c("{nomalum} {title}") is uz.vohid.uploatv.download.FileNameBuilder.Check.Bad)
+        assertTrue(c("faqat matn") is uz.vohid.uploatv.download.FileNameBuilder.Check.Bad)
+        assertTrue(c("{title") is uz.vohid.uploatv.download.FileNameBuilder.Check.Bad)
+    }
+
+    @org.junit.Test
+    fun customNamePreview() {
+        assertEquals("Kanal nomi - Video nomi.mp4", uz.vohid.uploatv.download.FileNameBuilder.preview("{uploader} - {title}"))
+        assertNull(uz.vohid.uploatv.download.FileNameBuilder.preview("{x}"))
+    }
+
+    @org.junit.Test
+    fun cookieParse() {
+        val t = "# Netscape HTTP Cookie File\n" +
+            ".example.com\tTRUE\t/\tTRUE\t4102444800\tsid\tabc\n" +
+            "#HttpOnly_.example.com\tTRUE\t/\tTRUE\t0\ttok\txyz\n" +
+            ".old.com\tTRUE\t/\tFALSE\t100\told\t1\n" +
+            "buzuq qator\n"
+        val p = uz.vohid.uploatv.download.CookieParser.parse(t, nowSec = 1_800_000_000L)
+        assertEquals(2, p.cookies.size)
+        assertEquals(1, p.expired)
+        assertEquals(1, p.skipped)
+        assertTrue(p.cookies.containsKey(".example.com|tok"))
+    }
+}

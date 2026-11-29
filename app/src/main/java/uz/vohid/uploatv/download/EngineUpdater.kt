@@ -12,6 +12,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import uz.vohid.uploatv.UploatApp
+import com.yausername.youtubedl_android.YoutubeDL
+import uz.vohid.uploatv.data.EngineChannel
 import uz.vohid.uploatv.data.SettingsRepository
 import java.io.File
 import java.io.IOException
@@ -36,7 +38,21 @@ object EngineUpdater {
     private const val ASSET_URL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp"
     private const val NIGHTLY_PAGE = "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest"
     private const val NIGHTLY_ASSET_URL = "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest/download/yt-dlp"
+    private const val MASTER_PAGE = "https://github.com/yt-dlp/yt-dlp-master-builds/releases/latest"
+    private const val MASTER_ASSET_URL = "https://github.com/yt-dlp/yt-dlp-master-builds/releases/latest/download/yt-dlp"
     private const val MIN_SIZE = 1_000_000L
+
+    private fun pageUrl(c: EngineChannel) = when (c) {
+        EngineChannel.STABLE -> RELEASE_PAGE
+        EngineChannel.NIGHTLY -> NIGHTLY_PAGE
+        EngineChannel.MASTER -> MASTER_PAGE
+    }
+
+    private fun assetUrl(c: EngineChannel) = when (c) {
+        EngineChannel.STABLE -> ASSET_URL
+        EngineChannel.NIGHTLY -> NIGHTLY_ASSET_URL
+        EngineChannel.MASTER -> MASTER_ASSET_URL
+    }
 
     private lateinit var app: Context
     private val mutex = Mutex()
@@ -68,7 +84,7 @@ object EngineUpdater {
 
     /** Eng so'nggi versiya yorlig'i; tarmoq bo'lmasa yoki xato bo'lsa null. */
     suspend fun latestVersion(): String? = withContext(Dispatchers.IO) {
-        runCatching { latestTag(SettingsRepository(app).settings.first().ytdlpNightly) }.getOrNull()
+        runCatching { latestTag(SettingsRepository(app).settings.first().ytdlpChannel) }.getOrNull()
     }
 
     fun updateInBackground(context: Context) {
@@ -121,8 +137,8 @@ object EngineUpdater {
     // ---------- To'g'ridan-to'g'ri yangilash ----------
 
     private suspend fun updateDirect(context: Context, repo: SettingsRepository): UpdateResult {
-        val nightly = repo.settings.first().ytdlpNightly
-        val latest = latestTag(nightly)
+        val channel = repo.settings.first().ytdlpChannel
+        val latest = latestTag(channel)
         val current = repo.settings.first().ytdlpVersion
         val target = File(context.noBackupFilesDir, "youtubedl-android/yt-dlp/yt-dlp")
 
@@ -138,10 +154,21 @@ object EngineUpdater {
         var last: Throwable? = null
         for (attempt in 1..3) {
             try {
-                download(if (nightly) NIGHTLY_ASSET_URL else ASSET_URL, tmp)
+                download(assetUrl(channel), tmp)
+                // Qaytish uchun joriy versiyaning nusxasi: yangilash muvaffaqiyatli bo'lgandagina almashtiriladi
+                val backupTmp = File(dir, "yt-dlp.prev.new")
+                val prevLabel = current ?: runCatching { YoutubeDL.getInstance().version(context) }.getOrNull() ?: "noma'lum"
+                val hadBackup = runCatching {
+                    if (target.exists()) { target.copyTo(backupTmp, overwrite = true); true } else false
+                }.getOrDefault(false)
                 if (!tmp.renameTo(target)) {
                     tmp.copyTo(target, overwrite = true)
                     tmp.delete()
+                }
+                if (hadBackup) {
+                    val prev = File(dir, "yt-dlp.prev")
+                    prev.delete()
+                    if (backupTmp.renameTo(prev)) repo.setYtdlpPrevVersion(prevLabel)
                 }
                 repo.setYtdlpVersion(latest)
                 repo.setLastUpdate(System.currentTimeMillis())
@@ -159,8 +186,35 @@ object EngineUpdater {
         throw last ?: IOException("Noma'lum xato")
     }
 
-    private fun latestTag(nightly: Boolean): String {
-        val c = URL(if (nightly) NIGHTLY_PAGE else RELEASE_PAGE).openConnection() as HttpURLConnection
+    /** Oxirgi yangilashdan oldingi versiyani qaytaradi (zaxira fayl bo'lsa). */
+    suspend fun rollback(context: Context): UpdateResult = mutex.withLock {
+        withContext(Dispatchers.IO) {
+            val repo = SettingsRepository(context)
+            try {
+                UploatApp.awaitEngine()
+                val target = File(context.noBackupFilesDir, "youtubedl-android/yt-dlp/yt-dlp")
+                val prev = File(target.parentFile, "yt-dlp.prev")
+                val label = repo.settings.first().ytdlpPrevVersion
+                if (!prev.exists() || prev.length() < MIN_SIZE || label == null) {
+                    return@withContext UpdateResult("Qaytariladigan oldingi versiya yo'q", ok = false, updated = false)
+                }
+                prev.copyTo(target, overwrite = true)
+                prev.delete()
+                repo.setYtdlpPrevVersion(null)
+                repo.setYtdlpVersion(label)
+                // Avto-yangilash qaytarishni darrov bekor qilib yubormasligi uchun
+                repo.setLastUpdate(System.currentTimeMillis())
+                epoch++
+                UpdateResult("Oldingi versiyaga qaytarildi: $label", ok = true, updated = true)
+            } catch (e: Throwable) {
+                if (e is CancellationException) throw e
+                UpdateResult("Qaytarib bo'lmadi: ${reason(e)}", ok = false, updated = false)
+            }
+        }
+    }
+
+    private fun latestTag(channel: EngineChannel): String {
+        val c = URL(pageUrl(channel)).openConnection() as HttpURLConnection
         try {
             c.instanceFollowRedirects = false
             c.requestMethod = "HEAD"
