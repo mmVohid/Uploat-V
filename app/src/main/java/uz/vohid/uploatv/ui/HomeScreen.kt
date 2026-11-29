@@ -64,6 +64,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -110,6 +111,7 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Tag
@@ -562,7 +564,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
             // Tur: video (MP4) yoki faqat ovoz (MP3). Tanlov faqat shu yuklash uchun
             androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 listOf(uz.vohid.uploatv.data.MediaFormat.MP4 to "Video", uz.vohid.uploatv.data.MediaFormat.MP3 to "Musiqa").forEachIndexed { i, (f, label) ->
-                    androidx.compose.material3.SegmentedButton(
+                    SegmentedButton(
                         selected = ui.format == f,
                         onClick = { vm.setFormat(f) },
                         shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, 2),
