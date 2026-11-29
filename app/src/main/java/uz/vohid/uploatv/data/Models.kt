@@ -186,8 +186,6 @@ data class AppSettings(
     val notifyProgressActions: Boolean = true,
     val notifyResultActions: Boolean = true,
     val notifyDetail: Boolean = true,
-    /** Asosiy ro'yxatda ilg'or bo'limlar (Yuklovchi, Muammolarni tekshirish) ko'rsatiladi. */
-    val showAdvanced: Boolean = false,
 )
 
 /** Standart qiymatdan farq qiladigan sozlamalar sahifalari: "video", "network", "links", "comfort", "music", "player", "appearance", "engine". */

@@ -80,7 +80,6 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun setNotifySummary(on: Boolean) = viewModelScope.launch { repo.setNotifySummary(on) }
     fun setNotifyProgressActions(on: Boolean) = viewModelScope.launch { repo.setNotifyProgressActions(on) }
     fun setNotifyResultActions(on: Boolean) = viewModelScope.launch { repo.setNotifyResultActions(on) }
-    fun setShowAdvanced(on: Boolean) = viewModelScope.launch { repo.setShowAdvanced(on) }
     fun setNotifyDetail(on: Boolean) = viewModelScope.launch { repo.setNotifyDetail(on) }
     fun setPlayerSpeed(v: Float) = viewModelScope.launch { repo.setPlayerSpeed(v) }
     fun setPlayerRepeat(v: Int) = viewModelScope.launch { repo.setPlayerRepeat(v) }

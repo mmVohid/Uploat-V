@@ -242,8 +242,6 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         if (banner.phase != BannerPhase.HIDDEN) {
             EngineBanner(state = banner, onUpdate = EngineWatch::update, onDismiss = EngineWatch::dismiss)
         }
-        val engineChanged = "engine" in settings.changedPages()
-        val advancedVisible = settings.showAdvanced || engineChanged
         val downloadSubtitle = "Video ${settings.defaultQuality.label} · Musiqa ${settings.musicQuality.label}"
         val privacySubtitle = buildString {
             append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito o'chiq")
@@ -285,40 +283,29 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
                 changed = "appearance" in settings.changedPages(),
             )
-            if (advancedVisible) {
-                CategoryDivider()
-                CategoryRow(
-                    icon = Icons.Rounded.Memory,
-                    title = "Yuklovchi",
-                    subtitle = "yt-dlp ${engine.version ?: ""}".trim(),
-                    onClick = { onNavigate(SettingsRoutes.ENGINE) },
-                    changed = "engine" in settings.changedPages(),
-                )
-            }
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Memory,
+                title = "Yuklovchi",
+                subtitle = "yt-dlp ${engine.version ?: ""}".trim(),
+                onClick = { onNavigate(SettingsRoutes.ENGINE) },
+                changed = "engine" in settings.changedPages(),
+            )
         }
         CategoryGroup {
-            if (advancedVisible) {
-                CategoryRow(
-                    icon = Icons.Rounded.Build,
-                    title = "Muammolarni tekshirish",
-                    subtitle = "Ruxsatlar, internet, xotira, dvigatel",
-                    onClick = { onNavigate(SettingsRoutes.DIAG) },
-                )
-                CategoryDivider()
-            }
+            CategoryRow(
+                icon = Icons.Rounded.Build,
+                title = "Muammolarni tekshirish",
+                subtitle = "Ruxsatlar, internet, xotira, yordam",
+                onClick = { onNavigate(SettingsRoutes.DIAG) },
+            )
+            CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Info,
                 title = "Ilova haqida",
                 subtitle = "Versiya ${BuildConfig.VERSION_NAME}",
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )
-        }
-        // Dvigatel sozlamasi o'zgartirilgan bo'lsa, yashirib bo'lmaydi: foydalanuvchi uni yo'qotib qo'ymasligi uchun
-        if (!engineChanged) {
-            TextButton(
-                onClick = { vm.setShowAdvanced(!settings.showAdvanced) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(if (settings.showAdvanced) "Ilg'or sozlamalarni yashirish" else "Ilg'or sozlamalarni ko'rsatish") }
         }
         }
     }

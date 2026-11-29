@@ -15,6 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Help
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
@@ -24,6 +28,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,17 +49,45 @@ private data class Check(
 )
 
 @Composable
-fun DiagnosticsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
+fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
     var tick by remember { mutableIntStateOf(0) }
+    var showLog by remember { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         tick++
         onPauseOrDispose { }
     }
     val checks = remember(tick, settings.saveTreeUri, engine.version) { runChecks(context, settings.saveTreeUri, engine.version) }
     val problems = checks.count { !it.ok }
+    if (showLog) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showLog = false },
+            title = { Text("Xato jurnali") },
+            text = {
+                Column {
+                    androidx.compose.material3.TextButton(onClick = {
+                        copyErrorLog(context, engine.version)
+                        android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
+                        showLog = false
+                        openExternal(context, "https://t.me/mmvohidbot")
+                    }) { Text("Telegramda yuborish") }
+                    androidx.compose.material3.TextButton(onClick = {
+                        copyErrorLog(context, engine.version)
+                        android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
+                        showLog = false
+                    }) { Text("Nusxalash") }
+                    androidx.compose.material3.TextButton(onClick = {
+                        uz.vohid.uploatv.download.ErrorLog.clear()
+                        android.widget.Toast.makeText(context, "Jurnal tozalandi", android.widget.Toast.LENGTH_SHORT).show()
+                        showLog = false
+                    }) { Text("Tozalash") }
+                }
+            },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text("Yopish") } },
+        )
+    }
     SettingsPage(title = "Muammolarni tekshirish", onBack = onBack) {
         Text(
             if (problems == 0) "Hammasi joyida" else "$problems ta muammo topildi",
@@ -87,6 +120,38 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             }
         }
         Caption("Tuzatgach ortga qaytsangiz, ro'yxat avtomatik yangilanadi.")
+
+        SectionLabel("Yordam va aloqa")
+        SettingsCard {
+            ActionRow(
+                icon = Icons.AutoMirrored.Rounded.MenuBook,
+                title = "Foydalanish qo'llanmasi",
+                subtitle = "Havola qo'shish, yuklash, akkauntlar va boshqalar",
+                onClick = onOpenGuide,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.Help,
+                title = "Ko'p so'raladigan savollar",
+                subtitle = "Yuklanmasa, sifat, muqova, fayllar qayerda",
+                onClick = onOpenFaq,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.BugReport,
+                title = "Muammo haqida xabar berish",
+                subtitle = "Xatolik yoki taklifni Issues bo'limiga yuboring",
+                onClick = { openUrl(context, "$REPO_URL/issues/new/choose") },
+                trailing = { OpenInNewIcon() },
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.ContentCopy,
+                title = "Xato jurnali",
+                subtitle = "Telegramda yuborish, nusxalash yoki tozalash",
+                onClick = { showLog = true },
+            )
+        }
     }
 }
 

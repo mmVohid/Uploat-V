@@ -171,15 +171,13 @@ internal fun copyErrorLog(context: android.content.Context, engineVersion: Strin
 }
 
 @Composable
-fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: () -> Unit, onOpenFaq: () -> Unit, onBack: () -> Unit) {
+fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
     val downloads by uz.vohid.uploatv.download.DownloadManager.items.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showNews by remember { mutableStateOf(false) }
     var showVersion by remember { mutableStateOf(false) }
-    var showLog by remember { mutableStateOf(false) }
-    var showFeedback by remember { mutableStateOf(false) }
     val install by uz.vohid.uploatv.update.ApkInstaller.state.collectAsStateWithLifecycle()
     // Yuklab bo'lingach o'rnatish oynasi o'zi ochiladi
     LaunchedEffect(install) {
@@ -187,23 +185,6 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: 
         if (s is uz.vohid.uploatv.update.ApkInstaller.State.Ready) {
             uz.vohid.uploatv.update.ApkInstaller.install(context, s.file)
         }
-    }
-    if (showFeedback) {
-        FeedbackDialog(
-            onDismiss = { showFeedback = false },
-            onSend = { stars, text ->
-                showFeedback = false
-                val msg = buildString {
-                    append("Fikr: ").append("★".repeat(stars)).append("☆".repeat(5 - stars)).append(" ($stars/5)\n")
-                    if (text.isNotBlank()) append(text.trim()).append("\n")
-                    append("\n").append(deviceInfo(engine.version))
-                }
-                context.getSystemService(android.content.ClipboardManager::class.java)
-                    .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V fikr", msg))
-                android.widget.Toast.makeText(context, "Fikr nusxalandi. Botga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
-                openExternal(context, "https://t.me/mmvohidbot")
-            },
-        )
     }
     if (showNews) {
         WhatsNewSheet(onSeen = vm::markNewsSeen, onDismiss = { showNews = false })
@@ -229,34 +210,6 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: 
             dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text("Yopish") } },
         )
     }
-    if (showLog) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { showLog = false },
-            title = { Text("Xato jurnali") },
-            text = {
-                Column {
-                    androidx.compose.material3.TextButton(onClick = {
-                        copyErrorLog(context, engine.version)
-                        android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
-                        showLog = false
-                        openExternal(context, "https://t.me/mmvohidbot")
-                    }) { Text("Telegramda yuborish") }
-                    androidx.compose.material3.TextButton(onClick = {
-                        copyErrorLog(context, engine.version)
-                        android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
-                        showLog = false
-                    }) { Text("Nusxalash") }
-                    androidx.compose.material3.TextButton(onClick = {
-                        uz.vohid.uploatv.download.ErrorLog.clear()
-                        android.widget.Toast.makeText(context, "Jurnal tozalandi", android.widget.Toast.LENGTH_SHORT).show()
-                        showLog = false
-                    }) { Text("Tozalash") }
-                }
-            },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text("Yopish") } },
-        )
-    }
-
     SettingsPage(title = "Ilova haqida", onBack = onBack) {
         // Tepa karta: bosilsa versiya tafsiloti ochiladi
         Column(
@@ -368,60 +321,13 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: 
                 onClick = { openUrl(context, "$REPO_URL/releases") },
                 trailing = { OpenInNewIcon() },
             )
-        }
-
-        SectionLabel("Yordam va aloqa")
-        SettingsCard {
-            ActionRow(
-                icon = Icons.AutoMirrored.Rounded.MenuBook,
-                title = "Foydalanish qo'llanmasi",
-                subtitle = "Havola qo'shish, yuklash, akkauntlar va boshqalar",
-                onClick = onOpenGuide,
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.Help,
-                title = "Ko'p so'raladigan savollar",
-                subtitle = "Yuklanmasa, sifat, muqova, fayllar qayerda",
-                onClick = onOpenFaq,
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.RateReview,
-                title = "Fikr bildirish",
-                subtitle = "Baho va izohni Telegram botga yuboring",
-                onClick = { showFeedback = true },
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.Send,
-                title = "Telegram bot",
-                subtitle = "Savol yoki taklifni @mmvohidbot ga yozing",
-                onClick = { openExternal(context, "https://t.me/mmvohidbot") },
-                trailing = null,
-            )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Campaign,
                 title = "Telegram kanal",
-                subtitle = "Yangiliklar va yangilanishlar",
+                subtitle = "Yangiliklar va yangilanishlar e'loni",
                 onClick = { openExternal(context, "https://t.me/Vohidbrend") },
                 trailing = null,
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.BugReport,
-                title = "Muammo haqida xabar berish",
-                subtitle = "Xatolik yoki taklifni Issues bo'limiga yuboring",
-                onClick = { openUrl(context, "$REPO_URL/issues/new/choose") },
-                trailing = { OpenInNewIcon() },
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.ContentCopy,
-                title = "Xato jurnali",
-                subtitle = "Telegramda yuborish, nusxalash yoki tozalash",
-                onClick = { showLog = true },
             )
         }
 
@@ -459,15 +365,6 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: 
             }
         }
         Caption("Ilova bepul va reklamasiz. Yordam ixtiyoriy: ulashish va yulduzcha ham katta hissa.")
-
-        SectionLabel("Maxfiylik")
-        SettingsCard {
-            InfoRow(Icons.Rounded.Shield, "Hisob va kuzatuv yo'q", "Ilova ro'yxatdan o'tishni so'ramaydi va foydalanishingizni kuzatmaydi")
-            RowDivider()
-            InfoRow(Icons.Rounded.History, "Tarix telefoningizda", "Yuklashlar tarixi va sozlamalar faqat shu qurilmada saqlanadi")
-            RowDivider()
-            InfoRow(Icons.Rounded.SystemUpdate, "Internet nima uchun", "Video saytlariga ulanish va (yoqilgan bo'lsa) yangi versiyani GitHub'dan tekshirish")
-        }
 
         SectionLabel("Muallif")
         SettingsCard {
@@ -671,52 +568,8 @@ internal fun UpdateCard(
     }
 }
 
-@Composable
-internal fun FeedbackDialog(onDismiss: () -> Unit, onSend: (Int, String) -> Unit) {
-    var stars by remember { mutableStateOf(0) }
-    var text by remember { mutableStateOf("") }
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Fikr bildirish") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Ilova sizga yoqdimi?", style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
-                    (1..5).forEach { i ->
-                        IconButton(onClick = { stars = i }) {
-                            Icon(
-                                if (i <= stars) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                                contentDescription = "$i yulduz",
-                                tint = if (i <= stars) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(32.dp),
-                            )
-                        }
-                    }
-                }
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { text = it.take(500) },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Izoh (ixtiyoriy)") },
-                    minLines = 2,
-                    maxLines = 5,
-                )
-                Text(
-                    "Yuborish: fikr nusxalanadi va @mmvohidbot chati ochiladi, «Yopishtirish» ni bosing",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        },
-        confirmButton = {
-            androidx.compose.material3.TextButton(onClick = { onSend(stars, text) }, enabled = stars > 0) { Text("Yuborish") }
-        },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Bekor qilish") } },
-    )
-}
-
 internal val FAQ_ITEMS = listOf(
-    "Nega video yuklanmadi?" to "Avval internetni va havola ochiq ekanini tekshiring. Keyin Sozlamalar › Yuklovchi bo'limida yt-dlp'ni yangilang: saytlar tez-tez o'zgaradi. Instagram kabi yoki yosh cheklovi bor videolar uchun Maxfiylik › Cookies orqali saytga kiring. Hal bo'lmasa, Ilova haqida › Yordam va aloqa › Xato jurnali orqali yuboring.",
+    "Nega video yuklanmadi?" to "Avval internetni va havola ochiq ekanini tekshiring. Keyin Sozlamalar › Yuklovchi bo'limida yt-dlp'ni yangilang: saytlar tez-tez o'zgaradi. Instagram kabi yoki yosh cheklovi bor videolar uchun Maxfiylik › Cookies orqali saytga kiring. Hal bo'lmasa, Sozlamalar › Muammolarni tekshirish › Xato jurnali orqali yuboring.",
     "Qaysi sifatni tanlash kerak?" to "«Eng yaxshi» eng yuqori sifatni oladi, lekin fayl katta bo'ladi. Telefon uchun odatda 1080p yetarli. Mobil internetda trafikni tejash uchun 480p yoki 360p tanlang.",
     "MP3 muqovasi qayerda?" to "Sozlamalar › Yuklash › Musiqa bo'limida «Muqova rasmi» yoqilgan bo'lsa, rasm MP3 fayliga joylanadi. Ilovaning musiqa pleerida u ko'rinadi; ba'zi boshqa pleerlar muqovani ko'rsatmasligi mumkin.",
     "Yuklangan fayllar qayerda?" to "Videolar Download/Uploat-V papkasida, musiqa Download/Uploat-V/Musiqa papkasida. Sozlamalar › Yuklash bo'limida papkani o'zingiz tanlashingiz mumkin.",

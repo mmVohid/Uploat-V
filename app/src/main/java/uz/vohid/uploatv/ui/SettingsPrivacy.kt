@@ -412,6 +412,15 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
             )
         }
         Caption("Login talab qiladigan saytlar (Instagram va boshqalar) uchun kirish")
+
+        SectionLabel("Dastur maxfiyligi")
+        SettingsCard {
+            InfoRow(Icons.Rounded.Shield, "Hisob va kuzatuv yo'q", "Ilova ro'yxatdan o'tishni so'ramaydi va foydalanishingizni kuzatmaydi")
+            RowDivider()
+            InfoRow(Icons.Rounded.History, "Tarix telefoningizda", "Yuklashlar tarixi va sozlamalar faqat shu qurilmada saqlanadi")
+            RowDivider()
+            InfoRow(Icons.Rounded.SystemUpdate, "Internet nima uchun", "Video saytlariga ulanish va (yoqilgan bo'lsa) yangi versiyani GitHub'dan tekshirish")
+        }
     }
 }
 
