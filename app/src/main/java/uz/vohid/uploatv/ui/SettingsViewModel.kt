@@ -68,6 +68,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { repo.setChangelogSeen(Changelog.LATEST_ID) }
     }
 
+    fun setFormat(f: uz.vohid.uploatv.data.MediaFormat) = viewModelScope.launch { repo.setFormat(f) }
     fun setSkipDownloaded(on: Boolean) = viewModelScope.launch { repo.setSkipDownloaded(on) }
     fun setFragmentThreads(n: Int) = viewModelScope.launch { repo.setFragmentThreads(n) }
     fun setBulkMode(m: uz.vohid.uploatv.data.BulkMode) = viewModelScope.launch { repo.setBulkMode(m) }

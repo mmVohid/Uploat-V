@@ -1,6 +1,7 @@
 package uz.vohid.uploatv.download
 
 import org.json.JSONObject
+import uz.vohid.uploatv.data.MediaFormat
 import uz.vohid.uploatv.data.Quality
 
 enum class Status { QUEUED, RUNNING, DONE, FAILED, CANCELED }
@@ -17,6 +18,8 @@ data class DownloadItem(
     val playlistItems: String? = null,
     /** Playlistda avval yuklangan videolar o'tkazib yuboriladi (faqat yangilari tushadi). */
     val skipDownloaded: Boolean = false,
+    /** Shu yuklash qaysi turda olinadi: sozlama keyin o'zgarsa ham bu yuklash o'z turida qoladi. */
+    val format: MediaFormat = MediaFormat.MP4,
     val status: Status = Status.QUEUED,
     val progress: Float = 0f,
     val detail: String = "",
@@ -43,6 +46,7 @@ data class DownloadItem(
         put("playlist", playlist)
         put("playlistItems", playlistItems)
         put("skipDownloaded", skipDownloaded)
+        put("format", format.name)
         put("status", status.name)
         put("detail", detail)
         put("error", error)
@@ -66,6 +70,7 @@ data class DownloadItem(
                 playlist = o.optBoolean("playlist"),
                 playlistItems = s("playlistItems"),
                 skipDownloaded = o.optBoolean("skipDownloaded"),
+                format = runCatching { MediaFormat.valueOf(o.optString("format")) }.getOrDefault(MediaFormat.MP4),
                 status = runCatching { Status.valueOf(o.optString("status")) }.getOrDefault(Status.FAILED),
                 progress = if (o.optString("status") == Status.DONE.name) 1f else 0f,
                 detail = o.optString("detail"),

@@ -34,6 +34,12 @@ enum class Quality(val label: String, val height: Int?) {
     P360("360p", 360),
 }
 
+/** Yuklanadigan fayl turi: video (MP4) yoki faqat ovoz (MP3). */
+enum class MediaFormat(val label: String) {
+    MP4("MP4"),
+    MP3("MP3"),
+}
+
 enum class NetworkMode(val label: String, val hint: String) {
     ANY("Wi‑Fi va mobil internet", "Qaysi biri ulangan bo'lsa, o'sha orqali yuklanadi"),
     WIFI("Faqat Wi‑Fi", "Mobil internet sarflanmaydi. Wi‑Fi'ga ulansangiz yuklash davom etadi"),
@@ -111,6 +117,8 @@ data class AppSettings(
     val fragmentThreads: Int = 4,
     /** Playlistni qayta yuklaganda avval yuklangan videolarni o'tkazib yuborish. */
     val skipDownloaded: Boolean = true,
+    /** Yuklash turi: standart MP4, MP3 tanlansa faqat ovoz yuklanadi. */
+    val format: MediaFormat = MediaFormat.MP4,
     val fileNameTemplate: FileNameTemplate = FileNameTemplate.TITLE_ID,
     val bulkMode: BulkMode = BulkMode.MANUAL,
     /** Yangi versiya haqida xabar berish (GitHub Releases tekshiriladi). */

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlaylistAddCheck
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Layers
@@ -159,7 +160,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         if (banner.phase != BannerPhase.HIDDEN) {
             EngineBanner(state = banner, onUpdate = EngineWatch::update, onDismiss = EngineWatch::dismiss)
         }
-        val downloadSubtitle = "${settings.defaultQuality.label} · " +
+        val downloadSubtitle = "${if (settings.format == uz.vohid.uploatv.data.MediaFormat.MP3) "MP3" else settings.defaultQuality.label} · " +
             (settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER)
         val privacySubtitle = buildString {
             append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito o'chiq")
@@ -580,6 +581,28 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     LaunchedEffect(Unit) { vm.refreshCache() }
 
     SettingsPage(title = "Yuklash", onBack = onBack) {
+        SectionLabel("Yuklash turi")
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RowIcon(Icons.Rounded.MusicNote)
+                    Spacer(Modifier.width(16.dp))
+                    Text("Fayl turi", style = MaterialTheme.typography.bodyLarge)
+                }
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    uz.vohid.uploatv.data.MediaFormat.entries.forEachIndexed { i, f ->
+                        SegmentedButton(
+                            selected = settings.format == f,
+                            onClick = { vm.setFormat(f) },
+                            shape = SegmentedButtonDefaults.itemShape(i, uz.vohid.uploatv.data.MediaFormat.entries.size),
+                            icon = {},
+                        ) { Text(if (f == uz.vohid.uploatv.data.MediaFormat.MP4) "MP4 · video" else "MP3 · ovoz", maxLines = 1) }
+                    }
+                }
+            }
+        }
+        Caption("MP3 tanlansa, faqat ovoz eng yaxshi sifatda yuklanadi va video sifati tanlovi yashiriladi. Avval boshlangan yuklashlar o'z turida tugaydi")
+
         SectionLabel("Video")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

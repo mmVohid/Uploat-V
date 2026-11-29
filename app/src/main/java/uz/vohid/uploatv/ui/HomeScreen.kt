@@ -352,7 +352,7 @@ fun HomeScreen(
                         bulk != null ->
                             if (bulk.selectable) "Tanlanganlarni yuklash (${bulk.selected.size})" else "${bulk.urls.size} ta havolani yuklash"
                         info != null ->
-                            if (info.isPlaylist) "Playlistni yuklash (${ui.selectedEntries?.size ?: info.entryCount})" else "Videoni yuklash"
+                            if (info.isPlaylist) "Playlistni yuklash (${ui.selectedEntries?.size ?: info.entryCount})" else if (ui.format == uz.vohid.uploatv.data.MediaFormat.MP3) "MP3 yuklash" else "Videoni yuklash"
                         else -> null
                     }
                 },
@@ -541,22 +541,30 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
         colors = glassCardColors(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(
-                text = "Video sifati",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                ui.availableQualities.forEach { q ->
-                    val size = ui.info?.sizes?.get(q)
-                    FilterChip(
-                        selected = ui.quality == q,
-                        onClick = { vm.setQuality(q) },
-                        label = { Text(if (size != null) "${q.label} · ~${formatBytes(size)}" else q.label) },
-                    )
+            if (ui.format == uz.vohid.uploatv.data.MediaFormat.MP3) {
+                Text(
+                    text = "Faqat ovoz (MP3) · eng yaxshi sifat",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                Text(
+                    text = "Video sifati",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    ui.availableQualities.forEach { q ->
+                        val size = ui.info?.sizes?.get(q)
+                        FilterChip(
+                            selected = ui.quality == q,
+                            onClick = { vm.setQuality(q) },
+                            label = { Text(if (size != null) "${q.label} · ~${formatBytes(size)}" else q.label) },
+                        )
+                    }
                 }
             }
 

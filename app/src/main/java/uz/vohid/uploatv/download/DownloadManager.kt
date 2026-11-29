@@ -27,6 +27,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import uz.vohid.uploatv.data.MediaFormat
 import uz.vohid.uploatv.data.AppSettings
 import kotlinx.coroutines.flow.first
 import uz.vohid.uploatv.UploatApp
@@ -173,6 +174,7 @@ object DownloadManager {
                 thumbnail = null,
                 uploader = null,
                 quality = s.defaultQuality,
+                format = s.format,
                 playlist = false,
                 incognito = s.incognito,
                 detail = "Ma'lumot olinmoqda…",
@@ -494,12 +496,21 @@ object DownloadManager {
                 addOption("--no-playlist")
             }
 
-            val h = item.quality.height
-            val selector = if (h == null) "bv*+ba/b" else "bv*[height<=$h]+ba/b[height<=$h]/b"
-            addOption("-f", selector)
-            // Telefonlarda keng qo'llab-quvvatlanadigan h264/aac afzal ko'riladi
-            addOption("-S", "res,vcodec:h264,acodec:m4a")
-            addOption("--merge-output-format", "mp4")
+            if (item.format == MediaFormat.MP3) {
+                // Faqat ovoz: eng yaxshi audio olinib, ffmpeg bilan MP3 ga o'giriladi (sifat: eng yuqori VBR)
+                addOption("-f", "ba/b")
+                addOption("-x")
+                addOption("--audio-format", "mp3")
+                addOption("--audio-quality", "0")
+                addOption("--embed-metadata")
+            } else {
+                val h = item.quality.height
+                val selector = if (h == null) "bv*+ba/b" else "bv*[height<=$h]+ba/b[height<=$h]/b"
+                addOption("-f", selector)
+                // Telefonlarda keng qo'llab-quvvatlanadigan h264/aac afzal ko'riladi
+                addOption("-S", "res,vcodec:h264,acodec:m4a")
+                addOption("--merge-output-format", "mp4")
+            }
         }
 
     private fun listResultFiles(dir: File): List<File> {

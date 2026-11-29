@@ -72,6 +72,8 @@ data class HomeUi(
     val bulk: BulkUi? = null,
     /** Playlistda avval yuklangan videolarni o'tkazib yuborish (standart qiymat sozlamalardan). */
     val skipDownloaded: Boolean = true,
+    /** Sozlamalardagi yuklash turi: MP3 bo'lsa sifat tanlovi yashiriladi. */
+    val format: uz.vohid.uploatv.data.MediaFormat = uz.vohid.uploatv.data.MediaFormat.MP4,
 ) {
     /** Havolada ham video, ham playlist bo'lsa (watch?v=…&list=…) foydalanuvchi tanlaydi. */
     val hasVideoAndList: Boolean
@@ -133,7 +135,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             settings.settings.collect { s ->
                 incognito = s.incognito
                 bulkMode = s.bulkMode
-                _ui.update { if (it.skipDownloaded == s.skipDownloaded) it else it.copy(skipDownloaded = s.skipDownloaded) }
+                _ui.update {
+                    if (it.skipDownloaded == s.skipDownloaded && it.format == s.format) it
+                    else it.copy(skipDownloaded = s.skipDownloaded, format = s.format)
+                }
                 if (first) {
                     first = false
                     _ui.update { it.copy(quality = s.defaultQuality) }
@@ -289,6 +294,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 thumbnail = info.thumbnail,
                 uploader = info.uploader,
                 quality = s.quality,
+                format = s.format,
                 playlist = info.isPlaylist,
                 playlistItems = if (partial) compressIndices(picked.orEmpty()) else null,
                 skipDownloaded = info.isPlaylist && s.skipDownloaded,

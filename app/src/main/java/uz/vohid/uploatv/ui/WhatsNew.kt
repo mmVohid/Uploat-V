@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Vibration
@@ -67,6 +68,18 @@ data class ChangeEntry(val id: String, val title: String, val date: String?, val
 /** "Yangiliklar" ro'yxati. Yangi yozuv qo'shilganda [LATEST_ID] o'zgaradi va belgi (nuqta) yana chiqadi. */
 object Changelog {
     val entries: List<ChangeEntry> = listOf(
+        ChangeEntry(
+            id = "2026-11-29",
+            title = "Yangi",
+            date = "29-noyabr 2026",
+            items = listOf(
+                ChangeItem(
+                    Icons.Rounded.MusicNote,
+                    "MP3: faqat ovoz",
+                    "Sozlamalar → Yuklash turi bo'limida MP4 (video) yoki MP3 (musiqa) ni tanlang. Standart: MP4.",
+                ),
+            ),
+        ),
         ChangeEntry(
             id = "v1.1.0",
             title = "Versiya 1.1.0: yangi imkoniyatlar",
