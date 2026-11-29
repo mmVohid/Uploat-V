@@ -142,7 +142,8 @@ object CookieStore {
     }
 
     /** cookies.txt faylini o'qib, mavjud cookie'larga qo'shadi. Foydalanuvchiga ko'rsatiladigan xabarni qaytaradi. */
-    fun importFrom(context: Context, uri: Uri): String = try {
+    fun importFrom(context: Context, uri: Uri): String {
+    return try {
         val buf = java.io.ByteArrayOutputStream()
         context.contentResolver.openInputStream(uri)?.use { input ->
             val chunk = ByteArray(16 * 1024)
@@ -169,6 +170,7 @@ object CookieStore {
         }
     } catch (e: Exception) {
         "O'qishda xato: ${e.message.orEmpty().take(80)}"
+    }
     }
 
     fun clear() {
