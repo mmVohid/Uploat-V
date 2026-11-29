@@ -585,28 +585,6 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     LaunchedEffect(Unit) { vm.refreshCache() }
 
     SettingsPage(title = "Yuklash", onBack = onBack) {
-        SectionLabel("Yuklash turi")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RowIcon(Icons.Rounded.MusicNote)
-                    Spacer(Modifier.width(16.dp))
-                    Text("Fayl turi", style = MaterialTheme.typography.bodyLarge)
-                }
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    uz.vohid.uploatv.data.MediaFormat.entries.forEachIndexed { i, f ->
-                        SegmentedButton(
-                            selected = settings.format == f,
-                            onClick = { vm.setFormat(f) },
-                            shape = SegmentedButtonDefaults.itemShape(i, uz.vohid.uploatv.data.MediaFormat.entries.size),
-                            icon = {},
-                        ) { Text(if (f == uz.vohid.uploatv.data.MediaFormat.MP4) "MP4 · video" else "MP3 · ovoz", maxLines = 1) }
-                    }
-                }
-            }
-        }
-        Caption("MP3 tanlansa, faqat ovoz eng yaxshi sifatda yuklanadi va video sifati tanlovi yashiriladi. Avval boshlangan yuklashlar o'z turida tugaydi")
-
         SectionLabel("Video")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

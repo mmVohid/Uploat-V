@@ -76,7 +76,7 @@ object Changelog {
                 ChangeItem(
                     Icons.Rounded.MusicNote,
                     "MP3: faqat ovoz",
-                    "Sozlamalar → Yuklash turi bo'limida MP4 (video) yoki MP3 (musiqa) ni tanlang. Standart: MP4.",
+                    "Ulashish menyusidagi «Tezkor musiqa yuklash» orqali faqat ovozni MP3 qilib yuklang. Musiqalar alohida sahifada ko'rinadi.",
                 ),
                 ChangeItem(
                     Icons.Rounded.MusicNote,

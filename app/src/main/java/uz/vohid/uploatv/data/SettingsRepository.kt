@@ -84,7 +84,9 @@ class SettingsRepository(private val context: Context) {
             dismissedVersion = p[Keys.DISMISSED_VERSION],
             speedLimit = p[Keys.SPEED_LIMIT].toEnum(SpeedLimit.NONE),
             skipDownloaded = p[Keys.SKIP_DOWNLOADED] ?: true,
-            format = p[Keys.FORMAT].toEnum(MediaFormat.MP4),
+            // Sozlamalarda tanlov hozircha yo'q: tur har yuklashda (pastdagi tugma, ulashish varianti) belgilanadi.
+            // Kalit va setFormat saqlab qolingan, tanlov qaytarilsa shu yerda o'qiladi.
+            format = MediaFormat.MP4,
             fragmentThreads = (p[Keys.FRAGMENT_THREADS] ?: 4).takeIf { it in FRAGMENT_OPTIONS } ?: 4,
             fileNameTemplate = p[Keys.FILE_TEMPLATE].toEnum(FileNameTemplate.TITLE_ID),
         )
