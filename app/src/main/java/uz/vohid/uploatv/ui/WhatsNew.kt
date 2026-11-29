@@ -78,6 +78,11 @@ object Changelog {
                     "MP3: faqat ovoz",
                     "Sozlamalar → Yuklash turi bo'limida MP4 (video) yoki MP3 (musiqa) ni tanlang. Standart: MP4.",
                 ),
+                ChangeItem(
+                    Icons.Rounded.Link,
+                    "Yangi ulashish variantlari",
+                    "Ulashish menyusida «Tezkor video yuklash», «Tezkor musiqa yuklash» va «Ilovani ochish» chiqadi.",
+                ),
             ),
         ),
         ChangeEntry(
