@@ -10,6 +10,8 @@ import uz.vohid.uploatv.download.UrlCleaner
 import uz.vohid.uploatv.download.compressIndices
 import uz.vohid.uploatv.download.errorAction
 import uz.vohid.uploatv.download.friendlyError
+import uz.vohid.uploatv.ui.SettingsIndex
+import uz.vohid.uploatv.ui.SettingsRoutes
 import uz.vohid.uploatv.ui.extractUrls
 import uz.vohid.uploatv.update.UpdateChecker
 
@@ -96,5 +98,21 @@ class FeaturesTest {
         assertEquals(ErrorAction.NONE, errorAction(null))
         // eski xatti-harakat saqlanadi
         assertEquals("Bu video yopiq (maxfiy)", friendlyError(err("ERROR: Private video. Sign in")))
+    }
+
+    @Test
+    fun settingsSearch_findsPages() {
+        fun routes(q: String) = SettingsIndex.search(q).map { it.route }
+        assertTrue(SettingsRoutes.DL_MUSIC in routes("mp3"))
+        assertTrue(SettingsRoutes.DL_NETWORK in routes("wifi"))
+        assertTrue(SettingsRoutes.DL_NETWORK in routes("Wi-Fi"))
+        assertTrue(SettingsRoutes.COOKIES in routes("COOKIES"))
+        // apostrof farqi hisobga olinmaydi
+        assertEquals(routes("ko'p havola"), routes("kop havola"))
+        assertTrue(routes("ko'p havola").isNotEmpty())
+        // bir nechta so'z: hammasi mos kelishi kerak
+        assertTrue(SettingsRoutes.DL_MUSIC in routes("musiqa papka"))
+        assertTrue(routes("").isEmpty())
+        assertTrue(routes("zzzxxyy").isEmpty())
     }
 }

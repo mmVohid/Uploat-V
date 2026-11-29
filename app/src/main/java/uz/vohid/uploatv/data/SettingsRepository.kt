@@ -47,6 +47,9 @@ class SettingsRepository(private val context: Context) {
         val FRAGMENT_THREADS = intPreferencesKey("fragment_threads")
         val SKIP_DOWNLOADED = booleanPreferencesKey("skip_downloaded")
         val FORMAT = stringPreferencesKey("media_format")
+        val MUSIC_QUALITY = stringPreferencesKey("music_quality")
+        val MUSIC_COVER = booleanPreferencesKey("music_cover")
+        val MUSIC_TREE = stringPreferencesKey("music_tree")
         val FILE_TEMPLATE = stringPreferencesKey("file_name_template")
     }
 
@@ -87,6 +90,9 @@ class SettingsRepository(private val context: Context) {
             // Sozlamalarda tanlov hozircha yo'q: tur har yuklashda (pastdagi tugma, ulashish varianti) belgilanadi.
             // Kalit va setFormat saqlab qolingan, tanlov qaytarilsa shu yerda o'qiladi.
             format = MediaFormat.MP4,
+            musicQuality = p[Keys.MUSIC_QUALITY].toEnum(MusicQuality.BEST),
+            musicCover = p[Keys.MUSIC_COVER] ?: true,
+            musicTreeUri = p[Keys.MUSIC_TREE],
             fragmentThreads = (p[Keys.FRAGMENT_THREADS] ?: 4).takeIf { it in FRAGMENT_OPTIONS } ?: 4,
             fileNameTemplate = p[Keys.FILE_TEMPLATE].toEnum(FileNameTemplate.TITLE_ID),
         )
@@ -122,6 +128,11 @@ class SettingsRepository(private val context: Context) {
     suspend fun dismissUpdate(version: String) = context.dataStore.edit { it[Keys.DISMISSED_VERSION] = version }
     suspend fun setMaxParallel(n: Int) = context.dataStore.edit { it[Keys.MAX_PARALLEL] = n.coerceIn(1, 3) }
     suspend fun setFragmentThreads(n: Int) = context.dataStore.edit { it[Keys.FRAGMENT_THREADS] = n.takeIf { v -> v in FRAGMENT_OPTIONS } ?: 4 }
+    suspend fun setMusicQuality(q: MusicQuality) = context.dataStore.edit { it[Keys.MUSIC_QUALITY] = q.name }
+    suspend fun setMusicCover(on: Boolean) = context.dataStore.edit { it[Keys.MUSIC_COVER] = on }
+    suspend fun setMusicTree(uri: String?) = context.dataStore.edit {
+        if (uri == null) it.remove(Keys.MUSIC_TREE) else it[Keys.MUSIC_TREE] = uri
+    }
     suspend fun setFormat(f: MediaFormat) = context.dataStore.edit { it[Keys.FORMAT] = f.name }
     suspend fun setSkipDownloaded(on: Boolean) = context.dataStore.edit { it[Keys.SKIP_DOWNLOADED] = on }
     suspend fun setSpeedLimit(l: SpeedLimit) = context.dataStore.edit { it[Keys.SPEED_LIMIT] = l.name }

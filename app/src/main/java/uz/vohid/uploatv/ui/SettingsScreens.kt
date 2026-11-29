@@ -35,6 +35,13 @@ import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlaylistAddCheck
 import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.HighQuality
@@ -130,6 +137,11 @@ object SettingsRoutes {
     const val APPEARANCE = "settings/appearance"
     const val ENGINE = "settings/engine"
     const val DOWNLOAD = "settings/download"
+    const val DL_VIDEO = "settings/download/video"
+    const val DL_MUSIC = "settings/download/music"
+    const val DL_NETWORK = "settings/download/network"
+    const val DL_LINKS = "settings/download/links"
+    const val DL_COMFORT = "settings/download/comfort"
     const val ABOUT = "settings/about"
     const val COOKIES = "settings/cookies"
     const val PRIVACY = "settings/privacy"
@@ -153,15 +165,52 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         onPauseOrDispose { }
     }
 
+    var query by remember { mutableStateOf("") }
     SettingsPage(title = "Sozlamalar", onBack = onBack) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Sozlamalardan qidirish") },
+            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalash") }
+                }
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(20.dp),
+        )
+        val results = remember(query) { SettingsIndex.search(query) }
+        if (query.isNotBlank()) {
+            if (results.isEmpty()) {
+                Text(
+                    text = "Hech narsa topilmadi",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                )
+            } else {
+                CategoryGroup {
+                    results.forEachIndexed { i, e ->
+                        if (i > 0) CategoryDivider()
+                        CategoryRow(
+                            icon = searchIcon(e.route),
+                            title = e.title,
+                            subtitle = e.path,
+                            onClick = { onNavigate(e.route) },
+                        )
+                    }
+                }
+            }
+        } else {
         if (!batteryOk) {
             BatteryCard(onAllow = { requestBatteryUnrestricted(context) })
         }
         if (banner.phase != BannerPhase.HIDDEN) {
             EngineBanner(state = banner, onUpdate = EngineWatch::update, onDismiss = EngineWatch::dismiss)
         }
-        val downloadSubtitle = "${if (settings.format == uz.vohid.uploatv.data.MediaFormat.MP3) "MP3" else "MP4 · ${settings.defaultQuality.label}"} · " +
-            (settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER)
+        val downloadSubtitle = "Video ${settings.defaultQuality.label} · Musiqa ${settings.musicQuality.label}"
         val privacySubtitle = buildString {
             append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito o'chiq")
             CookieStore.count().takeIf { it > 0 }?.let { append(" · cookies bor") }
@@ -209,7 +258,21 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )
         }
+        }
     }
+}
+
+private fun searchIcon(route: String): ImageVector = when {
+    route == SettingsRoutes.DL_VIDEO -> Icons.Rounded.Movie
+    route == SettingsRoutes.DL_MUSIC -> Icons.Rounded.MusicNote
+    route == SettingsRoutes.DL_NETWORK -> Icons.Rounded.Speed
+    route == SettingsRoutes.DL_LINKS -> Icons.Rounded.Link
+    route == SettingsRoutes.DL_COMFORT -> Icons.Rounded.Tune
+    route == SettingsRoutes.PRIVACY || route == SettingsRoutes.COOKIES -> Icons.Rounded.Shield
+    route == SettingsRoutes.APPEARANCE -> Icons.Rounded.Palette
+    route == SettingsRoutes.ENGINE -> Icons.Rounded.Memory
+    route == SettingsRoutes.ABOUT || route == SettingsRoutes.GUIDE -> Icons.Rounded.Info
+    else -> Icons.Rounded.Download
 }
 
 @Composable
@@ -564,7 +627,7 @@ fun EngineScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
+fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
@@ -584,7 +647,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val cache by vm.cache.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refreshCache() }
 
-    SettingsPage(title = "Yuklash", onBack = onBack) {
+    SettingsPage(title = downloadPageTitle(page), onBack = onBack) {
+        if (page == "video") {
         SectionLabel("Video")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -625,7 +689,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 )
             }
         }
-
+        }
+        if (page == "network") {
         SectionLabel("Tarmoq")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -656,67 +721,6 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 )
             }
         }
-
-        SectionLabel("Ko'p havola")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val bulkModes = uz.vohid.uploatv.data.BulkMode.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    bulkModes.forEachIndexed { i, mode ->
-                        SegmentedButton(
-                            selected = settings.bulkMode == mode,
-                            onClick = { vm.setBulkMode(mode) },
-                            shape = SegmentedButtonDefaults.itemShape(i, bulkModes.size),
-                            icon = {},
-                        ) { Text(mode.label, maxLines = 1) }
-                    }
-                }
-                Text(
-                    text = settings.bulkMode.hint,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        Caption("Bir nechta havola birdan joylanganda (yoki nusxalanganda) qanday ishlashi")
-
-        SectionLabel("Playlist")
-        SettingsCard {
-            val appContext = LocalContext.current.applicationContext
-            var archived by remember { mutableStateOf(uz.vohid.uploatv.download.PlaylistArchive.count(appContext)) }
-            var confirmClear by remember { mutableStateOf(false) }
-            SwitchRow(
-                icon = Icons.Rounded.PlaylistAddCheck,
-                title = "Yuklanganlarini o'tkazib yuborish",
-                subtitle = "Playlist qayta yuklanganda faqat yangi videolar tushadi",
-                checked = settings.skipDownloaded,
-                onChange = vm::setSkipDownloaded,
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.DeleteSweep,
-                title = "Yodlangan videolarni tozalash",
-                subtitle = if (archived == 0) "Hozircha bo'sh" else "$archived ta video yodlangan",
-                onClick = { if (archived > 0) confirmClear = true },
-                trailing = null,
-            )
-            if (confirmClear) {
-                androidx.compose.material3.AlertDialog(
-                    onDismissRequest = { confirmClear = false },
-                    title = { Text("Ro'yxat tozalansinmi?") },
-                    text = { Text("Playlistlar keyingi yuklashda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar o'chmaydi.") },
-                    confirmButton = {
-                        TextButton(onClick = {
-                            uz.vohid.uploatv.download.PlaylistArchive.clear(appContext)
-                            archived = 0
-                            confirmClear = false
-                        }) { Text("Tozalash") }
-                    },
-                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Bekor qilish") } },
-                )
-            }
-        }
-        Caption("Playlistdagi videolar qaysi havola orqali kelganidan qat'i nazar, bir marta yuklangani yodda qoladi. Inkognito rejimida yodlanmaydi")
 
         SectionLabel("Tezlik")
         SettingsCard {
@@ -799,6 +803,68 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             }
         }
         Caption("Tez internetda katta videolar tezroq tushadi. Juda yuqori qiymatda sayt so'rovlarni cheklashi (429/403) mumkin. Xato chiqsa, 4 ga qaytaring")
+        }
+        if (page == "links") {
+        SectionLabel("Ko'p havola")
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val bulkModes = uz.vohid.uploatv.data.BulkMode.entries
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    bulkModes.forEachIndexed { i, mode ->
+                        SegmentedButton(
+                            selected = settings.bulkMode == mode,
+                            onClick = { vm.setBulkMode(mode) },
+                            shape = SegmentedButtonDefaults.itemShape(i, bulkModes.size),
+                            icon = {},
+                        ) { Text(mode.label, maxLines = 1) }
+                    }
+                }
+                Text(
+                    text = settings.bulkMode.hint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Caption("Bir nechta havola birdan joylanganda (yoki nusxalanganda) qanday ishlashi")
+
+        SectionLabel("Playlist")
+        SettingsCard {
+            val appContext = LocalContext.current.applicationContext
+            var archived by remember { mutableStateOf(uz.vohid.uploatv.download.PlaylistArchive.count(appContext)) }
+            var confirmClear by remember { mutableStateOf(false) }
+            SwitchRow(
+                icon = Icons.Rounded.PlaylistAddCheck,
+                title = "Yuklanganlarini o'tkazib yuborish",
+                subtitle = "Playlist qayta yuklanganda faqat yangi videolar tushadi",
+                checked = settings.skipDownloaded,
+                onChange = vm::setSkipDownloaded,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.DeleteSweep,
+                title = "Yodlangan videolarni tozalash",
+                subtitle = if (archived == 0) "Hozircha bo'sh" else "$archived ta video yodlangan",
+                onClick = { if (archived > 0) confirmClear = true },
+                trailing = null,
+            )
+            if (confirmClear) {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { confirmClear = false },
+                    title = { Text("Ro'yxat tozalansinmi?") },
+                    text = { Text("Playlistlar keyingi yuklashda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar o'chmaydi.") },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            uz.vohid.uploatv.download.PlaylistArchive.clear(appContext)
+                            archived = 0
+                            confirmClear = false
+                        }) { Text("Tozalash") }
+                    },
+                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Bekor qilish") } },
+                )
+            }
+        }
+        Caption("Playlistdagi videolar qaysi havola orqali kelganidan qat'i nazar, bir marta yuklangani yodda qoladi. Inkognito rejimida yodlanmaydi")
 
         SectionLabel("Fayl nomi")
         SettingsCard {
@@ -813,7 +879,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             }
         }
         Caption("Playlistda nomlar takrorlanmasligi uchun oxiriga [id] qo'shiladi. O'zgarish keyingi yuklashlarga ta'sir qiladi")
-
+        }
+        if (page == "comfort") {
         SectionLabel("Qulaylik")
         SettingsCard {
             var unrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
@@ -898,6 +965,145 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 },
             )
         }
+        }
+    }
+}
+
+private fun downloadPageTitle(page: String) = when (page) {
+    "video" -> "Video"
+    "network" -> "Tarmoq va tezlik"
+    "links" -> "Havolalar va fayl nomi"
+    else -> "Qulaylik va xotira"
+}
+
+/** «Yuklash» bo'limining bosh sahifasi: har bir mavzu alohida ichki sahifada. */
+@Composable
+fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: () -> Unit) {
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val videoFolder = settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER
+    val musicFolder = (settings.musicTreeUri ?: settings.saveTreeUri)?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"
+    val networkShort = when (settings.networkMode) {
+        uz.vohid.uploatv.data.NetworkMode.ANY -> "Hammasi"
+        uz.vohid.uploatv.data.NetworkMode.WIFI -> "Faqat Wi‑Fi"
+        uz.vohid.uploatv.data.NetworkMode.MOBILE -> "Faqat mobil"
+    }
+    SettingsPage(title = "Yuklash", onBack = onBack) {
+        CategoryGroup {
+            CategoryRow(
+                icon = Icons.Rounded.Movie,
+                title = "Video",
+                subtitle = "MP4 · ${settings.defaultQuality.label} · $videoFolder",
+                onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.MusicNote,
+                title = "Musiqa",
+                subtitle = "MP3 · ${settings.musicQuality.label} · $musicFolder",
+                onClick = { onNavigate(SettingsRoutes.DL_MUSIC) },
+            )
+        }
+        CategoryGroup {
+            CategoryRow(
+                icon = Icons.Rounded.Speed,
+                title = "Tarmoq va tezlik",
+                subtitle = "$networkShort · ${settings.maxParallel} ta parallel · ${settings.speedLimit.label}",
+                onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Link,
+                title = "Havolalar va fayl nomi",
+                subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
+                onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
+            )
+        }
+        CategoryGroup {
+            CategoryRow(
+                icon = Icons.Rounded.Tune,
+                title = "Qulaylik va xotira",
+                subtitle = "Batareya · bildirishnomalar · signal · kesh",
+                onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
+            )
+        }
+    }
+}
+
+/** Musiqa (MP3) sozlamalari: sifat, muqova va alohida papka. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            }
+            vm.setMusicTree(uri.toString())
+        }
+    }
+    SettingsPage(title = "Musiqa", onBack = onBack) {
+        SectionLabel("Sifat")
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RowIcon(Icons.Rounded.MusicNote)
+                    Spacer(Modifier.width(16.dp))
+                    Text("MP3 sifati", style = MaterialTheme.typography.bodyLarge)
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    uz.vohid.uploatv.data.MusicQuality.entries.forEach { q ->
+                        FilterChip(
+                            selected = settings.musicQuality == q,
+                            onClick = { vm.setMusicQuality(q) },
+                            label = { Text(q.label) },
+                        )
+                    }
+                }
+            }
+        }
+        Caption("«Eng yaxshi» manbadagi eng yuqori sifatni oladi. Past bitrate fayl hajmini kamaytiradi")
+
+        SectionLabel("Muqova va ma'lumot")
+        SettingsCard {
+            SwitchRow(
+                icon = Icons.Rounded.Image,
+                title = "Muqova rasmini joylash",
+                subtitle = "Musiqa pleyerlarida albom rasmi ko'rinadi. Nom va ijrochi har doim yoziladi",
+                checked = settings.musicCover,
+                onChange = vm::setMusicCover,
+            )
+        }
+
+        SectionLabel("Saqlash joyi")
+        SettingsCard {
+            val tree = settings.musicTreeUri
+            ActionRow(
+                icon = Icons.Rounded.Folder,
+                title = "Musiqa papkasi",
+                subtitle = tree?.let { describeTree(Uri.parse(it)) }
+                    ?: (settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"),
+                onClick = { pickFolder.launch(null) },
+            )
+            if (tree != null) {
+                RowDivider()
+                ActionRow(
+                    icon = Icons.Rounded.RestartAlt,
+                    title = "Standart joyga qaytarish",
+                    subtitle = "$DEFAULT_FOLDER/Musiqa",
+                    onClick = { vm.setMusicTree(null) },
+                    trailing = null,
+                )
+            }
+        }
+        Caption("Tanlanmasa, musiqa umumiy saqlash joyiga tushadi, u ham tanlanmagan bo'lsa Download/Uploat-V/Musiqa papkasiga")
     }
 }
 

@@ -68,6 +68,9 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { repo.setChangelogSeen(Changelog.LATEST_ID) }
     }
 
+    fun setMusicQuality(q: uz.vohid.uploatv.data.MusicQuality) = viewModelScope.launch { repo.setMusicQuality(q) }
+    fun setMusicCover(on: Boolean) = viewModelScope.launch { repo.setMusicCover(on) }
+    fun setMusicTree(uri: String?) = viewModelScope.launch { repo.setMusicTree(uri) }
     fun setFormat(f: uz.vohid.uploatv.data.MediaFormat) = viewModelScope.launch { repo.setFormat(f) }
     fun setSkipDownloaded(on: Boolean) = viewModelScope.launch { repo.setSkipDownloaded(on) }
     fun setFragmentThreads(n: Int) = viewModelScope.launch { repo.setFragmentThreads(n) }

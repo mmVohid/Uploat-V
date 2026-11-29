@@ -34,6 +34,14 @@ enum class Quality(val label: String, val height: Int?) {
     P360("360p", 360),
 }
 
+/** MP3 sifati (yt-dlp --audio-quality): eng yaxshi VBR yoki aniq bitrate. */
+enum class MusicQuality(val label: String, val arg: String) {
+    BEST("Eng yaxshi", "0"),
+    K320("320 kbps", "320K"),
+    K192("192 kbps", "192K"),
+    K128("128 kbps", "128K"),
+}
+
 /** Yuklanadigan fayl turi: video (MP4) yoki faqat ovoz (MP3). */
 enum class MediaFormat(val label: String) {
     MP4("MP4"),
@@ -119,6 +127,12 @@ data class AppSettings(
     val skipDownloaded: Boolean = true,
     /** Yuklash turi: standart MP4, MP3 tanlansa faqat ovoz yuklanadi. */
     val format: MediaFormat = MediaFormat.MP4,
+    /** MP3 sifati. */
+    val musicQuality: MusicQuality = MusicQuality.BEST,
+    /** MP3 fayliga muqova rasmini joylash. */
+    val musicCover: Boolean = true,
+    /** Musiqa uchun alohida papka (SAF); bo'lmasa umumiy papka yoki Download/Uploat-V/Musiqa. */
+    val musicTreeUri: String? = null,
     val fileNameTemplate: FileNameTemplate = FileNameTemplate.TITLE_ID,
     val bulkMode: BulkMode = BulkMode.MANUAL,
     /** Yangi versiya haqida xabar berish (GitHub Releases tekshiriladi). */

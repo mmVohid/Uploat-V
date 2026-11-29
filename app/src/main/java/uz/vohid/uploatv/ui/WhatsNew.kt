@@ -74,6 +74,11 @@ object Changelog {
             date = "29-noyabr 2026",
             items = listOf(
                 ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Sozlamalar tartibli va qidiruvli",
+                    "Yuklash bo'limi mavzular bo'yicha bo'lindi, tepada qidiruv paydo bo'ldi. Musiqa uchun alohida sahifa: MP3 sifati, muqova rasmi va alohida papka.",
+                ),
+                ChangeItem(
                     Icons.Rounded.MusicNote,
                     "MP3: faqat ovoz",
                     "Ulashish menyusidagi «Tezkor musiqa yuklash» orqali faqat ovozni MP3 qilib yuklang. Musiqalar alohida sahifada ko'rinadi.",

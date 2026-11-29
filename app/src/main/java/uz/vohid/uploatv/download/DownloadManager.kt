@@ -417,8 +417,11 @@ object DownloadManager {
             if (get(id)?.status == Status.CANCELED) return
 
             mutate(id) { it.copy(detail = "Saqlanmoqda…", progress = 1f) }
-            val treeUri = s.saveTreeUri
-            val saved = if (treeUri != null) saveToTree(dir, Uri.parse(treeUri)) else saveToDownloads(dir)
+            val music = item.format == MediaFormat.MP3
+            // Musiqa: alohida papka, bo'lmasa umumiy papka; standartda Download/Uploat-V/Musiqa
+            val treeUri = if (music) (s.musicTreeUri ?: s.saveTreeUri) else s.saveTreeUri
+            val defaultFolder = if (music) "$DEFAULT_FOLDER/Musiqa" else DEFAULT_FOLDER
+            val saved = if (treeUri != null) saveToTree(dir, Uri.parse(treeUri)) else saveToDownloads(dir, defaultFolder)
             if (saved.isEmpty()) {
                 // Playlistdagi hamma video avval yuklangan: xato emas, shunchaki yangisi yo'q
                 if (item.playlist && item.skipDownloaded && !item.incognito && skipped > 0) {
@@ -447,7 +450,7 @@ object DownloadManager {
                     ).joinToString(" · "),
                     savedUri = saved.first().first,
                     mime = saved.first().second,
-                    savedTo = if (treeUri != null) describeTree(Uri.parse(treeUri)) else DEFAULT_FOLDER,
+                    savedTo = if (treeUri != null) describeTree(Uri.parse(treeUri)) else defaultFolder,
                 )
             }
         } catch (e: CancellationException) {
@@ -503,8 +506,12 @@ object DownloadManager {
                 addOption("-f", "ba/b")
                 addOption("-x")
                 addOption("--audio-format", "mp3")
-                addOption("--audio-quality", "0")
+                addOption("--audio-quality", s.musicQuality.arg)
                 addOption("--embed-metadata")
+                if (s.musicCover) {
+                    addOption("--embed-thumbnail")
+                    addOption("--convert-thumbnails", "jpg")
+                }
             } else {
                 val h = item.quality.height
                 val selector = if (h == null) "bv*+ba/b" else "bv*[height<=$h]+ba/b[height<=$h]/b"
@@ -540,14 +547,14 @@ object DownloadManager {
     }
 
     /** Vaqtinchalik papkadagi tayyor fayllarni MediaStore orqali Download/Uploat-V ga ko'chiradi. */
-    private fun saveToDownloads(dir: File): List<Pair<String, String>> {
+    private fun saveToDownloads(dir: File, folder: String = DEFAULT_FOLDER): List<Pair<String, String>> {
         val resolver = app.contentResolver
         return listResultFiles(dir).map { file ->
             val mime = mimeOf(file)
             val values = ContentValues().apply {
                 put(MediaStore.Downloads.DISPLAY_NAME, file.name)
                 put(MediaStore.Downloads.MIME_TYPE, mime)
-                put(MediaStore.Downloads.RELATIVE_PATH, "Download/Uploat-V")
+                put(MediaStore.Downloads.RELATIVE_PATH, folder)
                 put(MediaStore.Downloads.IS_PENDING, 1)
             }
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)

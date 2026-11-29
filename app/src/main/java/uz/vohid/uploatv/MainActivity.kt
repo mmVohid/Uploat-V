@@ -74,6 +74,8 @@ import androidx.navigation.compose.rememberNavController
 import uz.vohid.uploatv.ui.AboutScreen
 import uz.vohid.uploatv.ui.AppearanceScreen
 import uz.vohid.uploatv.ui.DownloadSettingsScreen
+import uz.vohid.uploatv.ui.MusicSettingsScreen
+import uz.vohid.uploatv.ui.DownloadHubScreen
 import uz.vohid.uploatv.ui.EngineScreen
 import uz.vohid.uploatv.ui.HomeScreen
 import uz.vohid.uploatv.ui.HomeViewModel
@@ -308,7 +310,14 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             }
             composable(SettingsRoutes.APPEARANCE) { AppearanceScreen(settingsVm) { nav.popBackStack() } }
             composable(SettingsRoutes.ENGINE) { EngineScreen(settingsVm) { nav.popBackStack() } }
-            composable(SettingsRoutes.DOWNLOAD) { DownloadSettingsScreen(settingsVm) { nav.popBackStack() } }
+            composable(SettingsRoutes.DOWNLOAD) {
+                DownloadHubScreen(settingsVm, onNavigate = { nav.navigate(it) }) { nav.popBackStack() }
+            }
+            composable(SettingsRoutes.DL_VIDEO) { DownloadSettingsScreen(settingsVm, "video") { nav.popBackStack() } }
+            composable(SettingsRoutes.DL_MUSIC) { MusicSettingsScreen(settingsVm) { nav.popBackStack() } }
+            composable(SettingsRoutes.DL_NETWORK) { DownloadSettingsScreen(settingsVm, "network") { nav.popBackStack() } }
+            composable(SettingsRoutes.DL_LINKS) { DownloadSettingsScreen(settingsVm, "links") { nav.popBackStack() } }
+            composable(SettingsRoutes.DL_COMFORT) { DownloadSettingsScreen(settingsVm, "comfort") { nav.popBackStack() } }
             composable(SettingsRoutes.ABOUT) {
                 AboutScreen(settingsVm, onOpenGuide = { nav.navigate(SettingsRoutes.GUIDE) }) { nav.popBackStack() }
             }
