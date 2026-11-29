@@ -87,11 +87,13 @@ object SettingsIndex {
     fun search(query: String): List<SettingsEntry> {
         val tokens = normalize(query).split(' ', '\t').filter { it.isNotBlank() }
         if (tokens.isEmpty()) return emptyList()
-        return entries
-            .filter { e ->
-                val hay = normalize("${e.title} ${e.path} ${e.keywords}")
-                tokens.all { it in hay }
-            }
-            .sortedBy { e -> if (normalize(e.title).startsWith(tokens.first())) 0 else 1 }
+        return entries.indices
+            .filter { i -> tokens.all { it in haystacks[i] } }
+            .sortedBy { i -> if (titles[i].startsWith(tokens.first())) 0 else 1 }
+            .map { entries[it] }
     }
+
+    // Normalizatsiya bir marta hisoblanadi: har harf bosilganda qayta ishlanmaydi
+    private val haystacks: List<String> by lazy { entries.map { normalize("${it.title} ${it.path} ${it.keywords}") } }
+    private val titles: List<String> by lazy { entries.map { normalize(it.title) } }
 }

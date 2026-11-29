@@ -12,6 +12,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -110,7 +111,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     val events = _events.receiveAsFlow()
 
     /** Yangi versiya chiqqan bo'lsa (va foydalanuvchi yopmagan bo'lsa) banner ma'lumoti. */
-    val update: StateFlow<UpdateUi?> = settings.settings
+    val update: StateFlow<UpdateUi?> = SettingsRepository.shared(app)
         .map { s ->
             val v = s.latestVersion
             val u = s.latestUrl
@@ -122,7 +123,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** "Yangiliklar" tugmasidagi nuqta: yangi yozuv hali ko'rilmagan. */
-    val hasNews: StateFlow<Boolean> = settings.settings
+    val hasNews: StateFlow<Boolean> = SettingsRepository.shared(app)
         .map { it.loaded && it.changelogSeen != Changelog.LATEST_ID }
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
@@ -140,7 +141,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             var first = true
             var onboarded = false
-            settings.settings.collect { s ->
+            SettingsRepository.shared(app).filter { it.loaded }.collect { s ->
                 incognito = s.incognito
                 bulkMode = s.bulkMode
                 settingsFormat = s.format

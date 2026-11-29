@@ -8,12 +8,35 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
 
 class SettingsRepository(private val context: Context) {
+
+    companion object {
+        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        @Volatile
+        private var hot: StateFlow<AppSettings>? = null
+
+        /**
+         * Butun jarayon uchun bitta umumiy sozlamalar oqimi: ilova ochilishida fonda oldindan yuklanadi,
+         * ekranlar va ViewModel'lar har biri alohida xaritalamaydi. Yozishdan keyin o'qish aniq bo'lishi
+         * kerak joylarda (masalan, `first()`) oddiy [settings] ishlatiladi.
+         */
+        fun shared(context: Context): StateFlow<AppSettings> = hot ?: synchronized(this) {
+            hot ?: SettingsRepository(context.applicationContext).settings
+                .stateIn(scope, SharingStarted.Eagerly, AppSettings())
+                .also { hot = it }
+        }
+    }
 
     private object Keys {
         val THEME = stringPreferencesKey("theme")
@@ -66,6 +89,7 @@ class SettingsRepository(private val context: Context) {
         val NOTIFY_PROGRESS_ACTIONS = booleanPreferencesKey("notify_progress_actions")
         val NOTIFY_RESULT_ACTIONS = booleanPreferencesKey("notify_result_actions")
         val NOTIFY_DETAIL = booleanPreferencesKey("notify_detail")
+        val SHOW_ADVANCED = booleanPreferencesKey("show_advanced")
         val PLAYER_SPEED = floatPreferencesKey("player_speed")
         val PLAYER_REPEAT = intPreferencesKey("player_repeat")
         val PLAYER_SHUFFLE = booleanPreferencesKey("player_shuffle")
@@ -128,6 +152,7 @@ class SettingsRepository(private val context: Context) {
             notifyProgressActions = p[Keys.NOTIFY_PROGRESS_ACTIONS] ?: true,
             notifyResultActions = p[Keys.NOTIFY_RESULT_ACTIONS] ?: true,
             notifyDetail = p[Keys.NOTIFY_DETAIL] ?: true,
+            showAdvanced = p[Keys.SHOW_ADVANCED] ?: false,
             playerSpeed = (p[Keys.PLAYER_SPEED] ?: 1f).takeIf { it in PLAYER_SPEEDS } ?: 1f,
             playerRepeat = (p[Keys.PLAYER_REPEAT] ?: 0).coerceIn(0, 2),
             playerShuffle = p[Keys.PLAYER_SHUFFLE] ?: false,
@@ -190,6 +215,7 @@ class SettingsRepository(private val context: Context) {
     suspend fun setNotifySummary(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_SUMMARY] = on }
     suspend fun setNotifyProgressActions(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_PROGRESS_ACTIONS] = on }
     suspend fun setNotifyResultActions(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_RESULT_ACTIONS] = on }
+    suspend fun setShowAdvanced(on: Boolean) = context.dataStore.edit { it[Keys.SHOW_ADVANCED] = on }
     suspend fun setNotifyDetail(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_DETAIL] = on }
     suspend fun setPlayerSpeed(v: Float) = context.dataStore.edit { it[Keys.PLAYER_SPEED] = v.takeIf { s -> s in PLAYER_SPEEDS } ?: 1f }
     suspend fun setPlayerRepeat(v: Int) = context.dataStore.edit { it[Keys.PLAYER_REPEAT] = v.coerceIn(0, 2) }

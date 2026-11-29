@@ -101,9 +101,9 @@ class MainActivity : FragmentActivity() {
         // Ilova qayta yaratilganda (tema, til, jarayon o'chishi) eski ulashilgan havola qayta ishlanmasin
         if (savedInstanceState == null) handleIntent(intent)
 
-        val settingsRepo = SettingsRepository(applicationContext)
+        val shared = SettingsRepository.shared(applicationContext)
         setContent {
-            val settings by settingsRepo.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+            val settings by shared.collectAsStateWithLifecycle()
             UploatTheme(themeMode = settings.themeMode, accent = settings.accent, amoled = settings.amoled) {
                 GlassScaffold {
                     AppRoot(sharedUrl = sharedUrl, onSharedConsumed = { sharedUrl = null })

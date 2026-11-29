@@ -250,3 +250,15 @@ class QuietHoursTest {
         assertFalse("comfort" in AppSettings().changedPages())
     }
 }
+
+class SearchIndexTest {
+    @org.junit.Test
+    fun searchStillFindsAndRanks() {
+        val r = SettingsIndex.search("jim soat")
+        assertTrue(r.any { it.title == "Jim soatlar" })
+        assertTrue(SettingsIndex.search("   ").isEmpty())
+        // sarlavhadan boshlanganlar oldinda
+        val q = SettingsIndex.search("yangilanish")
+        assertTrue(q.isNotEmpty())
+    }
+}

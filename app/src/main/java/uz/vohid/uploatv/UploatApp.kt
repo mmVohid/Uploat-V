@@ -19,6 +19,8 @@ class UploatApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        // Sozlamalar fonda oldindan yuklanadi: birinchi ekran tema bilan darrov chiziladi
+        uz.vohid.uploatv.data.SettingsRepository.shared(this)
         createChannels()
         uz.vohid.uploatv.download.CookieStore.init(this)
         uz.vohid.uploatv.download.Preflight.init(this)
