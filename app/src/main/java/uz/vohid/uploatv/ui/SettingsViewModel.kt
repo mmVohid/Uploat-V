@@ -73,6 +73,15 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPreciseCut(on: Boolean) = viewModelScope.launch { repo.setPreciseCut(on) }
     fun setNotifyOnError(on: Boolean) = viewModelScope.launch { repo.setNotifyOnError(on) }
+    fun setQuietEnabled(on: Boolean) = viewModelScope.launch { repo.setQuietEnabled(on) }
+    fun setQuietStart(min: Int) = viewModelScope.launch { repo.setQuietStart(min) }
+    fun setQuietEnd(min: Int) = viewModelScope.launch { repo.setQuietEnd(min) }
+    fun setDoneSound(v: String) = viewModelScope.launch { repo.setDoneSound(v) }
+    fun setErrorSound(v: String) = viewModelScope.launch { repo.setErrorSound(v) }
+    fun setNotifySummary(on: Boolean) = viewModelScope.launch { repo.setNotifySummary(on) }
+    fun setNotifyProgressActions(on: Boolean) = viewModelScope.launch { repo.setNotifyProgressActions(on) }
+    fun setNotifyResultActions(on: Boolean) = viewModelScope.launch { repo.setNotifyResultActions(on) }
+    fun setNotifyDetail(on: Boolean) = viewModelScope.launch { repo.setNotifyDetail(on) }
     fun setPlayerSpeed(v: Float) = viewModelScope.launch { repo.setPlayerSpeed(v) }
     fun setPlayerRepeat(v: Int) = viewModelScope.launch { repo.setPlayerRepeat(v) }
     fun setPlayerShuffle(on: Boolean) = viewModelScope.launch { repo.setPlayerShuffle(on) }

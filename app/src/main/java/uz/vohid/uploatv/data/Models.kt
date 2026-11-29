@@ -174,6 +174,18 @@ data class AppSettings(
     val extraArgs: String = "",
     /** Yuklashlar sahifalari ochilganda barmoq izi / ekran qulfi so'raladi. */
     val lockDownloads: Boolean = false,
+    /** Jim soatlar: shu vaqtda natija xabarlari tovushsiz va tebranishsiz keladi. */
+    val quietEnabled: Boolean = false,
+    val quietStart: Int = 23 * 60,
+    val quietEnd: Int = 7 * 60,
+    /** Natija xabari tovushi: "" — tizim standarti, "none" — tovushsiz, boshqa — melodiya manzili. */
+    val doneSound: String = "",
+    val errorSound: String = "",
+    /** Har video uchun emas, hamma tugaganda bitta umumiy xabar. */
+    val notifySummary: Boolean = false,
+    val notifyProgressActions: Boolean = true,
+    val notifyResultActions: Boolean = true,
+    val notifyDetail: Boolean = true,
 )
 
 /** Standart qiymatdan farq qiladigan sozlamalar sahifalari: "video", "network", "links", "comfort", "music", "player", "appearance", "engine". */
@@ -183,7 +195,11 @@ fun AppSettings.changedPages(): Set<String> {
         if (defaultQuality != d.defaultQuality || preciseCut != d.preciseCut) add("video")
         if (networkMode != d.networkMode || maxParallel != d.maxParallel || speedLimit != d.speedLimit || fragmentThreads != d.fragmentThreads) add("network")
         if (bulkMode != d.bulkMode || skipDownloaded != d.skipDownloaded || fileNameTemplate != d.fileNameTemplate || customFileName != d.customFileName) add("links")
-        if (notifyOnDone != d.notifyOnDone || notifyOnError != d.notifyOnError || clipShortcut != d.clipShortcut || doneVibration != d.doneVibration) add("comfort")
+        if (notifyOnDone != d.notifyOnDone || notifyOnError != d.notifyOnError || clipShortcut != d.clipShortcut || doneVibration != d.doneVibration ||
+            quietEnabled != d.quietEnabled || quietStart != d.quietStart || quietEnd != d.quietEnd || doneSound != d.doneSound || errorSound != d.errorSound ||
+            notifySummary != d.notifySummary || notifyProgressActions != d.notifyProgressActions || notifyResultActions != d.notifyResultActions ||
+            notifyDetail != d.notifyDetail
+        ) add("comfort")
         if (musicQuality != d.musicQuality || musicCover != d.musicCover) add("music")
         if (playerSpeed != d.playerSpeed || playerRepeat != d.playerRepeat || playerShuffle != d.playerShuffle) add("player")
         if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled) add("appearance")

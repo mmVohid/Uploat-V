@@ -78,6 +78,11 @@ object Changelog {
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Speed,
+                    "Bildirishnomalar sozlamalari",
+                    "Jim soatlar, tugash va xato tovushini tanlash, hamma tugaganda bitta xabar, xabarda Pauza/Bekor qilish/Davom etish va Ochish/Ulashish tugmalari",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Speed,
                     "O'z fayl nomi shabloni",
                     "Yuklash sozlamalarida {uploader} - {title} kabi shablon yozing: oldindan ko'rish va tez qo'shish tugmalari bor",
                 ),

@@ -57,6 +57,15 @@ class SettingsRepository(private val context: Context) {
         val FILE_TEMPLATE = stringPreferencesKey("file_name_template")
         val PRECISE_CUT = booleanPreferencesKey("precise_cut")
         val NOTIFY_ERROR = booleanPreferencesKey("notify_on_error")
+        val QUIET_ON = booleanPreferencesKey("quiet_on")
+        val QUIET_START = intPreferencesKey("quiet_start")
+        val QUIET_END = intPreferencesKey("quiet_end")
+        val DONE_SOUND = stringPreferencesKey("done_sound")
+        val ERROR_SOUND = stringPreferencesKey("error_sound")
+        val NOTIFY_SUMMARY = booleanPreferencesKey("notify_summary")
+        val NOTIFY_PROGRESS_ACTIONS = booleanPreferencesKey("notify_progress_actions")
+        val NOTIFY_RESULT_ACTIONS = booleanPreferencesKey("notify_result_actions")
+        val NOTIFY_DETAIL = booleanPreferencesKey("notify_detail")
         val PLAYER_SPEED = floatPreferencesKey("player_speed")
         val PLAYER_REPEAT = intPreferencesKey("player_repeat")
         val PLAYER_SHUFFLE = booleanPreferencesKey("player_shuffle")
@@ -110,6 +119,15 @@ class SettingsRepository(private val context: Context) {
             fileNameTemplate = p[Keys.FILE_TEMPLATE].toEnum(FileNameTemplate.TITLE_ID),
             preciseCut = p[Keys.PRECISE_CUT] ?: false,
             notifyOnError = p[Keys.NOTIFY_ERROR] ?: true,
+            quietEnabled = p[Keys.QUIET_ON] ?: false,
+            quietStart = (p[Keys.QUIET_START] ?: (23 * 60)).coerceIn(0, 1439),
+            quietEnd = (p[Keys.QUIET_END] ?: (7 * 60)).coerceIn(0, 1439),
+            doneSound = p[Keys.DONE_SOUND] ?: "",
+            errorSound = p[Keys.ERROR_SOUND] ?: "",
+            notifySummary = p[Keys.NOTIFY_SUMMARY] ?: false,
+            notifyProgressActions = p[Keys.NOTIFY_PROGRESS_ACTIONS] ?: true,
+            notifyResultActions = p[Keys.NOTIFY_RESULT_ACTIONS] ?: true,
+            notifyDetail = p[Keys.NOTIFY_DETAIL] ?: true,
             playerSpeed = (p[Keys.PLAYER_SPEED] ?: 1f).takeIf { it in PLAYER_SPEEDS } ?: 1f,
             playerRepeat = (p[Keys.PLAYER_REPEAT] ?: 0).coerceIn(0, 2),
             playerShuffle = p[Keys.PLAYER_SHUFFLE] ?: false,
@@ -164,6 +182,15 @@ class SettingsRepository(private val context: Context) {
     suspend fun setFileNameTemplate(t: FileNameTemplate) = context.dataStore.edit { it[Keys.FILE_TEMPLATE] = t.name }
     suspend fun setPreciseCut(on: Boolean) = context.dataStore.edit { it[Keys.PRECISE_CUT] = on }
     suspend fun setNotifyOnError(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_ERROR] = on }
+    suspend fun setQuietEnabled(on: Boolean) = context.dataStore.edit { it[Keys.QUIET_ON] = on }
+    suspend fun setQuietStart(min: Int) = context.dataStore.edit { it[Keys.QUIET_START] = min.coerceIn(0, 1439) }
+    suspend fun setQuietEnd(min: Int) = context.dataStore.edit { it[Keys.QUIET_END] = min.coerceIn(0, 1439) }
+    suspend fun setDoneSound(v: String) = context.dataStore.edit { it[Keys.DONE_SOUND] = v }
+    suspend fun setErrorSound(v: String) = context.dataStore.edit { it[Keys.ERROR_SOUND] = v }
+    suspend fun setNotifySummary(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_SUMMARY] = on }
+    suspend fun setNotifyProgressActions(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_PROGRESS_ACTIONS] = on }
+    suspend fun setNotifyResultActions(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_RESULT_ACTIONS] = on }
+    suspend fun setNotifyDetail(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_DETAIL] = on }
     suspend fun setPlayerSpeed(v: Float) = context.dataStore.edit { it[Keys.PLAYER_SPEED] = v.takeIf { s -> s in PLAYER_SPEEDS } ?: 1f }
     suspend fun setPlayerRepeat(v: Int) = context.dataStore.edit { it[Keys.PLAYER_REPEAT] = v.coerceIn(0, 2) }
     suspend fun setPlayerShuffle(on: Boolean) = context.dataStore.edit { it[Keys.PLAYER_SHUFFLE] = on }
@@ -173,7 +200,11 @@ class SettingsRepository(private val context: Context) {
             "video" -> listOf(Keys.QUALITY, Keys.PRECISE_CUT)
             "network" -> listOf(Keys.NETWORK_MODE, Keys.MAX_PARALLEL, Keys.SPEED_LIMIT, Keys.FRAGMENT_THREADS)
             "links" -> listOf(Keys.BULK_MODE, Keys.SKIP_DOWNLOADED, Keys.FILE_TEMPLATE, Keys.CUSTOM_NAME)
-            "comfort" -> listOf(Keys.NOTIFY_DONE, Keys.NOTIFY_ERROR, Keys.CLIP_SHORTCUT, Keys.DONE_VIBRATION)
+            "comfort" -> listOf(
+                Keys.NOTIFY_DONE, Keys.NOTIFY_ERROR, Keys.CLIP_SHORTCUT, Keys.DONE_VIBRATION,
+                Keys.QUIET_ON, Keys.QUIET_START, Keys.QUIET_END, Keys.DONE_SOUND, Keys.ERROR_SOUND,
+                Keys.NOTIFY_SUMMARY, Keys.NOTIFY_PROGRESS_ACTIONS, Keys.NOTIFY_RESULT_ACTIONS, Keys.NOTIFY_DETAIL,
+            )
             "music" -> listOf(Keys.MUSIC_QUALITY, Keys.MUSIC_COVER)
             "player" -> listOf(Keys.PLAYER_SPEED, Keys.PLAYER_REPEAT, Keys.PLAYER_SHUFFLE)
             "appearance" -> listOf(Keys.THEME, Keys.ACCENT, Keys.AMOLED)

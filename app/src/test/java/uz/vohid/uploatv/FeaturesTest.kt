@@ -223,3 +223,30 @@ class NameAndCookieTest {
         assertTrue(p.cookies.containsKey(".example.com|tok"))
     }
 }
+
+class QuietHoursTest {
+    private val q = uz.vohid.uploatv.notify.QuietHours
+
+    @org.junit.Test
+    fun overnightRange() {
+        assertTrue(q.isQuiet(23 * 60 + 30, 23 * 60, 7 * 60))
+        assertTrue(q.isQuiet(3 * 60, 23 * 60, 7 * 60))
+        assertFalse(q.isQuiet(7 * 60, 23 * 60, 7 * 60))
+        assertFalse(q.isQuiet(12 * 60, 23 * 60, 7 * 60))
+    }
+
+    @org.junit.Test
+    fun sameDayRangeAndEmpty() {
+        assertTrue(q.isQuiet(13 * 60, 12 * 60, 14 * 60))
+        assertFalse(q.isQuiet(15 * 60, 12 * 60, 14 * 60))
+        assertFalse(q.isQuiet(5, 600, 600))
+        assertEquals("07:05", q.format(7 * 60 + 5))
+    }
+
+    @org.junit.Test
+    fun notificationSettingsMarkComfortChanged() {
+        assertTrue("comfort" in AppSettings(quietEnabled = true).changedPages())
+        assertTrue("comfort" in AppSettings(notifySummary = true).changedPages())
+        assertFalse("comfort" in AppSettings().changedPages())
+    }
+}

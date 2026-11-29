@@ -49,7 +49,9 @@ import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RestartAlt
@@ -465,8 +467,140 @@ private fun NotificationsSection(vm: SettingsViewModel) {
                     if (want && !enabled) openNotificationSettings()
                 },
             )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.Notifications,
+                title = "Tizim sozlamalari",
+                subtitle = "Kanallar, muhimlik va qulf ekrani ko'rinishi",
+                onClick = { openNotificationSettings() },
+            )
+        }
+
+        SectionLabel("Tovush")
+        SettingsCard {
+            SoundRow("Tugash tovushi", settings.doneSound, uz.vohid.uploatv.notify.ResultChannels.KIND_DONE, vm::setDoneSound)
+            RowDivider()
+            SoundRow("Xato tovushi", settings.errorSound, uz.vohid.uploatv.notify.ResultChannels.KIND_ERROR, vm::setErrorSound)
+        }
+        Caption("Tizim ro'yxatidan melodiya tanlanadi. Jim soatlarda tovush chalinmaydi")
+
+        SectionLabel("Jim soatlar")
+        SettingsCard {
+            SwitchRow(
+                icon = Icons.Rounded.Bedtime,
+                title = "Jim soatlar",
+                subtitle = if (settings.quietEnabled) {
+                    "${uz.vohid.uploatv.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.uploatv.notify.QuietHours.format(settings.quietEnd)} oralig'ida xabarlar tovushsiz va tebranishsiz keladi"
+                } else {
+                    "Masalan tunda xabarlar uyg'otmasligi uchun"
+                },
+                checked = settings.quietEnabled,
+                onChange = vm::setQuietEnabled,
+            )
+            if (settings.quietEnabled) {
+                RowDivider()
+                QuietTimeRow("Boshlanishi", settings.quietStart, vm::setQuietStart)
+                RowDivider()
+                QuietTimeRow("Tugashi", settings.quietEnd, vm::setQuietEnd)
+            }
+        }
+
+        SectionLabel("Xabar ko'rinishi")
+        SettingsCard {
+            SwitchRow(
+                title = "Hamma tugaganda bitta xabar",
+                subtitle = if (settings.notifySummary) "Navbat tugaganda umumiy xabar chiqadi" else "Har video tugashi bilan alohida xabar chiqadi",
+                checked = settings.notifySummary,
+                onChange = vm::setNotifySummary,
+            )
+            RowDivider()
+            SwitchRow(
+                title = "Jarayon xabarida tugmalar",
+                subtitle = "«Pauza» va «Bekor qilish». Pauzadan keyin «Davom etish» xabari chiqadi",
+                checked = settings.notifyProgressActions,
+                onChange = vm::setNotifyProgressActions,
+            )
+            RowDivider()
+            SwitchRow(
+                title = "Tugash xabarida tugmalar",
+                subtitle = "Yuklangan faylni «Ochish» va «Ulashish»",
+                checked = settings.notifyResultActions,
+                onChange = vm::setNotifyResultActions,
+            )
+            RowDivider()
+            SwitchRow(
+                title = "Holat qatori",
+                subtitle = "Jarayon xabarida tezlik va qolgan vaqt ko'rinadi",
+                checked = settings.notifyDetail,
+                onChange = vm::setNotifyDetail,
+            )
         }
     }
+}
+
+@Composable
+private fun QuietTimeRow(title: String, minutes: Int, onPick: (Int) -> Unit) {
+    val context = LocalContext.current
+    ActionRow(
+        icon = Icons.Rounded.Schedule,
+        title = title,
+        subtitle = uz.vohid.uploatv.notify.QuietHours.format(minutes),
+        onClick = {
+            android.app.TimePickerDialog(context, { _, h, m -> onPick(h * 60 + m) }, minutes / 60, minutes % 60, true).show()
+        },
+    )
+}
+
+private fun soundLabel(context: android.content.Context, value: String): String = when (value) {
+    "" -> "Tizim standarti"
+    "none" -> "Tovushsiz"
+    else -> runCatching {
+        android.media.RingtoneManager.getRingtone(context, Uri.parse(value)).getTitle(context)
+    }.getOrNull() ?: "Tanlangan melodiya"
+}
+
+/** Tizim melodiya tanlash oynasini ochadi; natija kanalga yoziladi. */
+@Composable
+private fun SoundRow(title: String, value: String, kind: String, onPick: (String) -> Unit) {
+    val context = LocalContext.current
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        if (r.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        val key = android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI
+        val picked: Uri? = if (Build.VERSION.SDK_INT >= 33) {
+            r.data?.getParcelableExtra(key, Uri::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            r.data?.getParcelableExtra(key)
+        }
+        val v = when {
+            picked == null -> "none"
+            picked == Settings.System.DEFAULT_NOTIFICATION_URI -> ""
+            else -> picked.toString()
+        }
+        uz.vohid.uploatv.notify.ResultChannels.ensure(context, kind, v)
+        onPick(v)
+    }
+    ActionRow(
+        icon = Icons.Rounded.Notifications,
+        title = title,
+        subtitle = remember(value) { soundLabel(context, value) },
+        onClick = {
+            val existing: Uri? = when (value) {
+                "" -> Settings.System.DEFAULT_NOTIFICATION_URI
+                "none" -> null
+                else -> Uri.parse(value)
+            }
+            launcher.launch(
+                Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_NOTIFICATION)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, title)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, Settings.System.DEFAULT_NOTIFICATION_URI)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existing),
+            )
+        },
+    )
 }
 
 // ======================= Pleer =======================
