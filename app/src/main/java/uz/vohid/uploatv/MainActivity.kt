@@ -338,6 +338,7 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             composable(SettingsRoutes.ENGINE) {
                 EngineScreen(settingsVm, onOpenLog = { nav.navigate(SettingsRoutes.ENGINE_LOG) }) { nav.popBackStack() }
             }
+            composable(SettingsRoutes.FAQ) { uz.vohid.uploatv.ui.FaqScreen { nav.popBackStack() } }
             composable(SettingsRoutes.LICENSES) { uz.vohid.uploatv.ui.LicensesScreen { nav.popBackStack() } }
             composable(SettingsRoutes.ENGINE_LOG) { uz.vohid.uploatv.ui.EngineLogScreen { nav.popBackStack() } }
             composable(SettingsRoutes.DIAG) { uz.vohid.uploatv.ui.DiagnosticsScreen(settingsVm) { nav.popBackStack() } }
@@ -357,6 +358,7 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                     settingsVm,
                     onOpenGuide = { nav.navigate(SettingsRoutes.GUIDE) },
                     onOpenLicenses = { nav.navigate(SettingsRoutes.LICENSES) },
+                    onOpenFaq = { nav.navigate(SettingsRoutes.FAQ) },
                 ) { nav.popBackStack() }
             }
             composable(SettingsRoutes.PRIVACY) {

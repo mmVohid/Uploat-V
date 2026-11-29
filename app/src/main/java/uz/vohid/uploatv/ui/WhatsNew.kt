@@ -82,6 +82,11 @@ object Changelog {
                     "Og'ir yuklovchi dvigatel birinchi ekran chizilgach ishga tushadi, shuning uchun ochilish yengilroq",
                 ),
                 ChangeItem(
+                    Icons.Rounded.SystemUpdate,
+                    "Ilova ichida yangilash",
+                    "Yangi versiya chiqsa, «Ilova haqida» da karta paydo bo'ladi: bitta bosishda yuklab, imzosini tekshirib, o'rnatishni boshlaydi. Shuningdek: ko'p so'raladigan savollar, vizual «Tez boshlash» va fikr bildirish",
+                ),
+                ChangeItem(
                     Icons.Rounded.Tune,
                     "Yangilangan «Ilova haqida»",
                     "Chiroyli tepa karta (bosilsa versiya va qurilma ma'lumoti), yuklangan fayllar statistikasi, ixcham «Yordam va aloqa», maxfiylik izohi, muallif va ochiq manba litsenziyalari",

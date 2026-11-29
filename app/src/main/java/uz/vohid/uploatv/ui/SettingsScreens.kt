@@ -80,6 +80,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.StarBorder
+import androidx.compose.material.icons.rounded.RateReview
+import androidx.compose.material.icons.rounded.Help
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Lock
@@ -160,6 +166,7 @@ object SettingsRoutes {
     const val PLAYER = "settings/player"
     const val ENGINE_LOG = "settings/enginelog"
     const val LICENSES = "settings/licenses"
+    const val FAQ = "settings/faq"
     const val DIAG = "settings/diagnostics"
     const val COOKIES = "settings/cookies"
     const val PRIVACY = "settings/privacy"
@@ -1334,7 +1341,7 @@ private fun InfoRow(icon: ImageVector, title: String, text: String) {
 }
 
 @Composable
-fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: () -> Unit, onBack: () -> Unit) {
+fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: () -> Unit, onOpenFaq: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
     val downloads by uz.vohid.uploatv.download.DownloadManager.items.collectAsStateWithLifecycle()
@@ -1342,6 +1349,32 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: 
     var showNews by remember { mutableStateOf(false) }
     var showVersion by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
+    var showFeedback by remember { mutableStateOf(false) }
+    val install by uz.vohid.uploatv.update.ApkInstaller.state.collectAsStateWithLifecycle()
+    // Yuklab bo'lingach o'rnatish oynasi o'zi ochiladi
+    LaunchedEffect(install) {
+        val s = install
+        if (s is uz.vohid.uploatv.update.ApkInstaller.State.Ready) {
+            uz.vohid.uploatv.update.ApkInstaller.install(context, s.file)
+        }
+    }
+    if (showFeedback) {
+        FeedbackDialog(
+            onDismiss = { showFeedback = false },
+            onSend = { stars, text ->
+                showFeedback = false
+                val msg = buildString {
+                    append("Fikr: ").append("★".repeat(stars)).append("☆".repeat(5 - stars)).append(" ($stars/5)\n")
+                    if (text.isNotBlank()) append(text.trim()).append("\n")
+                    append("\n").append(deviceInfo(engine.version))
+                }
+                context.getSystemService(android.content.ClipboardManager::class.java)
+                    .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V fikr", msg))
+                android.widget.Toast.makeText(context, "Fikr nusxalandi. Botga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
+                openExternal(context, "https://t.me/mmvohidbot")
+            },
+        )
+    }
     if (showNews) {
         WhatsNewSheet(onSeen = vm::markNewsSeen, onDismiss = { showNews = false })
     }
@@ -1430,6 +1463,21 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: 
             )
         }
 
+        val latest = settings.latestVersion
+        if (latest != null && uz.vohid.uploatv.update.UpdateChecker.isNewer(latest, BuildConfig.VERSION_NAME)) {
+            UpdateCard(
+                version = latest,
+                state = install,
+                onStart = { uz.vohid.uploatv.update.ApkInstaller.start(context) },
+                onInstall = { f -> uz.vohid.uploatv.update.ApkInstaller.install(context, f) },
+                onRetry = {
+                    uz.vohid.uploatv.update.ApkInstaller.reset()
+                    uz.vohid.uploatv.update.ApkInstaller.start(context)
+                },
+                onOpenPage = { openUrl(context, "$REPO_URL/releases/latest") },
+            )
+        }
+
         if (doneItems.isNotEmpty()) {
             SectionLabel("Statistika")
             SettingsCard {
@@ -1499,6 +1547,20 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: 
                 title = "Foydalanish qo'llanmasi",
                 subtitle = "Havola qo'shish, yuklash, akkauntlar va boshqalar",
                 onClick = onOpenGuide,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.Help,
+                title = "Ko'p so'raladigan savollar",
+                subtitle = "Yuklanmasa, sifat, muqova, fayllar qayerda",
+                onClick = onOpenFaq,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.RateReview,
+                title = "Fikr bildirish",
+                subtitle = "Baho va izohni Telegram botga yuboring",
+                onClick = { showFeedback = true },
             )
             RowDivider()
             ActionRow(
@@ -2214,6 +2276,18 @@ private val GUIDE = listOf(
 @Composable
 fun GuideScreen(onBack: () -> Unit) {
     SettingsPage(title = "Foydalanish qo'llanmasi", onBack = onBack) {
+        SectionLabel("Tez boshlash")
+        SettingsCard {
+            Row(
+                Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                QuickStep(1, Icons.Rounded.ContentCopy, "Havolani nusxalang")
+                QuickStep(2, Icons.Rounded.Link, "«Havolani joylash» ni bosing")
+                QuickStep(3, Icons.Rounded.CloudDownload, "Yuklashni kuzating")
+            }
+        }
+        SectionLabel("Batafsil")
         GUIDE.forEach { (title, text) ->
             SettingsCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -2239,3 +2313,165 @@ private fun openExternal(context: android.content.Context, url: String) {
 
 /** GitHub Sponsors sahifasi tayyor bo'lgach shu yerga havola yoziladi (masalan, https://github.com/sponsors/<login>); bo'sh bo'lsa, tugma ko'rinmaydi. */
 private const val SPONSORS_URL = ""
+
+
+@Composable
+private fun QuickStep(number: Int, icon: ImageVector, text: String) {
+    Column(Modifier.width(96.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(
+            Modifier.size(56.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(28.dp))
+        }
+        Text("$number", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun UpdateCard(
+    version: String,
+    state: uz.vohid.uploatv.update.ApkInstaller.State,
+    onStart: () -> Unit,
+    onInstall: (java.io.File) -> Unit,
+    onRetry: () -> Unit,
+    onOpenPage: () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Yangi versiya mavjud", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(
+                    "$version · hozir ${BuildConfig.VERSION_NAME}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                )
+            }
+        }
+        when (state) {
+            is uz.vohid.uploatv.update.ApkInstaller.State.Downloading -> {
+                LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
+                Text("Yuklanmoqda… ${(state.progress * 100).toInt()}%", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+            }
+            is uz.vohid.uploatv.update.ApkInstaller.State.Ready -> {
+                FilledTonalButton(onClick = { onInstall(state.file) }, modifier = Modifier.fillMaxWidth()) { Text("O'rnatish") }
+                Text(
+                    "Agar so'ralsa, «Noma'lum manbalardan o'rnatish» ruxsatini bering va ortga qaytib, yana «O'rnatish» ni bosing",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                )
+            }
+            is uz.vohid.uploatv.update.ApkInstaller.State.Failed -> {
+                Text(state.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilledTonalButton(onClick = onRetry) { Text("Qayta urinish") }
+                    androidx.compose.material3.TextButton(onClick = onOpenPage) { Text("Sahifada ochish") }
+                }
+            }
+            uz.vohid.uploatv.update.ApkInstaller.State.Idle -> {
+                FilledTonalButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Yuklab olish va o'rnatish") }
+                androidx.compose.material3.TextButton(onClick = onOpenPage) { Text("Nima yangi (GitHub)") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeedbackDialog(onDismiss: () -> Unit, onSend: (Int, String) -> Unit) {
+    var stars by remember { mutableStateOf(0) }
+    var text by remember { mutableStateOf("") }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Fikr bildirish") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Ilova sizga yoqdimi?", style = MaterialTheme.typography.bodyMedium)
+                Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
+                    (1..5).forEach { i ->
+                        IconButton(onClick = { stars = i }) {
+                            Icon(
+                                if (i <= stars) Icons.Rounded.Star else Icons.Rounded.StarBorder,
+                                contentDescription = "$i yulduz",
+                                tint = if (i <= stars) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                                modifier = Modifier.size(32.dp),
+                            )
+                        }
+                    }
+                }
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it.take(500) },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Izoh (ixtiyoriy)") },
+                    minLines = 2,
+                    maxLines = 5,
+                )
+                Text(
+                    "Yuborish: fikr nusxalanadi va @mmvohidbot chati ochiladi, «Yopishtirish» ni bosing",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = { onSend(stars, text) }, enabled = stars > 0) { Text("Yuborish") }
+        },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Bekor qilish") } },
+    )
+}
+
+private val FAQ_ITEMS = listOf(
+    "Nega video yuklanmadi?" to "Avval internetni va havola ochiq ekanini tekshiring. Keyin Sozlamalar › Yuklovchi bo'limida yt-dlp'ni yangilang: saytlar tez-tez o'zgaradi. Instagram kabi yoki yosh cheklovi bor videolar uchun Maxfiylik › Cookies orqali saytga kiring. Hal bo'lmasa, Ilova haqida › Yordam va aloqa › Xato jurnali orqali yuboring.",
+    "Qaysi sifatni tanlash kerak?" to "«Eng yaxshi» eng yuqori sifatni oladi, lekin fayl katta bo'ladi. Telefon uchun odatda 1080p yetarli. Mobil internetda trafikni tejash uchun 480p yoki 360p tanlang.",
+    "MP3 muqovasi qayerda?" to "Sozlamalar › Yuklash › Musiqa bo'limida «Muqova rasmi» yoqilgan bo'lsa, rasm MP3 fayliga joylanadi. Ilovaning musiqa pleerida u ko'rinadi; ba'zi boshqa pleerlar muqovani ko'rsatmasligi mumkin.",
+    "Yuklangan fayllar qayerda?" to "Videolar Download/Uploat-V papkasida, musiqa Download/Uploat-V/Musiqa papkasida. Sozlamalar › Yuklash bo'limida papkani o'zingiz tanlashingiz mumkin.",
+    "Playlistni qayta yuklasam nima bo'ladi?" to "«Yuklanganlarini o'tkazib yuborish» yoqilgan bo'lsa (odatda yoqiq), faqat yangi videolar yuklanadi. Bu inkognito rejimida ishlamaydi.",
+    "Videoning faqat bir qismini qanday yuklayman?" to "Havolani tekshirgach, «Faqat bir qismini yuklash» ni yoqing va boshlanish hamda tugash vaqtini 1:20 ko'rinishida yozing. Kesish joyi bir necha soniyaga farq qilishi mumkin; aniqroq kesish Sozlamalar › Yuklash › Video bo'limida yoqiladi (sekinroq).",
+    "Yuklash fonda to'xtab qoladi" to "Telefon ilovani fonda cheklashi mumkin. Sozlamalar › Muammolarni tekshirish bo'limida «Batareya cheklovisiz ishlash» ni ruxsat bering va bildirishnomalarni yoqing.",
+    "Yuklashlarimni qanday yashiraman?" to "Maxfiylik bo'limida «Inkognito» tarix saqlamaydi, «Yuklashlarni qulflash» esa Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopadi.",
+)
+
+@Composable
+fun FaqScreen(onBack: () -> Unit) {
+    SettingsPage(title = "Ko'p so'raladigan savollar", onBack = onBack) {
+        FAQ_ITEMS.forEach { (q, a) ->
+            var open by remember { mutableStateOf(false) }
+            SettingsCard {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { open = !open }
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(q, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                        Icon(
+                            if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = if (open) "Yopish" else "Ochish",
+                            tint = MaterialTheme.colorScheme.outline,
+                        )
+                    }
+                    if (open) {
+                        Text(a, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
