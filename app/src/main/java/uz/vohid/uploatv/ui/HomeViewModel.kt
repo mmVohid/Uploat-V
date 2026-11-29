@@ -128,6 +128,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     val banner: StateFlow<EngineBannerUi> = EngineWatch.banner
 
+    private var settingsFormat = uz.vohid.uploatv.data.MediaFormat.MP4
+    private var lastSettingsFormat: uz.vohid.uploatv.data.MediaFormat? = null
+
     init {
         viewModelScope.launch {
             var first = true
@@ -135,9 +138,12 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             settings.settings.collect { s ->
                 incognito = s.incognito
                 bulkMode = s.bulkMode
-                _ui.update {
-                    if (it.skipDownloaded == s.skipDownloaded && it.format == s.format) it
-                    else it.copy(skipDownloaded = s.skipDownloaded, format = s.format)
+                settingsFormat = s.format
+                _ui.update { if (it.skipDownloaded == s.skipDownloaded) it else it.copy(skipDownloaded = s.skipDownloaded) }
+                // Sozlamadagi tur o'zgargandagina ekrandagi tur yangilanadi: pastdagi tugma tanlovi saqlanib turadi
+                if (s.format != lastSettingsFormat) {
+                    lastSettingsFormat = s.format
+                    _ui.update { it.copy(format = s.format) }
                 }
                 if (first) {
                     first = false
@@ -182,8 +188,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Bufer matnidan havola(lar) olinadi. Havola topilmasa false. */
-    fun onPaste(text: String): Boolean {
+    /** [format] berilsa (pastdagi «Video» / «Musiqa» tugmasi), shu yuklash uchun tur majburlanadi. */
+    fun onPaste(text: String, format: uz.vohid.uploatv.data.MediaFormat? = null): Boolean {
         val urls = extractUrls(text)
+        if (urls.isNotEmpty() && format != null) _ui.update { it.copy(format = format) }
         return when {
             urls.isEmpty() -> false
             urls.size == 1 -> {
@@ -232,7 +240,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private fun enqueueUrls(urls: List<String>) {
         val active = DownloadManager.items.value.filter { it.isActive }.map { UrlCleaner.key(it.url) }.toSet()
         val fresh = urls.filter { UrlCleaner.key(it) !in active }
-        fresh.forEach { DownloadManager.quickDownload(it) }
+        val format = _ui.value.format
+        fresh.forEach { DownloadManager.quickDownload(it, format) }
+        _ui.update { it.copy(format = settingsFormat) }
         _events.trySend(
             if (fresh.isEmpty()) "Bu havolalar allaqachon yuklanmoqda" else "${fresh.size} ta havola navbatga qo'shildi",
         )
@@ -253,7 +263,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         // Joylash/ulashishda kuzatuv qismlari olib tashlanadi; qo'lda yozilayotgan matn o'zgartirilmaydi
         val text = if (immediate && looksLikeUrl(value.trim())) UrlCleaner.clean(value) else value
         _ui.update {
-            it.copy(url = text, info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null)
+            it.copy(
+                url = text, info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null,
+                // Maydon tozalansa, tur sozlamadagi standartga qaytadi
+                format = if (text.isBlank()) settingsFormat else it.format,
+            )
         }
         if (!looksLikeUrl(text.trim())) return
         startFetch(immediate)
@@ -301,7 +315,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 incognito = incognito,
             )
         )
-        _ui.update { it.copy(url = "", info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null) }
+        _ui.update { it.copy(url = "", info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, format = settingsFormat) }
         return true
     }
 

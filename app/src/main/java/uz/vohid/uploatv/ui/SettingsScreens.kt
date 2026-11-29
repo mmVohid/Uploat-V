@@ -160,7 +160,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         if (banner.phase != BannerPhase.HIDDEN) {
             EngineBanner(state = banner, onUpdate = EngineWatch::update, onDismiss = EngineWatch::dismiss)
         }
-        val downloadSubtitle = "${if (settings.format == uz.vohid.uploatv.data.MediaFormat.MP3) "MP3" else settings.defaultQuality.label} · " +
+        val downloadSubtitle = "${if (settings.format == uz.vohid.uploatv.data.MediaFormat.MP3) "MP3" else "MP4 · ${settings.defaultQuality.label}"} · " +
             (settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER)
         val privacySubtitle = buildString {
             append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito o'chiq")
@@ -186,7 +186,11 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryRow(
                 icon = Icons.Rounded.Palette,
                 title = "Tashqi ko'rinish",
-                subtitle = settings.themeMode.label,
+                subtitle = buildString {
+                    append(settings.themeMode.label)
+                    append(" · ").append(settings.accent.label)
+                    if (settings.amoled) append(" · AMOLED")
+                },
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
             )
             CategoryDivider()
@@ -1549,7 +1553,7 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
 // ======================= Foydalanish qo'llanmasi =======================
 
 private val GUIDE = listOf(
-    "1. Yuklash" to "Havolani nusxalang va «Havolani joylash» ni bosing, so'ng «Videoni yuklash». " +
+    "1. Yuklash" to "Havolani nusxalang va «Video» (MP4) yoki «Musiqa» (MP3) tugmasini bosing, so'ng «Yuklash» tugmasini. " +
         "Yoki boshqa ilovada «Ulashish» → «Uploat-V».",
     "2. Tezkor yuklash" to "Ulashishda «Tezkor video yuklash» yoki «Tezkor musiqa yuklash» ni tanlasangiz, ilova ochilmasdan fonda MP4 yoki MP3 yuklanadi. «Ilovani ochish» havolani ilovaga qo'yadi.",
     "3. Yuklashlar" to "Pastdagi yuklashlar ikonkasi ro'yxatni ochadi. Bir vaqtda 2 ta video yuklanadi, qolganlari " +
