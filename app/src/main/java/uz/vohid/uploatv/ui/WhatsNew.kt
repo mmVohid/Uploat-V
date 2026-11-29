@@ -73,10 +73,25 @@ data class ChangeEntry(val id: String, val title: String, val date: String?, val
 object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
-            id = "2026-11-29",
-            title = "Keyingi versiya",
+            id = "v1.2.0",
+            title = "Versiya 1.2.0",
             date = "29-noyabr 2026",
             items = listOf(
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Sozlamalar sodda va tushunarli",
+                    "Uzun sahifalarda ikkinchi darajali bo'limlar yig'iladi, nomlar oddiylashtirildi. Sarlavhadagi «?» tugmasi har bir bo'lim nima uchunligini ko'rsatadi. Pastda «Hamma sozlamalarni standartga qaytarish» tugmasi bor",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Qo'llanma va Yangiliklar oynalari",
+                    "To'liq ekranda ochiladi va pastga tortilganda siljimaydi: ✕ yoki orqaga tugmasi bilan yopiladi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Xato xabarlari aniqroq",
+                    "Xatoning sababi va qayerda yuz bergani ko'rsatiladi, shuning uchun muammoni tezroq topish mumkin. Instagram va boshqa saytlardagi yuklash xatosi tuzatildi",
+                ),
                 ChangeItem(
                     Icons.Rounded.Speed,
                     "Bildirishnomalar sozlamalari",
@@ -105,12 +120,12 @@ object Changelog {
                 ChangeItem(
                     Icons.Rounded.SystemUpdate,
                     "Ilova ichida yangilash",
-                    "Yangi versiya chiqsa, «Ilova haqida» da karta paydo bo'ladi: bitta bosishda yuklab, imzosini tekshirib, o'rnatishni boshlaydi. Shuningdek: ko'p so'raladigan savollar, vizual «Tez boshlash» va fikr bildirish",
+                    "Yangi versiya chiqsa, «Ilova haqida» da karta paydo bo'ladi: bitta bosishda yuklab, imzosini tekshirib, o'rnatishni boshlaydi. Shuningdek: ko'p so'raladigan savollar va vizual «Tez boshlash»",
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
                     "Yangilangan «Ilova haqida»",
-                    "Chiroyli tepa karta (bosilsa versiya va qurilma ma'lumoti), yuklangan fayllar statistikasi, ixcham «Yordam va aloqa», maxfiylik izohi, muallif va ochiq manba litsenziyalari",
+                    "Chiroyli tepa karta (bosilsa versiya va qurilma ma'lumoti), yuklangan fayllar statistikasi, Telegram kanal, muallif va ochiq manba litsenziyalari. Yordam va aloqa «Muammolarni tekshirish» ga, maxfiylik izohi «Maxfiylik» ga ko'chdi",
                 ),
                 ChangeItem(
                     Icons.Rounded.Shield,
@@ -125,7 +140,7 @@ object Changelog {
                 ChangeItem(
                     Icons.Rounded.Tune,
                     "Ilg'or sozlamalar va yordam",
-                    "Yuklovchida qo'shimcha yt-dlp argumentlari va jonli log. «Muammolarni tekshirish» ruxsatlar, internet, joy va dvigatelni tekshiradi. Ilova haqida: aloqa, loyihani qo'llab-quvvatlash (yulduzcha, ulashish) va Telegramda xato yuborish. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi",
+                    "Yuklovchida qo'shimcha yt-dlp argumentlari va jonli log. «Muammolarni tekshirish» ruxsatlar, internet, joy va dvigatelni tekshiradi. Xato jurnalini Telegramda yuborish mumkin. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi",
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
