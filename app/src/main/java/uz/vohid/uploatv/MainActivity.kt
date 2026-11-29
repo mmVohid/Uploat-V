@@ -267,7 +267,7 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                 HomeScreen(
                     vm = homeVm,
                     snackbar = snackbar,
-                    onOpenDownloads = { nav.navigate("downloads") },
+                    onOpenDownloads = { nav.navigate("downloads/${it.name}") },
                     onOpenSettings = { nav.navigate(SettingsRoutes.MAIN) },
                     onErrorAction = { action ->
                         when (action) {
@@ -278,8 +278,11 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                     },
                 )
             }
-            composable("downloads") {
+            composable("downloads/{type}") { entry ->
+                val format = runCatching { uz.vohid.uploatv.data.MediaFormat.valueOf(entry.arguments?.getString("type").orEmpty()) }
+                    .getOrDefault(uz.vohid.uploatv.data.MediaFormat.MP4)
                 DownloadsScreen(
+                    format = format,
                     snackbar = snackbar,
                     onErrorAction = { action, id ->
                         when (action) {

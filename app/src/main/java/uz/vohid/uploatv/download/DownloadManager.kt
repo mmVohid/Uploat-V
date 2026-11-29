@@ -258,10 +258,12 @@ object DownloadManager {
         persist()
     }
 
-    fun clearFinished() {
-        _items.value.filter { !it.isActive }.forEach { netWaiting.remove(it.id); attempts.remove(it.id) }
-        _items.value.filter { !it.isActive }.forEach { item -> scope.launch { tmpDir(item.id).deleteRecursively() } }
-        _items.update { list -> list.filter { it.isActive } }
+    /** Tugagan yuklashlarni tozalaydi; [format] berilsa, faqat shu turdagilarni (video yoki musiqa). */
+    fun clearFinished(format: MediaFormat? = null) {
+        fun removable(it: DownloadItem) = !it.isActive && (format == null || it.format == format)
+        _items.value.filter(::removable).forEach { netWaiting.remove(it.id); attempts.remove(it.id) }
+        _items.value.filter(::removable).forEach { item -> scope.launch { tmpDir(item.id).deleteRecursively() } }
+        _items.update { list -> list.filterNot(::removable) }
         persist()
     }
 

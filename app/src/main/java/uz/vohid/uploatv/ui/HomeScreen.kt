@@ -71,6 +71,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.VideoLibrary
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -131,7 +133,7 @@ import uz.vohid.uploatv.download.formatDuration
 fun HomeScreen(
     vm: HomeViewModel,
     snackbar: SnackbarHostState,
-    onOpenDownloads: () -> Unit,
+    onOpenDownloads: (uz.vohid.uploatv.data.MediaFormat) -> Unit,
     onOpenSettings: () -> Unit,
     onErrorAction: (ErrorAction) -> Unit = {},
 ) {
@@ -157,6 +159,15 @@ fun HomeScreen(
             .map { list -> list.filter { it.isActive }.map { it.id } }
             .distinctUntilChanged()
     }.collectAsStateWithLifecycle(initialValue = emptyList())
+    // Pastdagi Video / Musiqa tugmalaridagi faol yuklashlar soni
+    val activeByType by remember {
+        DownloadManager.items
+            .map { list ->
+                val active = list.filter { it.isActive }
+                active.count { it.format == uz.vohid.uploatv.data.MediaFormat.MP4 } to active.count { it.format == uz.vohid.uploatv.data.MediaFormat.MP3 }
+            }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = 0 to 0)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
@@ -174,7 +185,6 @@ fun HomeScreen(
         value = if (UploatApp.engineReady.isCompleted) 1 else 0
         value = if (runCatching { UploatApp.engineReady.await() }.isSuccess) 1 else 2
     }
-    val activeCount = activeIds.size
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     val pasteFromClipboard: () -> Unit = {
@@ -205,7 +215,14 @@ fun HomeScreen(
     Scaffold(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { HomeHeader(engineState = engineState, hasNews = hasNews, onNews = { showNews = true }) },
+        topBar = {
+            HomeHeader(
+                engineState = engineState,
+                hasNews = hasNews,
+                onNews = { showNews = true },
+                onSettings = onOpenSettings,
+            )
+        },
     ) { pad ->
       val side = adaptiveSidePadding()
       Box(Modifier.fillMaxSize()) {
@@ -342,9 +359,10 @@ fun HomeScreen(
         ) {
             FloatingBar(
                 onPaste = pasteFromClipboard,
-                onDownloads = onOpenDownloads,
-                onSettings = onOpenSettings,
-                activeCount = activeCount,
+                onVideos = { onOpenDownloads(uz.vohid.uploatv.data.MediaFormat.MP4) },
+                onMusic = { onOpenDownloads(uz.vohid.uploatv.data.MediaFormat.MP3) },
+                videoActive = activeByType.first,
+                musicActive = activeByType.second,
                 downloadLabel = run {
                     val bulk = ui.bulk
                     val info = ui.info
@@ -631,7 +649,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
 private val URL_REGEX = Regex("""https?://\S+""")
 
 @Composable
-private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit) {
+private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, onSettings: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Row(
         modifier = Modifier
@@ -665,15 +683,28 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit) {
             }
         }
         NewsButton(hasNews = hasNews, onClick = onNews)
+        Spacer(Modifier.width(8.dp))
+        // Sozlamalar yuqorida, yangiliklar yonida: pastdagi panel kundalik amallarga qoladi
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .glass(CircleShape, tint = scheme.primaryContainer, tintAlpha = 0.4f),
+            contentAlignment = Alignment.Center,
+        ) {
+            IconButton(onClick = onSettings, modifier = Modifier.size(44.dp)) {
+                Icon(Icons.Rounded.Settings, contentDescription = "Sozlamalar", tint = scheme.primary, modifier = Modifier.size(22.dp))
+            }
+        }
     }
 }
 
 @Composable
 private fun FloatingBar(
     onPaste: () -> Unit,
-    onDownloads: () -> Unit,
-    onSettings: () -> Unit,
-    activeCount: Int,
+    onVideos: () -> Unit,
+    onMusic: () -> Unit,
+    videoActive: Int,
+    musicActive: Int,
     /** null bo'lsa — oddiy panel; bo'lmasa asosiy tugma "yuklash" ga aylanadi. */
     downloadLabel: String?,
     downloadEnabled: Boolean,
@@ -726,24 +757,26 @@ private fun FloatingBar(
         }
         if (downloadLabel == null) {
             FilledTonalIconButton(
-                onClick = onDownloads,
+                onClick = onMusic,
                 interactionSource = dlSource,
                 modifier = Modifier
                     .size(52.dp)
                     .pressScale(dlSource),
             ) {
-                BadgedBox(badge = { if (activeCount > 0) Badge { Text("$activeCount") } }) {
-                    Icon(Icons.Rounded.Download, contentDescription = "Yuklashlar")
+                BadgedBox(badge = { if (musicActive > 0) Badge { Text("$musicActive") } }) {
+                    Icon(Icons.Rounded.LibraryMusic, contentDescription = "Musiqa yuklashlari")
                 }
             }
             FilledTonalIconButton(
-                onClick = onSettings,
+                onClick = onVideos,
                 interactionSource = setSource,
                 modifier = Modifier
                     .size(52.dp)
                     .pressScale(setSource),
             ) {
-                Icon(Icons.Rounded.Settings, contentDescription = "Sozlamalar")
+                BadgedBox(badge = { if (videoActive > 0) Badge { Text("$videoActive") } }) {
+                    Icon(Icons.Rounded.VideoLibrary, contentDescription = "Video yuklashlari")
+                }
             }
         }
     }

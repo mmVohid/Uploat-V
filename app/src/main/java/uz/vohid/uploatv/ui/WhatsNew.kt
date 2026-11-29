@@ -79,6 +79,11 @@ object Changelog {
                     "Sozlamalar → Yuklash turi bo'limida MP4 (video) yoki MP3 (musiqa) ni tanlang. Standart: MP4.",
                 ),
                 ChangeItem(
+                    Icons.Rounded.MusicNote,
+                    "Video va musiqa alohida",
+                    "Pastdagi panelda musiqa va video yuklashlari uchun alohida tugma bor. Sozlamalar yuqoriga, yangiliklar yoniga ko'chdi.",
+                ),
+                ChangeItem(
                     Icons.Rounded.Link,
                     "Yangi ulashish variantlari",
                     "Ulashish menyusida «Tezkor video yuklash», «Tezkor musiqa yuklash» va «Ilovani ochish» chiqadi.",

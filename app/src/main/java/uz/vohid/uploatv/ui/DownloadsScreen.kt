@@ -74,12 +74,16 @@ import uz.vohid.uploatv.download.ErrorAction
 /** Barcha yuklashlar: faol va tugaganlar. Tugaganlarni chapga surib o'chirish mumkin. */
 @Composable
 fun DownloadsScreen(
+    format: uz.vohid.uploatv.data.MediaFormat,
     snackbar: SnackbarHostState,
     onErrorAction: (ErrorAction, String) -> Unit,
     onPlay: (String) -> Unit,
     onBack: () -> Unit,
 ) {
-    val items by DownloadManager.items.collectAsStateWithLifecycle()
+    val allItems by DownloadManager.items.collectAsStateWithLifecycle()
+    val isMusic = format == uz.vohid.uploatv.data.MediaFormat.MP3
+    // Video va musiqa alohida sahifalarda ko'rsatiladi
+    val items = remember(allItems, format) { allItems.filter { it.format == format } }
     val queue by DownloadManager.queue.collectAsStateWithLifecycle()
     val currentQueue by rememberUpdatedState(queue)
     val ordered = remember(items, queue) { orderForScreen(items, queue) }
@@ -121,13 +125,13 @@ fun DownloadsScreen(
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
                 }
                 Text(
-                    text = "Yuklashlar",
+                    text = if (isMusic) "Musiqa yuklashlari" else "Video yuklashlari",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f).padding(start = 4.dp),
                 )
                 if (items.any { !it.isActive }) {
-                    TextButton(onClick = DownloadManager::clearFinished) { Text("Tozalash") }
+                    TextButton(onClick = { DownloadManager.clearFinished(format) }) { Text("Tozalash") }
                 }
             }
         },
@@ -149,9 +153,9 @@ fun DownloadsScreen(
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
-                    Text("Hozircha yuklashlar yo'q", style = MaterialTheme.typography.titleMedium)
+                    Text(if (isMusic) "Hozircha musiqa yo'q" else "Hozircha video yo'q", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Yuklangan videolar shu yerda chiqadi",
+                        if (isMusic) "Yuklangan musiqalar shu yerda chiqadi" else "Yuklangan videolar shu yerda chiqadi",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,

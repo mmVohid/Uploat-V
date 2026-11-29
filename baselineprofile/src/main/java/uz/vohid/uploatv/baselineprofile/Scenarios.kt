@@ -50,7 +50,7 @@ fun MacrobenchmarkScope.walkMainScreens() {
         device.waitForIdle()
     }
     // Yuklashlar
-    if (clickDesc("Yuklashlar")) {
+    if (clickDesc("Video yuklashlari")) {
         scrollDown()
         device.pressBack()
         device.waitForIdle()
