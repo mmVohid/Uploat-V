@@ -68,6 +68,33 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { repo.setChangelogSeen(Changelog.LATEST_ID) }
     }
 
+    fun setPreciseCut(on: Boolean) = viewModelScope.launch { repo.setPreciseCut(on) }
+    fun setNotifyOnError(on: Boolean) = viewModelScope.launch { repo.setNotifyOnError(on) }
+    fun setPlayerSpeed(v: Float) = viewModelScope.launch { repo.setPlayerSpeed(v) }
+    fun setPlayerRepeat(v: Int) = viewModelScope.launch { repo.setPlayerRepeat(v) }
+    fun setPlayerShuffle(on: Boolean) = viewModelScope.launch { repo.setPlayerShuffle(on) }
+
+    /** Tarixdagi yuklab olingan fayllarning jami hajmi (video, musiqa). */
+    data class StorageUi(val video: Long? = null, val music: Long? = null)
+    private val _storage = MutableStateFlow(StorageUi())
+    val storage: StateFlow<StorageUi> = _storage.asStateFlow()
+
+    fun refreshStorage() {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val resolver = getApplication<Application>().contentResolver
+            fun size(uri: String): Long = runCatching {
+                resolver.query(android.net.Uri.parse(uri), arrayOf(android.provider.OpenableColumns.SIZE), null, null, null)?.use {
+                    if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else 0L
+                } ?: 0L
+            }.getOrDefault(0L)
+            val done = uz.vohid.uploatv.download.DownloadManager.items.value
+                .filter { it.status == uz.vohid.uploatv.download.Status.DONE && it.savedUri != null && !it.playlist }
+            val music = done.filter { it.format == uz.vohid.uploatv.data.MediaFormat.MP3 }.sumOf { size(it.savedUri!!) }
+            val video = done.filter { it.format != uz.vohid.uploatv.data.MediaFormat.MP3 }.sumOf { size(it.savedUri!!) }
+            _storage.value = StorageUi(video, music)
+        }
+    }
+
     fun setMusicQuality(q: uz.vohid.uploatv.data.MusicQuality) = viewModelScope.launch { repo.setMusicQuality(q) }
     fun setMusicCover(on: Boolean) = viewModelScope.launch { repo.setMusicCover(on) }
     fun setMusicTree(uri: String?) = viewModelScope.launch { repo.setMusicTree(uri) }

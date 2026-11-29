@@ -3,6 +3,7 @@ package uz.vohid.uploatv.data
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -51,6 +52,11 @@ class SettingsRepository(private val context: Context) {
         val MUSIC_COVER = booleanPreferencesKey("music_cover")
         val MUSIC_TREE = stringPreferencesKey("music_tree")
         val FILE_TEMPLATE = stringPreferencesKey("file_name_template")
+        val PRECISE_CUT = booleanPreferencesKey("precise_cut")
+        val NOTIFY_ERROR = booleanPreferencesKey("notify_on_error")
+        val PLAYER_SPEED = floatPreferencesKey("player_speed")
+        val PLAYER_REPEAT = intPreferencesKey("player_repeat")
+        val PLAYER_SHUFFLE = booleanPreferencesKey("player_shuffle")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -95,6 +101,11 @@ class SettingsRepository(private val context: Context) {
             musicTreeUri = p[Keys.MUSIC_TREE],
             fragmentThreads = (p[Keys.FRAGMENT_THREADS] ?: 4).takeIf { it in FRAGMENT_OPTIONS } ?: 4,
             fileNameTemplate = p[Keys.FILE_TEMPLATE].toEnum(FileNameTemplate.TITLE_ID),
+            preciseCut = p[Keys.PRECISE_CUT] ?: false,
+            notifyOnError = p[Keys.NOTIFY_ERROR] ?: true,
+            playerSpeed = (p[Keys.PLAYER_SPEED] ?: 1f).takeIf { it in PLAYER_SPEEDS } ?: 1f,
+            playerRepeat = (p[Keys.PLAYER_REPEAT] ?: 0).coerceIn(0, 2),
+            playerShuffle = p[Keys.PLAYER_SHUFFLE] ?: false,
         )
     }
 
@@ -137,6 +148,11 @@ class SettingsRepository(private val context: Context) {
     suspend fun setSkipDownloaded(on: Boolean) = context.dataStore.edit { it[Keys.SKIP_DOWNLOADED] = on }
     suspend fun setSpeedLimit(l: SpeedLimit) = context.dataStore.edit { it[Keys.SPEED_LIMIT] = l.name }
     suspend fun setFileNameTemplate(t: FileNameTemplate) = context.dataStore.edit { it[Keys.FILE_TEMPLATE] = t.name }
+    suspend fun setPreciseCut(on: Boolean) = context.dataStore.edit { it[Keys.PRECISE_CUT] = on }
+    suspend fun setNotifyOnError(on: Boolean) = context.dataStore.edit { it[Keys.NOTIFY_ERROR] = on }
+    suspend fun setPlayerSpeed(v: Float) = context.dataStore.edit { it[Keys.PLAYER_SPEED] = v.takeIf { s -> s in PLAYER_SPEEDS } ?: 1f }
+    suspend fun setPlayerRepeat(v: Int) = context.dataStore.edit { it[Keys.PLAYER_REPEAT] = v.coerceIn(0, 2) }
+    suspend fun setPlayerShuffle(on: Boolean) = context.dataStore.edit { it[Keys.PLAYER_SHUFFLE] = on }
     suspend fun setClipShortcut(on: Boolean) = context.dataStore.edit { it[Keys.CLIP_SHORTCUT] = on }
     suspend fun setAutoCookies(on: Boolean) = context.dataStore.edit { it[Keys.AUTO_COOKIES] = on }
 
@@ -157,6 +173,9 @@ class SettingsRepository(private val context: Context) {
 
 private inline fun <reified T : Enum<T>> String?.toEnum(default: T): T =
     this?.let { name -> enumValues<T>().firstOrNull { it.name == name } } ?: default
+
+/** Pleer tezligi variantlari. */
+val PLAYER_SPEEDS = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
 
 /** Ruxsat etilgan parcha oqimlari soni. */
 val FRAGMENT_OPTIONS = listOf(4, 8, 16)

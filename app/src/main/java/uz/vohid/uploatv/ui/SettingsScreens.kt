@@ -39,6 +39,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.ContentCut
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Movie
@@ -143,6 +146,7 @@ object SettingsRoutes {
     const val DL_LINKS = "settings/download/links"
     const val DL_COMFORT = "settings/download/comfort"
     const val ABOUT = "settings/about"
+    const val PLAYER = "settings/player"
     const val COOKIES = "settings/cookies"
     const val PRIVACY = "settings/privacy"
     const val GUIDE = "settings/guide"
@@ -233,6 +237,13 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         }
         CategoryGroup {
             CategoryRow(
+                icon = Icons.Rounded.MusicNote,
+                title = "Pleer",
+                subtitle = "Tezlik ${settings.playerSpeed}x · Takrorlash ${when (settings.playerRepeat) { 1 -> "bitta"; 2 -> "hammasi"; else -> "o'chiq" }}",
+                onClick = { onNavigate(SettingsRoutes.PLAYER) },
+            )
+            CategoryDivider()
+            CategoryRow(
                 icon = Icons.Rounded.Palette,
                 title = "Tashqi ko'rinish",
                 subtitle = buildString {
@@ -268,6 +279,7 @@ private fun searchIcon(route: String): ImageVector = when {
     route == SettingsRoutes.DL_NETWORK -> Icons.Rounded.Speed
     route == SettingsRoutes.DL_LINKS -> Icons.Rounded.Link
     route == SettingsRoutes.DL_COMFORT -> Icons.Rounded.Tune
+    route == SettingsRoutes.PLAYER -> Icons.Rounded.MusicNote
     route == SettingsRoutes.PRIVACY || route == SettingsRoutes.COOKIES -> Icons.Rounded.Shield
     route == SettingsRoutes.APPEARANCE -> Icons.Rounded.Palette
     route == SettingsRoutes.ENGINE -> Icons.Rounded.Memory
@@ -393,6 +405,71 @@ private fun NotificationsSection(vm: SettingsViewModel) {
                         }
                     }
                 },
+            )
+            RowDivider()
+            SwitchRow(
+                icon = Icons.Rounded.ErrorOutline,
+                title = "Xatolik haqida xabar",
+                subtitle = if (settings.notifyOnError) "Yuklab bo'lmasa, sababi bilan xabar chiqadi" else "Xato xabarlari chiqmaydi, holat Yuklashlar sahifasida ko'rinadi",
+                checked = enabled && settings.notifyOnError,
+                onChange = { want ->
+                    vm.setNotifyOnError(want)
+                    if (want && !enabled) openNotificationSettings()
+                },
+            )
+        }
+    }
+}
+
+// ======================= Pleer =======================
+
+@Composable
+fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    SettingsPage(title = "Pleer", onBack = onBack) {
+        SectionLabel("Standart tezlik")
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val speeds = uz.vohid.uploatv.data.PLAYER_SPEEDS
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    speeds.forEachIndexed { i, sp ->
+                        SegmentedButton(
+                            selected = settings.playerSpeed == sp,
+                            onClick = { vm.setPlayerSpeed(sp) },
+                            shape = SegmentedButtonDefaults.itemShape(i, speeds.size),
+                            icon = {},
+                        ) { Text("${sp}x", maxLines = 1) }
+                    }
+                }
+            }
+        }
+        Caption("Yangi musiqa navbati boshlanganda shu tezlik qo'llanadi. Pleerning o'zida ham o'zgartirsa bo'ladi")
+
+        SectionLabel("Takrorlash")
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val modes = listOf(0 to "O'chiq", 2 to "Hammasi", 1 to "Bitta")
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    modes.forEachIndexed { i, (value, label) ->
+                        SegmentedButton(
+                            selected = settings.playerRepeat == value,
+                            onClick = { vm.setPlayerRepeat(value) },
+                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            icon = {},
+                        ) { Text(label, maxLines = 1) }
+                    }
+                }
+            }
+        }
+
+        SectionLabel("Tartib")
+        SettingsCard {
+            SwitchRow(
+                icon = Icons.Rounded.Shuffle,
+                title = "Aralashtirib chalish",
+                subtitle = "Yangi navbat boshlanganda treklar tasodifiy tartibda chalinadi",
+                checked = settings.playerShuffle,
+                onChange = vm::setPlayerShuffle,
             )
         }
     }
@@ -689,6 +766,21 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 )
             }
         }
+
+        SectionLabel("Qismni yuklash")
+        SettingsCard {
+            SwitchRow(
+                icon = Icons.Rounded.ContentCut,
+                title = "Aniq kesish",
+                subtitle = if (settings.preciseCut) {
+                    "Qism aniq kesiladi, lekin video qayta kodlanadi va ancha sekin bo'ladi"
+                } else {
+                    "Tez: kesish joyi eng yaqin kalit kadrga tushadi va bir necha soniyaga farq qilishi mumkin"
+                },
+                checked = settings.preciseCut,
+                onChange = vm::setPreciseCut,
+            )
+        }
         }
         if (page == "network") {
         SectionLabel("Tarmoq")
@@ -940,6 +1032,16 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
         Caption("Hamma yuklashlar tugaganda telefon tebranadi. Tanlaganingizda namuna tebranadi")
+
+        SectionLabel("Xotira")
+        SettingsCard {
+            val storage by vm.storage.collectAsStateWithLifecycle()
+            LaunchedEffect(Unit) { vm.refreshStorage() }
+            InfoRow("Video fayllar", storage.video?.let { formatBytes(it) } ?: "Hisoblanmoqda…")
+            RowDivider()
+            InfoRow("Musiqa fayllari", storage.music?.let { formatBytes(it) } ?: "Hisoblanmoqda…")
+        }
+        Caption("Faqat tarixda turgan yuklashlar hisoblanadi. Katta fayllarni Yuklashlar sahifasida tanlab o'chirishingiz mumkin")
 
         SectionLabel("Kesh")
         SettingsCard {

@@ -55,10 +55,11 @@ class DownloadService : Service() {
                 !(it.status == Status.FAILED && DownloadManager.willAutoRetry(it.id))
         }
         if (finished.isNotEmpty()) {
-            val notify = SettingsRepository(this).settings.first().notifyOnDone
+            val st = SettingsRepository(this).settings.first()
             finished.forEach { item ->
                 notified += item.id
-                if (notify) nm.notify(resultId(item.id), buildResult(item))
+                val want = if (item.status == Status.DONE) st.notifyOnDone else st.notifyOnError
+                if (want) nm.notify(resultId(item.id), buildResult(item))
             }
         }
 

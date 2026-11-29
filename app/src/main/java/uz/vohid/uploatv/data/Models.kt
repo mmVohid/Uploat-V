@@ -150,6 +150,14 @@ data class AppSettings(
     /** Qorong'i rejimda fon sof qora (AMOLED). */
     val amoled: Boolean = false,
     val doneVibration: DoneVibration = DoneVibration.SHORT,
+    /** Qismni yuklashda aniq kesish (qayta kodlanadi, sekinroq). */
+    val preciseCut: Boolean = false,
+    /** Yuklash xato bilan tugaganda alohida xabar chiqarish. */
+    val notifyOnError: Boolean = true,
+    /** Musiqa pleeri: yangi navbat boshlanganda qo'llanadigan standart tezlik, takrorlash (0 o'chiq, 1 bitta, 2 hammasi) va aralashtirish. */
+    val playerSpeed: Float = 1f,
+    val playerRepeat: Int = 0,
+    val playerShuffle: Boolean = false,
 )
 
 /** Havola bo'yicha yt-dlp qaytargan qisqa ma'lumot. */

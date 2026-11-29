@@ -70,6 +70,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import uz.vohid.uploatv.media.PlayerConnection
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import uz.vohid.uploatv.data.MediaFormat
 import uz.vohid.uploatv.download.DownloadItem
 import uz.vohid.uploatv.download.DownloadManager
@@ -111,10 +112,19 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
 
     // Tanlangan trekni boshlash: shu trek allaqachon chalinayotgan bo'lsa, qayta boshlanmaydi
     LaunchedEffect(id) {
+        val prefs = uz.vohid.uploatv.data.SettingsRepository(context.applicationContext).settings.first()
         PlayerConnection.connect(context) { c ->
             val q = musicQueue(DownloadManager.items.value)
             val start = q.indexOfFirst { it.id == id }
             if (start >= 0 && c.currentMediaItem?.mediaId != id) {
+                // Standart sozlamalar faqat yangi navbat boshlanganda qo'llanadi
+                c.setPlaybackSpeed(prefs.playerSpeed)
+                c.repeatMode = when (prefs.playerRepeat) {
+                    1 -> Player.REPEAT_MODE_ONE
+                    2 -> Player.REPEAT_MODE_ALL
+                    else -> Player.REPEAT_MODE_OFF
+                }
+                c.shuffleModeEnabled = prefs.playerShuffle
                 c.setMediaItems(q.map { it.toMediaItem() }, start, 0L)
                 c.prepare()
                 c.play()
