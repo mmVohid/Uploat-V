@@ -80,6 +80,11 @@ object Changelog {
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
+                    "Yuklashni pauza qilish",
+                    "Yuklanayotgan faylni «Pauza» bilan to'xtating va keyin «Davom ettirish» bosing: yarim fayl saqlanadi, noldan boshlanmaydi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
                     "Ilg'or sozlamalar va yordam",
                     "Yuklovchida qo'shimcha yt-dlp argumentlari va jonli log. «Muammolarni tekshirish» ruxsatlar, internet, joy va dvigatelni tekshiradi. Ilova haqida: qo'llab-quvvatlash va Telegramda xato yuborish. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi",
                 ),

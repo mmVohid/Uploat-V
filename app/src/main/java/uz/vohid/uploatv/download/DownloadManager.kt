@@ -219,10 +219,27 @@ object DownloadManager {
 
     fun cancel(id: String) {
         netWaiting.remove(id)
-        mutate(id) { it.copy(status = Status.CANCELED, detail = "", error = null) }
+        mutate(id) { it.copy(status = Status.CANCELED, paused = false, detail = "", error = null) }
         runCatching { YoutubeDL.destroyProcessById(id) }
         jobs[id]?.cancel()
         persist()
+    }
+
+    /** Pauza: jarayon to'xtaydi, lekin yarim fayl saqlanadi va [resume] shu joydan davom ettiradi. */
+    fun pause(id: String) {
+        val item = get(id) ?: return
+        if (!item.isActive) return
+        netWaiting.remove(id)
+        mutate(id) { it.copy(status = Status.CANCELED, paused = true, detail = "", error = null) }
+        runCatching { YoutubeDL.destroyProcessById(id) }
+        jobs[id]?.cancel()
+        persist()
+    }
+
+    /** Pauzadagi yuklashni davom ettiradi (yarim fayl saqlangani uchun noldan boshlanmaydi). */
+    fun resume(id: String) {
+        attempts[id] = 0
+        retry(id)
     }
 
     /** [quality] berilsa, qayta urinish shu sifatda bo'ladi (masalan, tanlangan sifat mavjud bo'lmaganda). */
@@ -231,7 +248,7 @@ object DownloadManager {
         loginRetried.remove(id)
         mutate(id) {
             it.copy(
-                status = Status.QUEUED, progress = 0f, detail = "", error = null,
+                status = Status.QUEUED, progress = 0f, detail = "", error = null, paused = false,
                 quality = quality ?: it.quality,
             )
         }

@@ -23,6 +23,8 @@ data class DownloadItem(
     /** Faqat videoning bir qismi yuklanadi: boshlanish va tugash (soniya); null = butun video. */
     val sectionStart: Long? = null,
     val sectionEnd: Long? = null,
+    /** Foydalanuvchi pauza qilgan: status CANCELED, lekin yarim fayl saqlanadi va davom ettiriladi. */
+    val paused: Boolean = false,
     val status: Status = Status.QUEUED,
     val progress: Float = 0f,
     val detail: String = "",
@@ -56,6 +58,7 @@ data class DownloadItem(
         put("format", format.name)
         put("sectionStart", sectionStart ?: JSONObject.NULL)
         put("sectionEnd", sectionEnd ?: JSONObject.NULL)
+        put("paused", paused)
         put("status", status.name)
         put("detail", detail)
         put("error", error)
@@ -82,6 +85,7 @@ data class DownloadItem(
                 format = runCatching { MediaFormat.valueOf(o.optString("format")) }.getOrDefault(MediaFormat.MP4),
                 sectionStart = if (o.has("sectionStart") && !o.isNull("sectionStart")) o.getLong("sectionStart") else null,
                 sectionEnd = if (o.has("sectionEnd") && !o.isNull("sectionEnd")) o.getLong("sectionEnd") else null,
+                paused = o.optBoolean("paused", false),
                 status = runCatching { Status.valueOf(o.optString("status")) }.getOrDefault(Status.FAILED),
                 progress = if (o.optString("status") == Status.DONE.name) 1f else 0f,
                 detail = o.optString("detail"),

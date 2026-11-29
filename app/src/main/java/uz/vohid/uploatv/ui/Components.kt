@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Check
@@ -176,6 +177,13 @@ fun DownloadRow(
                                 Text("Birinchi")
                             }
                         }
+                        if (item.status == Status.RUNNING) {
+                            TextButton(onClick = { DownloadManager.pause(item.id) }) {
+                                Icon(Icons.Rounded.Pause, null, Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Pauza")
+                            }
+                        }
                         TextButton(onClick = onCancel) {
                             Icon(Icons.Rounded.Close, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
@@ -267,10 +275,18 @@ fun DownloadRow(
                                 Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
                             }) { Text("Nusxalash") }
                         }
-                        TextButton(onClick = onRetry) {
-                            Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("Qayta urinish")
+                        if (item.status == Status.CANCELED && item.paused) {
+                            FilledTonalButton(onClick = { DownloadManager.resume(item.id) }) {
+                                Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Davom ettirish")
+                            }
+                        } else {
+                            TextButton(onClick = onRetry) {
+                                Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Qayta urinish")
+                            }
                         }
                         IconButton(onClick = onRemove) {
                             Icon(Icons.Rounded.Delete, contentDescription = "Ro'yxatdan olib tashlash")
@@ -379,7 +395,11 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
             (if (item.detail.isBlank()) base else "$base · ${item.detail}") to scheme.onSurfaceVariant
         }
         Status.FAILED -> (item.error ?: "Xatolik") to scheme.error
-        Status.CANCELED -> "Bekor qilindi" to scheme.onSurfaceVariant
+        Status.CANCELED -> if (item.paused) {
+            (if (item.progress > 0f) "Pauzada · ${(item.progress * 100).toInt()}%" else "Pauzada") to scheme.onSurfaceVariant
+        } else {
+            "Bekor qilindi" to scheme.onSurfaceVariant
+        }
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         when (item.status) {
