@@ -46,6 +46,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -70,13 +73,18 @@ object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
             id = "2026-11-29",
-            title = "Yangi",
+            title = "Keyingi versiya",
             date = "29-noyabr 2026",
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Speed,
                     "Ilova tezroq ochiladi",
                     "Og'ir yuklovchi dvigatel birinchi ekran chizilgach ishga tushadi, shuning uchun ochilish yengilroq",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Yangilangan «Ilova haqida»",
+                    "Chiroyli tepa karta (bosilsa versiya va qurilma ma'lumoti), yuklangan fayllar statistikasi, ixcham «Yordam va aloqa», maxfiylik izohi, muallif va ochiq manba litsenziyalari",
                 ),
                 ChangeItem(
                     Icons.Rounded.Shield,
@@ -425,7 +433,11 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier 
                 )
             }
         }
-        entry.items.forEach { item ->
+        // Uzun yozuvlarda dastlab bir nechta band ko'rinadi, qolganini "Hammasini ko'rish" ochadi
+        var expanded by remember { mutableStateOf(false) }
+        val limit = 5
+        val shown = if (expanded || entry.items.size <= limit + 1) entry.items else entry.items.take(limit)
+        shown.forEach { item ->
             Row(verticalAlignment = Alignment.Top) {
                 Box(
                     Modifier.size(40.dp).clip(RoundedCornerShape(14.dp)).background(scheme.primary.copy(alpha = 0.12f)),
@@ -439,6 +451,11 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier 
                     Spacer(Modifier.height(2.dp))
                     Text(item.text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                 }
+            }
+        }
+        if (entry.items.size > limit + 1) {
+            androidx.compose.material3.TextButton(onClick = { expanded = !expanded }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text(if (expanded) "Kamroq ko'rsatish" else "Hammasini ko'rish (${entry.items.size})")
             }
         }
     }

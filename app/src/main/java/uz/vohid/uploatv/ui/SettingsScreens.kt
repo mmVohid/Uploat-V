@@ -159,6 +159,7 @@ object SettingsRoutes {
     const val ABOUT = "settings/about"
     const val PLAYER = "settings/player"
     const val ENGINE_LOG = "settings/enginelog"
+    const val LICENSES = "settings/licenses"
     const val DIAG = "settings/diagnostics"
     const val COOKIES = "settings/cookies"
     const val PRIVACY = "settings/privacy"
@@ -1294,39 +1295,150 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 
 // ======================= Ilova haqida =======================
 
+/** Xato yuborishda va "Versiya haqida" oynasida ko'rinadigan qurilma ma'lumoti. */
+internal fun deviceInfo(engineVersion: String?): String = buildString {
+    appendLine("Uploat-V ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})")
+    appendLine("Android ${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})")
+    appendLine("Qurilma: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
+    appendLine("Arxitektura: ${android.os.Build.SUPPORTED_ABIS.firstOrNull() ?: "?"}")
+    append("yt-dlp: ${engineVersion ?: "noma'lum"}")
+}
+
+private fun copyErrorLog(context: android.content.Context, engineVersion: String?) {
+    val log = uz.vohid.uploatv.download.ErrorLog.read().ifBlank { "Xatolar yo'q" }
+    context.getSystemService(android.content.ClipboardManager::class.java)
+        .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V jurnal", deviceInfo(engineVersion) + "\n\n" + log))
+}
+
 @Composable
-fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Unit) {
+private fun StatTile(value: Int, label: String, modifier: Modifier = Modifier) {
+    Column(modifier.padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value.toString(), style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun InfoRow(icon: ImageVector, title: String, text: String) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        RowIcon(icon)
+        Spacer(Modifier.width(16.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenLicenses: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val engine by vm.engine.collectAsStateWithLifecycle()
+    val downloads by uz.vohid.uploatv.download.DownloadManager.items.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showNews by remember { mutableStateOf(false) }
+    var showVersion by remember { mutableStateOf(false) }
+    var showLog by remember { mutableStateOf(false) }
     if (showNews) {
         WhatsNewSheet(onSeen = vm::markNewsSeen, onDismiss = { showNews = false })
     }
     val hasNews = settings.loaded && settings.changelogSeen != Changelog.LATEST_ID
+    val doneItems = remember(downloads) { downloads.filter { it.status == uz.vohid.uploatv.download.Status.DONE && it.savedUri != null } }
+    val musicCount = doneItems.count { it.format == uz.vohid.uploatv.data.MediaFormat.MP3 }
+    val videoCount = doneItems.size - musicCount
+
+    if (showVersion) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showVersion = false },
+            title = { Text("Versiya haqida") },
+            text = { Text(deviceInfo(engine.version), style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    context.getSystemService(android.content.ClipboardManager::class.java)
+                        .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V versiya", deviceInfo(engine.version)))
+                    android.widget.Toast.makeText(context, "Nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
+                    showVersion = false
+                }) { Text("Nusxalash") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text("Yopish") } },
+        )
+    }
+    if (showLog) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showLog = false },
+            title = { Text("Xato jurnali") },
+            text = {
+                Column {
+                    androidx.compose.material3.TextButton(onClick = {
+                        copyErrorLog(context, engine.version)
+                        android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
+                        showLog = false
+                        openExternal(context, "https://t.me/mmvohidbot")
+                    }) { Text("Telegramda yuborish") }
+                    androidx.compose.material3.TextButton(onClick = {
+                        copyErrorLog(context, engine.version)
+                        android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
+                        showLog = false
+                    }) { Text("Nusxalash") }
+                    androidx.compose.material3.TextButton(onClick = {
+                        uz.vohid.uploatv.download.ErrorLog.clear()
+                        android.widget.Toast.makeText(context, "Jurnal tozalandi", android.widget.Toast.LENGTH_SHORT).show()
+                        showLog = false
+                    }) { Text("Tozalash") }
+                }
+            },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text("Yopish") } },
+        )
+    }
 
     SettingsPage(title = "Ilova haqida", onBack = onBack) {
+        // Tepa karta: bosilsa versiya tafsiloti ochiladi
         Column(
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(28.dp))
+                .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f))
+                .clickable(role = Role.Button) { showVersion = true }
+                .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             androidx.compose.foundation.Image(
                 bitmap = androidx.compose.ui.graphics.ImageBitmap.imageResource(uz.vohid.uploatv.R.drawable.vohid_logo),
                 contentDescription = "Vohid logosi",
-                modifier = Modifier.size(112.dp),
+                modifier = Modifier.size(96.dp),
                 filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
             )
-            Text("Vohid", style = MaterialTheme.typography.headlineSmall)
+            Text("Uploat-V", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
             Text(
-                "Uploat-V · ${BuildConfig.VERSION_NAME}",
+                "Video va musiqa yuklovchi",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                "yt-dlp asosida video yuklovchi",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                "Versiya ${BuildConfig.VERSION_NAME} · tafsilot",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
             )
+        }
+
+        if (doneItems.isNotEmpty()) {
+            SectionLabel("Statistika")
+            SettingsCard {
+                Row(Modifier.fillMaxWidth()) {
+                    StatTile(videoCount, "video yuklangan", Modifier.weight(1f))
+                    StatTile(musicCount, "musiqa yuklangan", Modifier.weight(1f))
+                }
+            }
+            Caption("Yuklashlar tarixidagi tugagan fayllar. Tarixdan olib tashlangani hisoblanmaydi.")
         }
 
         SectionLabel("Yangilanishlar")
@@ -1380,7 +1492,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
             )
         }
 
-        SectionLabel("Yordam")
+        SectionLabel("Yordam va aloqa")
         SettingsCard {
             ActionRow(
                 icon = Icons.AutoMirrored.Rounded.MenuBook,
@@ -1389,17 +1501,6 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
                 onClick = onOpenGuide,
             )
             RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.BugReport,
-                title = "Muammo haqida xabar berish",
-                subtitle = "Xatolik yoki taklifni Issues bo'limiga yuboring",
-                onClick = { openUrl(context, "$REPO_URL/issues/new/choose") },
-                trailing = { OpenInNewIcon() },
-            )
-        }
-
-        SectionLabel("Aloqa")
-        SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Send,
                 title = "Telegram bot",
@@ -1415,6 +1516,21 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
                 onClick = { openExternal(context, "https://t.me/Vohidbrend") },
                 trailing = null,
             )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.BugReport,
+                title = "Muammo haqida xabar berish",
+                subtitle = "Xatolik yoki taklifni Issues bo'limiga yuboring",
+                onClick = { openUrl(context, "$REPO_URL/issues/new/choose") },
+                trailing = { OpenInNewIcon() },
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.ContentCopy,
+                title = "Xato jurnali",
+                subtitle = "Telegramda yuborish, nusxalash yoki tozalash",
+                onClick = { showLog = true },
+            )
         }
 
         SectionLabel("Loyihani qo'llab-quvvatlash")
@@ -1423,7 +1539,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
                 icon = Icons.Rounded.Star,
                 title = "GitHub'da yulduzcha qo'yish",
                 subtitle = "Loyiha ko'proq odamga ko'rinishiga yordam beradi",
-                onClick = { openExternal(context, "https://github.com/mmVohid/Uploat-V") },
+                onClick = { openExternal(context, REPO_URL) },
                 trailing = null,
             )
             RowDivider()
@@ -1434,7 +1550,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
                 onClick = {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND)
                         .setType("text/plain")
-                        .putExtra(android.content.Intent.EXTRA_TEXT, "Uploat-V: video va musiqa yuklovchi\nhttps://github.com/mmVohid/Uploat-V/releases/latest")
+                        .putExtra(android.content.Intent.EXTRA_TEXT, "Uploat-V: video va musiqa yuklovchi\n$REPO_URL/releases/latest")
                     runCatching { context.startActivity(android.content.Intent.createChooser(send, "Ulashish")) }
                 },
                 trailing = null,
@@ -1452,48 +1568,66 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
         }
         Caption("Ilova bepul va reklamasiz. Yordam ixtiyoriy: ulashish va yulduzcha ham katta hissa.")
 
-        SectionLabel("Xato jurnali")
+        SectionLabel("Maxfiylik")
+        SettingsCard {
+            InfoRow(Icons.Rounded.Shield, "Hisob va kuzatuv yo'q", "Ilova ro'yxatdan o'tishni so'ramaydi va foydalanishingizni kuzatmaydi")
+            RowDivider()
+            InfoRow(Icons.Rounded.History, "Tarix telefoningizda", "Yuklashlar tarixi va sozlamalar faqat shu qurilmada saqlanadi")
+            RowDivider()
+            InfoRow(Icons.Rounded.SystemUpdate, "Internet nima uchun", "Video saytlariga ulanish va (yoqilgan bo'lsa) yangi versiyani GitHub'dan tekshirish")
+        }
+
+        SectionLabel("Muallif")
         SettingsCard {
             ActionRow(
-                icon = Icons.Rounded.ContentCopy,
-                title = "Jurnalni nusxalash",
-                subtitle = "Muammo bo'lsa, jurnalni nusxalab yuboring",
-                onClick = {
-                    val log = uz.vohid.uploatv.download.ErrorLog.read().ifBlank { "Xatolar yo'q" }
-                    val header = "Uploat-V ${BuildConfig.VERSION_NAME} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}\n\n"
-                    context.getSystemService(android.content.ClipboardManager::class.java)
-                        .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V jurnal", header + log))
-                    android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
-                },
-                trailing = null,
+                icon = Icons.Rounded.Info,
+                title = "Vohid",
+                subtitle = "Backend va Android dasturchi · GitHub",
+                onClick = { openExternal(context, "https://github.com/mmVohid") },
+                trailing = { OpenInNewIcon() },
             )
             RowDivider()
             ActionRow(
-                icon = Icons.Rounded.Send,
-                title = "Telegramda yuborish",
-                subtitle = "Jurnal nusxalanadi va bot ochiladi: «Yopishtirish» ni bosing",
-                onClick = {
-                    val log = uz.vohid.uploatv.download.ErrorLog.read().ifBlank { "Xatolar yo'q" }
-                    val header = "Uploat-V ${BuildConfig.VERSION_NAME} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}\n\n"
-                    context.getSystemService(android.content.ClipboardManager::class.java)
-                        .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V jurnal", header + log))
-                    android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
-                    openExternal(context, "https://t.me/mmvohidbot")
-                },
-                trailing = null,
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.DeleteSweep,
-                title = "Jurnalni tozalash",
-                subtitle = "Saqlangan xatolar o'chadi",
-                onClick = {
-                    uz.vohid.uploatv.download.ErrorLog.clear()
-                    android.widget.Toast.makeText(context, "Jurnal tozalandi", android.widget.Toast.LENGTH_SHORT).show()
-                },
-                trailing = null,
+                icon = Icons.Rounded.Code,
+                title = "Ochiq manba litsenziyalari",
+                subtitle = "yt-dlp, FFmpeg, Media3 va boshqa kutubxonalar",
+                onClick = onOpenLicenses,
             )
         }
+    }
+}
+
+/** Ishlatilgan ochiq manba loyihalari va ularning litsenziyalari. */
+private data class OssItem(val name: String, val license: String, val url: String)
+
+private val OSS_ITEMS = listOf(
+    OssItem("yt-dlp", "Unlicense", "https://github.com/yt-dlp/yt-dlp"),
+    OssItem("youtubedl-android", "GPL-3.0", "https://github.com/JunkFood02/youtubedl-android"),
+    OssItem("FFmpeg", "LGPL-2.1 / GPL-2.0", "https://ffmpeg.org"),
+    OssItem("Python", "PSF License", "https://www.python.org"),
+    OssItem("Media3 (ExoPlayer)", "Apache-2.0", "https://github.com/androidx/media"),
+    OssItem("Android Jetpack (Compose, Navigation, DataStore, Biometric)", "Apache-2.0", "https://developer.android.com/jetpack"),
+    OssItem("Coil", "Apache-2.0", "https://github.com/coil-kt/coil"),
+    OssItem("Kotlin va Coroutines", "Apache-2.0", "https://kotlinlang.org"),
+)
+
+@Composable
+fun LicensesScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    SettingsPage(title = "Litsenziyalar", onBack = onBack) {
+        SettingsCard {
+            OSS_ITEMS.forEachIndexed { i, item ->
+                if (i > 0) RowDivider()
+                ActionRow(
+                    icon = Icons.Rounded.Code,
+                    title = item.name,
+                    subtitle = item.license,
+                    onClick = { openUrl(context, item.url) },
+                    trailing = { OpenInNewIcon() },
+                )
+            }
+        }
+        Caption("Uploat-V shu loyihalar asosida ishlaydi. To'liq litsenziya matnlari har bir loyihaning sahifasida.")
     }
 }
 

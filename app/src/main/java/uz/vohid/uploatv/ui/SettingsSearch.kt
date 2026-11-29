@@ -55,13 +55,18 @@ object SettingsIndex {
         SettingsEntry("Qo'shimcha yt-dlp argumentlari", "Yuklovchi", SettingsRoutes.ENGINE, "argument buyruq konsol ilg'or qo'shimcha", section = "Qo'shimcha argumentlar"),
         SettingsEntry("Jonli log (yt-dlp chiqishi)", "Yuklovchi", SettingsRoutes.ENGINE, "log konsol chiqish jurnal", section = "Jonli log"),
         SettingsEntry("Muammolarni tekshirish", "Sozlamalar", SettingsRoutes.DIAG, "tekshirish tashxis muammo ruxsat diagnostika"),
-        SettingsEntry("Telegramda xato yuborish", "Ilova haqida › Xato jurnali", SettingsRoutes.ABOUT, "xato yuborish telegram bot jurnal", section = "Xato jurnali"),
-        SettingsEntry("Aloqa: Telegram bot va kanal", "Ilova haqida", SettingsRoutes.ABOUT, "yordam aloqa telegram kanal bot", section = "Aloqa"),
+        SettingsEntry("Telegramda xato yuborish", "Ilova haqida › Xato jurnali", SettingsRoutes.ABOUT, "xato yuborish telegram bot jurnal", section = "Yordam va aloqa"),
+        SettingsEntry("Aloqa: Telegram bot va kanal", "Ilova haqida", SettingsRoutes.ABOUT, "yordam aloqa telegram kanal bot", section = "Yordam va aloqa"),
         SettingsEntry("Loyihani qo'llab-quvvatlash", "Ilova haqida", SettingsRoutes.ABOUT, "qo'llab quvvatlash yordam ulashish yulduzcha star homiy sponsor donat", section = "Loyihani qo'llab-quvvatlash"),
+        SettingsEntry("Ochiq manba litsenziyalari", "Ilova haqida", SettingsRoutes.LICENSES, "litsenziya kutubxona ochiq manba yt-dlp ffmpeg"),
+        SettingsEntry("Maxfiylik: ma'lumotlar qayerda", "Ilova haqida", SettingsRoutes.ABOUT, "maxfiylik kuzatuv hisob ma'lumot", section = "Maxfiylik"),
+        SettingsEntry("Statistika: yuklangan fayllar soni", "Ilova haqida", SettingsRoutes.ABOUT, "statistika soni video musiqa yuklangan", section = "Statistika"),
+        SettingsEntry("Versiya tafsiloti (qurilma ma'lumoti)", "Ilova haqida", SettingsRoutes.ABOUT, "versiya build qurilma android tafsilot"),
+        SettingsEntry("Muallif", "Ilova haqida", SettingsRoutes.ABOUT, "muallif vohid github dasturchi", section = "Muallif"),
         SettingsEntry("Yangiliklar", "Ilova haqida", SettingsRoutes.ABOUT, "yangilik versiya o'zgarishlar"),
         SettingsEntry("Ilova yangilanishini tekshirish", "Ilova haqida", SettingsRoutes.ABOUT, "yangilanish versiya reliz", section = "Yangilanishlar"),
-        SettingsEntry("Yordam va qo'llanma", "Ilova haqida › Yordam", SettingsRoutes.GUIDE, "yordam qo'llanma yo'riqnoma", section = "Yordam"),
-        SettingsEntry("Xato jurnali", "Ilova haqida", SettingsRoutes.ABOUT, "xato jurnal log", section = "Xato jurnali"),
+        SettingsEntry("Yordam va qo'llanma", "Ilova haqida › Yordam", SettingsRoutes.GUIDE, "yordam qo'llanma yo'riqnoma", section = "Yordam va aloqa"),
+        SettingsEntry("Xato jurnali", "Ilova haqida", SettingsRoutes.ABOUT, "xato jurnal log", section = "Yordam va aloqa"),
     )
 
     /** Apostrof, tire va registr farqlarini yo'qotadi: "Ko'p" va "kop" bir xil topiladi. */
