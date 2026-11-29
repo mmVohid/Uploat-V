@@ -23,7 +23,7 @@ object FileNameBuilder {
     )
 
     private val FORBIDDEN = charArrayOf('/', '\\', ':', '*', '?', '"', '<', '>', '|', '\n', '\r', '\t')
-    private val TOKEN_REGEX = Regex("\\{([a-z]+)}")
+    private val TOKEN_REGEX = Regex("\\{([a-z]+)\\}")
 
     sealed interface Check {
         data class Ok(val pattern: String) : Check
