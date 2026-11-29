@@ -57,6 +57,7 @@ class SettingsRepository(private val context: Context) {
         val PLAYER_SPEED = floatPreferencesKey("player_speed")
         val PLAYER_REPEAT = intPreferencesKey("player_repeat")
         val PLAYER_SHUFFLE = booleanPreferencesKey("player_shuffle")
+        val EXTRA_ARGS = stringPreferencesKey("extra_args")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -106,6 +107,7 @@ class SettingsRepository(private val context: Context) {
             playerSpeed = (p[Keys.PLAYER_SPEED] ?: 1f).takeIf { it in PLAYER_SPEEDS } ?: 1f,
             playerRepeat = (p[Keys.PLAYER_REPEAT] ?: 0).coerceIn(0, 2),
             playerShuffle = p[Keys.PLAYER_SHUFFLE] ?: false,
+            extraArgs = p[Keys.EXTRA_ARGS] ?: "",
         )
     }
 
@@ -163,10 +165,12 @@ class SettingsRepository(private val context: Context) {
             "music" -> listOf(Keys.MUSIC_QUALITY, Keys.MUSIC_COVER)
             "player" -> listOf(Keys.PLAYER_SPEED, Keys.PLAYER_REPEAT, Keys.PLAYER_SHUFFLE)
             "appearance" -> listOf(Keys.THEME, Keys.ACCENT, Keys.AMOLED)
+            "engine" -> listOf(Keys.EXTRA_ARGS)
             else -> emptyList()
         }
         keys.forEach { p.remove(it) }
     }
+    suspend fun setExtraArgs(v: String) = context.dataStore.edit { it[Keys.EXTRA_ARGS] = v.trim().take(500) }
     suspend fun setClipShortcut(on: Boolean) = context.dataStore.edit { it[Keys.CLIP_SHORTCUT] = on }
     suspend fun setAutoCookies(on: Boolean) = context.dataStore.edit { it[Keys.AUTO_COOKIES] = on }
 

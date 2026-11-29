@@ -158,7 +158,24 @@ data class AppSettings(
     val playerSpeed: Float = 1f,
     val playerRepeat: Int = 0,
     val playerShuffle: Boolean = false,
+    /** Foydalanuvchi yozgan qo'shimcha yt-dlp argumentlari (ilg'or sozlama). */
+    val extraArgs: String = "",
 )
+
+/** Standart qiymatdan farq qiladigan sozlamalar sahifalari: "video", "network", "links", "comfort", "music", "player", "appearance", "engine". */
+fun AppSettings.changedPages(): Set<String> {
+    val d = AppSettings()
+    return buildSet {
+        if (defaultQuality != d.defaultQuality || preciseCut != d.preciseCut) add("video")
+        if (networkMode != d.networkMode || maxParallel != d.maxParallel || speedLimit != d.speedLimit || fragmentThreads != d.fragmentThreads) add("network")
+        if (bulkMode != d.bulkMode || skipDownloaded != d.skipDownloaded || fileNameTemplate != d.fileNameTemplate) add("links")
+        if (notifyOnDone != d.notifyOnDone || notifyOnError != d.notifyOnError || clipShortcut != d.clipShortcut || doneVibration != d.doneVibration) add("comfort")
+        if (musicQuality != d.musicQuality || musicCover != d.musicCover) add("music")
+        if (playerSpeed != d.playerSpeed || playerRepeat != d.playerRepeat || playerShuffle != d.playerShuffle) add("player")
+        if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled) add("appearance")
+        if (extraArgs.isNotBlank()) add("engine")
+    }
+}
 
 /** Havola bo'yicha yt-dlp qaytargan qisqa ma'lumot. */
 @Immutable

@@ -389,7 +389,9 @@ object DownloadManager {
                 var speed: String? = null
                 skipped = 0
                 var lastUiMs = 0L // ekran yangilanishini sekundiga ~2 martaga cheklaydi
+                EngineLog.add("▶ ${item.url}")
                 YoutubeDL.getInstance().execute(buildRequest(item, dir, s), id) { percent, eta, line ->
+                    EngineLog.add(line)
                     if ("already been recorded in the archive" in line) skipped++
                     ITEM_REGEX.find(line)?.let {
                         index = it.groupValues[1].toInt()
@@ -535,6 +537,12 @@ object DownloadManager {
                 // Telefonlarda keng qo'llab-quvvatlanadigan h264/aac afzal ko'riladi
                 addOption("-S", "res,vcodec:h264,acodec:m4a")
                 addOption("--merge-output-format", "mp4")
+            }
+            // Foydalanuvchining qo'shimcha argumentlari oxirida: ular oldingilarni bekor qila oladi
+            if (s.extraArgs.isNotBlank()) {
+                val extra = EngineArgs.split(s.extraArgs)
+                val bad = EngineArgs.blocked(extra)
+                if (bad.isEmpty()) extra.forEach { addOption(it) }
             }
         }
 
