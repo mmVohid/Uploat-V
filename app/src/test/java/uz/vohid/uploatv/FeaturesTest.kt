@@ -7,7 +7,10 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import uz.vohid.uploatv.download.ErrorAction
+import uz.vohid.uploatv.download.EngineArgs
 import uz.vohid.uploatv.download.TimeRange
+import uz.vohid.uploatv.data.AppSettings
+import uz.vohid.uploatv.data.changedPages
 import uz.vohid.uploatv.download.UrlCleaner
 import uz.vohid.uploatv.download.compressIndices
 import uz.vohid.uploatv.download.errorAction
@@ -160,5 +163,23 @@ class FeaturesTest {
         assertEquals(listOf("b", "c", "a"), sortFinished(listOf(a, b, c), SortMode.NEW).map { it.id })
         assertEquals(listOf("a", "c", "b"), sortFinished(listOf(a, b, c), SortMode.OLD).map { it.id })
         assertEquals(listOf("b", "c", "a"), sortFinished(listOf(a, b, c), SortMode.NAME).map { it.id })
+    }
+
+    @Test
+    fun engineArgs_splitAndBlock() {
+        assertEquals(listOf("--sleep-requests", "1"), EngineArgs.split("  --sleep-requests   1 "))
+        assertEquals(listOf("--user-agent", "My Agent 1"), EngineArgs.split("--user-agent \"My Agent 1\""))
+        assertEquals(listOf("a b", "c"), EngineArgs.split("'a b' c"))
+        assertEquals(emptyList<String>(), EngineArgs.split("   "))
+        assertEquals(listOf("--exec", "-o"), EngineArgs.blocked(EngineArgs.split("--exec=rm -o x --geo-bypass")))
+        assertTrue(EngineArgs.blocked(listOf("--geo-bypass", "5")).isEmpty())
+    }
+
+    @Test
+    fun changedPages_detectsNonDefault() {
+        assertTrue(AppSettings().changedPages().isEmpty())
+        assertEquals(setOf("engine"), AppSettings(extraArgs = "--geo-bypass").changedPages())
+        assertEquals(setOf("player"), AppSettings(playerShuffle = true).changedPages())
+        assertEquals(setOf("video", "music"), AppSettings(preciseCut = true, musicCover = false).changedPages())
     }
 }

@@ -80,6 +80,11 @@ object Changelog {
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
+                    "Ilg'or sozlamalar va yordam",
+                    "Yuklovchida qo'shimcha yt-dlp argumentlari va jonli log. «Muammolarni tekshirish» ruxsatlar, internet, joy va dvigatelni tekshiradi. Ilova haqida: qo'llab-quvvatlash va Telegramda xato yuborish. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
                     "Sozlamalarda yangiliklar",
                     "Qidiruvdan kerakli bo'limga o'tiladi va u ajratib ko'rsatiladi. Har sahifada «Standartga qaytarish» tugmasi, aniq kesish, xato xabarlari, band joy va Pleer sahifasi bor",
                 ),

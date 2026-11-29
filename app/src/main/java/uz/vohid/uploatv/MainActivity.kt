@@ -324,7 +324,11 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                 )
             }
             composable(SettingsRoutes.APPEARANCE) { AppearanceScreen(settingsVm) { nav.popBackStack() } }
-            composable(SettingsRoutes.ENGINE) { EngineScreen(settingsVm) { nav.popBackStack() } }
+            composable(SettingsRoutes.ENGINE) {
+                EngineScreen(settingsVm, onOpenLog = { nav.navigate(SettingsRoutes.ENGINE_LOG) }) { nav.popBackStack() }
+            }
+            composable(SettingsRoutes.ENGINE_LOG) { uz.vohid.uploatv.ui.EngineLogScreen { nav.popBackStack() } }
+            composable(SettingsRoutes.DIAG) { uz.vohid.uploatv.ui.DiagnosticsScreen(settingsVm) { nav.popBackStack() } }
             composable(SettingsRoutes.DOWNLOAD) {
                 DownloadHubScreen(settingsVm, onNavigate = { nav.navigate(it) }) { nav.popBackStack() }
             }

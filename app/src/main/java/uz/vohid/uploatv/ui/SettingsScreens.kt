@@ -80,6 +80,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Campaign
+import androidx.compose.material.icons.rounded.Send
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Info
@@ -109,6 +115,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
+import uz.vohid.uploatv.data.changedPages
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -148,6 +155,8 @@ object SettingsRoutes {
     const val DL_COMFORT = "settings/download/comfort"
     const val ABOUT = "settings/about"
     const val PLAYER = "settings/player"
+    const val ENGINE_LOG = "settings/enginelog"
+    const val DIAG = "settings/diagnostics"
     const val COOKIES = "settings/cookies"
     const val PRIVACY = "settings/privacy"
     const val GUIDE = "settings/guide"
@@ -245,6 +254,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 title = "Pleer",
                 subtitle = "Tezlik ${settings.playerSpeed}x · Takrorlash ${when (settings.playerRepeat) { 1 -> "bitta"; 2 -> "hammasi"; else -> "o'chiq" }}",
                 onClick = { onNavigate(SettingsRoutes.PLAYER) },
+                changed = "player" in settings.changedPages(),
             )
             CategoryDivider()
             CategoryRow(
@@ -256,6 +266,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                     if (settings.amoled) append(" · AMOLED")
                 },
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
+                changed = "appearance" in settings.changedPages(),
             )
             CategoryDivider()
             CategoryRow(
@@ -263,9 +274,17 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 title = "Yuklovchi",
                 subtitle = "yt-dlp ${engine.version ?: ""}".trim(),
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
+                changed = "engine" in settings.changedPages(),
             )
         }
         CategoryGroup {
+            CategoryRow(
+                icon = Icons.Rounded.Build,
+                title = "Muammolarni tekshirish",
+                subtitle = "Ruxsatlar, internet, xotira, dvigatel",
+                onClick = { onNavigate(SettingsRoutes.DIAG) },
+            )
+            CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Info,
                 title = "Ilova haqida",
@@ -303,7 +322,7 @@ private fun CategoryGroup(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
+private fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit, changed: Boolean = false) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -328,12 +347,24 @@ private fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onCl
         }
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (changed) {
+                    // Standartdan farq qiladigan sozlamalar bor
+                    Box(
+                        Modifier
+                            .padding(start = 8.dp)
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary),
+                    )
+                }
+            }
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
@@ -430,7 +461,7 @@ private fun NotificationsSection(vm: SettingsViewModel) {
 @Composable
 fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
-    SettingsPage(title = "Pleer", onBack = onBack, onReset = { vm.resetPage("player") }) {
+    SettingsPage(title = "Pleer", onBack = onBack, onReset = { vm.resetPage("player") }, changed = "player" in settings.changedPages()) {
         SectionLabel("Standart tezlik")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -485,7 +516,7 @@ fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Tashqi ko'rinish", onBack = onBack, onReset = { vm.resetPage("appearance") }) {
+    SettingsPage(title = "Tashqi ko'rinish", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Rang mavzusi", style = MaterialTheme.typography.titleMedium)
@@ -630,11 +661,11 @@ private fun MiniScreen(light: Boolean, modifier: Modifier = Modifier) {
 // ======================= Yuklovchi =======================
 
 @Composable
-fun EngineScreen(vm: SettingsViewModel, onBack: () -> Unit) {
+fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Yuklovchi", onBack = onBack) {
+    SettingsPage(title = "Yuklovchi", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
         SettingsCard {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -701,6 +732,46 @@ fun EngineScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             )
         }
         Caption("Sayt o'zgarib video yuklanmay qolsa, avval yuklovchini (yt-dlp) yangilang")
+
+        SectionLabel("Qo'shimcha argumentlar")
+        SettingsCard {
+            var text by remember { mutableStateOf(settings.extraArgs) }
+            LaunchedEffect(settings.extraArgs) { text = settings.extraArgs }
+            val blockedArgs = remember(text) { uz.vohid.uploatv.download.EngineArgs.blocked(uz.vohid.uploatv.download.EngineArgs.split(text)) }
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it.take(500) },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("yt-dlp argumentlari") },
+                    placeholder = { Text("--sleep-requests 1 --geo-bypass") },
+                    isError = blockedArgs.isNotEmpty(),
+                    supportingText = {
+                        Text(
+                            if (blockedArgs.isNotEmpty()) "Ruxsat etilmagan: ${blockedArgs.joinToString(" ")}" else "Har yuklashga oxirida qo'shiladi",
+                        )
+                    },
+                    minLines = 2,
+                    maxLines = 4,
+                )
+                FilledTonalButton(
+                    onClick = { vm.setExtraArgs(text) },
+                    enabled = text.trim() != settings.extraArgs && blockedArgs.isEmpty(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) { Text("Saqlash") }
+            }
+        }
+        Caption("Ilg'or foydalanuvchilar uchun. Noto'g'ri argument yuklashlarni buzishi mumkin: shunda ↺ bilan tozalang. Chiqish yo'li (-o), cookies, --exec va playlist argumentlari taqiqlangan.")
+
+        SectionLabel("Jonli log")
+        SettingsCard {
+            ActionRow(
+                icon = Icons.Rounded.Code,
+                title = "yt-dlp chiqishini ko'rish",
+                subtitle = "Yuklash paytida dvigatel yozgan qatorlar",
+                onClick = onOpenLog,
+            )
+        }
     }
 }
 
@@ -728,7 +799,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
     val cache by vm.cache.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refreshCache() }
 
-    SettingsPage(title = downloadPageTitle(page), onBack = onBack, onReset = { vm.resetPage(page) }) {
+    SettingsPage(title = downloadPageTitle(page), onBack = onBack, onReset = { vm.resetPage(page) }, changed = page in settings.changedPages()) {
         if (page == "video") {
         SectionLabel("Video")
         SettingsCard {
@@ -1100,6 +1171,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 title = "Video",
                 subtitle = "MP4 · ${settings.defaultQuality.label} · $videoFolder",
                 onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
+                changed = "video" in settings.changedPages(),
             )
             CategoryDivider()
             CategoryRow(
@@ -1107,6 +1179,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 title = "Musiqa",
                 subtitle = "MP3 · ${settings.musicQuality.label} · $musicFolder",
                 onClick = { onNavigate(SettingsRoutes.DL_MUSIC) },
+                changed = "music" in settings.changedPages(),
             )
         }
         CategoryGroup {
@@ -1115,6 +1188,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 title = "Tarmoq va tezlik",
                 subtitle = "$networkShort · ${settings.maxParallel} ta parallel · ${settings.speedLimit.label}",
                 onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
+                changed = "network" in settings.changedPages(),
             )
             CategoryDivider()
             CategoryRow(
@@ -1122,6 +1196,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 title = "Havolalar va fayl nomi",
                 subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
                 onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
+                changed = "links" in settings.changedPages(),
             )
         }
         CategoryGroup {
@@ -1130,6 +1205,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 title = "Qulaylik va xotira",
                 subtitle = "Batareya · bildirishnomalar · signal · kesh",
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
+                changed = "comfort" in settings.changedPages(),
             )
         }
     }
@@ -1152,7 +1228,7 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             vm.setMusicTree(uri.toString())
         }
     }
-    SettingsPage(title = "Musiqa", onBack = onBack, onReset = { vm.resetPage("music") }) {
+    SettingsPage(title = "Musiqa", onBack = onBack, onReset = { vm.resetPage("music") }, changed = "music" in settings.changedPages()) {
         SectionLabel("Sifat")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -1319,6 +1395,38 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
             )
         }
 
+        SectionLabel("Qo'llab-quvvatlash")
+        SettingsCard {
+            ActionRow(
+                icon = Icons.Rounded.Send,
+                title = "Telegram bot",
+                subtitle = "Savol yoki taklifni @mmvohidbot ga yozing",
+                onClick = { openExternal(context, "https://t.me/mmvohidbot") },
+                trailing = null,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.Campaign,
+                title = "Telegram kanal",
+                subtitle = "Yangiliklar va yangilanishlar",
+                onClick = { openExternal(context, "https://t.me/Vohidbrend") },
+                trailing = null,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.Share,
+                title = "Ilovani ulashish",
+                subtitle = "Do'stlaringizga havolani yuboring",
+                onClick = {
+                    val send = android.content.Intent(android.content.Intent.ACTION_SEND)
+                        .setType("text/plain")
+                        .putExtra(android.content.Intent.EXTRA_TEXT, "Uploat-V: video va musiqa yuklovchi\nhttps://github.com/mmVohid/Uploat-V/releases/latest")
+                    runCatching { context.startActivity(android.content.Intent.createChooser(send, "Ulashish")) }
+                },
+                trailing = null,
+            )
+        }
+
         SectionLabel("Xato jurnali")
         SettingsCard {
             ActionRow(
@@ -1331,6 +1439,21 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
                     context.getSystemService(android.content.ClipboardManager::class.java)
                         .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V jurnal", header + log))
                     android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
+                },
+                trailing = null,
+            )
+            RowDivider()
+            ActionRow(
+                icon = Icons.Rounded.Send,
+                title = "Telegramda yuborish",
+                subtitle = "Jurnal nusxalanadi va bot ochiladi: «Yopishtirish» ni bosing",
+                onClick = {
+                    val log = uz.vohid.uploatv.download.ErrorLog.read().ifBlank { "Xatolar yo'q" }
+                    val header = "Uploat-V ${BuildConfig.VERSION_NAME} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}\n\n"
+                    context.getSystemService(android.content.ClipboardManager::class.java)
+                        .setPrimaryClip(android.content.ClipData.newPlainText("Uploat-V jurnal", header + log))
+                    android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
+                    openExternal(context, "https://t.me/mmvohidbot")
                 },
                 trailing = null,
             )
@@ -1381,6 +1504,7 @@ private fun SettingsPage(
     title: String,
     onBack: () -> Unit,
     onReset: (() -> Unit)? = null,
+    changed: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -1416,7 +1540,9 @@ private fun SettingsPage(
                 actions = {
                     if (onReset != null) {
                         IconButton(onClick = { confirmReset = true }) {
-                            Icon(Icons.Rounded.RestartAlt, contentDescription = "Standartga qaytarish")
+                            androidx.compose.material3.BadgedBox(badge = { if (changed) androidx.compose.material3.Badge() }) {
+                                Icon(Icons.Rounded.RestartAlt, contentDescription = "Standartga qaytarish")
+                            }
                         }
                     }
                 },
@@ -1917,4 +2043,12 @@ fun GuideScreen(onBack: () -> Unit) {
             }
         }
     }
+}
+
+
+private fun openExternal(context: android.content.Context, url: String) {
+    val i = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(i) }
+        .onFailure { android.widget.Toast.makeText(context, "Ochib bo'lmadi", android.widget.Toast.LENGTH_SHORT).show() }
 }
