@@ -24,7 +24,7 @@ object InfoFetcher {
         cancelled: () -> Boolean = { false },
     ): MediaInfo = withContext(Dispatchers.IO) {
         Preflight.requireOnline()
-        UploatApp.engineReady.await()
+        UploatApp.awaitEngine()
         EngineUpdater.waitIdle()
         CookieStore.prepareIfEnabled(url)
         val ctx = currentCoroutineContext()

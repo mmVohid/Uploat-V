@@ -57,7 +57,7 @@ object EngineUpdater {
         withContext(Dispatchers.IO) {
             val repo = SettingsRepository(context)
             try {
-                UploatApp.engineReady.await()
+                UploatApp.awaitEngine()
                 updateDirect(context, repo)
             } catch (e: Throwable) {
                 if (e is CancellationException) throw e

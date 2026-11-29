@@ -205,7 +205,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             val own = repo.settings.first().ytdlpVersion
             val v = own ?: withContext(Dispatchers.IO) {
                 runCatching {
-                    UploatApp.engineReady.await()
+                    UploatApp.awaitEngine()
                     YoutubeDL.getInstance().version(getApplication())
                 }.getOrNull()
             }

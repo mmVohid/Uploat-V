@@ -375,7 +375,7 @@ object DownloadManager {
             val s = SettingsRepository(app).settings.first()
             Preflight.requireOnline(s.networkMode)
             Preflight.requireStorage()
-            UploatApp.engineReady.await()
+            UploatApp.awaitEngine()
             EngineUpdater.waitIdle()
             CookieStore.prepareIfEnabled(item.url)
 

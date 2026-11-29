@@ -8,7 +8,9 @@ import com.yausername.youtubedl_android.YoutubeDL
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 import uz.vohid.uploatv.download.DownloadManager
 import uz.vohid.uploatv.download.EngineUpdater
 
@@ -16,6 +18,7 @@ class UploatApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        instance = this
         createChannels()
         uz.vohid.uploatv.download.CookieStore.init(this)
         uz.vohid.uploatv.download.Preflight.init(this)
@@ -24,7 +27,16 @@ class UploatApp : Application() {
         EngineUpdater.init(this)
         uz.vohid.uploatv.ui.EngineWatch.init(this)
 
-        // Dvigatel (Python + yt-dlp + ffmpeg) birinchi ishga tushishda ochiladi, shu sabab fonda
+        // Dvigatel (Python + yt-dlp + ffmpeg) og'ir: birinchi kadr chizilib bo'lgach ishga tushadi.
+        // Yuklash yoki ma'lumot kerak bo'lib qolsa, awaitEngine() uni darrov boshlaydi.
+        CoroutineScope(Dispatchers.Default).launch {
+            delay(ENGINE_DELAY_MS)
+            startEngine()
+        }
+    }
+
+    private fun startEngine() {
+        if (!engineStarted.compareAndSet(false, true)) return
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 YoutubeDL.getInstance().init(this@UploatApp)
@@ -58,5 +70,15 @@ class UploatApp : Application() {
 
         /** Dvigatel tayyor bo'lganda yakunlanadi. */
         val engineReady = CompletableDeferred<Unit>()
+
+        private const val ENGINE_DELAY_MS = 700L
+        private val engineStarted = AtomicBoolean(false)
+        private lateinit var instance: UploatApp
+
+        /** Dvigatelni (hali boshlanmagan bo'lsa) hoziroq ishga tushirib, tayyor bo'lishini kutadi. */
+        suspend fun awaitEngine() {
+            instance.startEngine()
+            engineReady.await()
+        }
     }
 }

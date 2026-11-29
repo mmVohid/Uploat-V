@@ -74,6 +74,11 @@ object Changelog {
             date = "29-noyabr 2026",
             items = listOf(
                 ChangeItem(
+                    Icons.Rounded.Speed,
+                    "Ilova tezroq ochiladi",
+                    "Og'ir yuklovchi dvigatel birinchi ekran chizilgach ishga tushadi, shuning uchun ochilish yengilroq",
+                ),
+                ChangeItem(
                     Icons.Rounded.Tune,
                     "Sozlamalarda yangiliklar",
                     "Qidiruvdan kerakli bo'limga o'tiladi va u ajratib ko'rsatiladi. Har sahifada «Standartga qaytarish» tugmasi, aniq kesish, xato xabarlari, band joy va Pleer sahifasi bor",
