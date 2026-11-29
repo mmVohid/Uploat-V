@@ -99,6 +99,17 @@ object CookieStore {
      * mehmon (yoki kirilgan) cookie'larni yangilaydi. Har sayt uchun 6 soatda bir marta.
      */
     suspend fun prepareIfEnabled(url: String, force: Boolean = false) {
+        // Cookie yangilash qo'shimcha ish: u yiqilsa ham yuklash to'xtamasligi kerak
+        try {
+            prepareInternal(url, force)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            EngineLog.add("Cookie yangilanmadi: ${e.javaClass.name}: ${e.message.orEmpty().take(120)}")
+        }
+    }
+
+    private suspend fun prepareInternal(url: String, force: Boolean) {
         if (!SettingsRepository(app).settings.first().autoCookies) return
         val host = runCatching { Uri.parse(url).host?.lowercase() }.getOrNull() ?: return
         val base = baseDomain(host)

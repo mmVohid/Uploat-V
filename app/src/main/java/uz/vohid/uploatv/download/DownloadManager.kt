@@ -207,8 +207,8 @@ object DownloadManager {
                 throw e
             } catch (e: Throwable) {
                 if (get(id)?.status != Status.CANCELED) {
-                    mutate(id) { it.copy(status = Status.FAILED, error = friendlyError(e), errorDetail = rawError(e), detail = "") }
-                    if (get(id)?.incognito != true) ErrorLog.add(url, rawError(e))
+                    mutate(id) { it.copy(status = Status.FAILED, error = friendlyError(e), errorDetail = errorReport(e), detail = "") }
+                    if (get(id)?.incognito != true) ErrorLog.add(url, errorReport(e))
                     persist()
                 }
                 return@launch
@@ -493,8 +493,8 @@ object DownloadManager {
                     attempts[id] = attempt - 1
                     if ((autoRetries[id] ?: 0) < 5) netWaiting.add(id)
                 }
-                if (!item.incognito) ErrorLog.add(item.url, rawError(e))
-                mutate(id) { it.copy(status = Status.FAILED, error = friendlyError(e), errorDetail = rawError(e)) }
+                if (!item.incognito) ErrorLog.add(item.url, errorReport(e))
+                mutate(id) { it.copy(status = Status.FAILED, error = friendlyError(e), errorDetail = errorReport(e)) }
             }
         } finally {
             // Xato bo'lsa yarim fayllar saqlanadi: "Qayta urinish" qolgan joyidan davom etadi

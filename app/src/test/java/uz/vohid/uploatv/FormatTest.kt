@@ -73,7 +73,7 @@ class FormatTest {
 
     @Test fun unknownErrorUsesLastErrorLine() {
         assertEquals("kutilmagan holat", err("WARNING: x\nERROR: kutilmagan holat"))
-        assertEquals("Yuklab bo'lmadi", err(""))
+        assertEquals("Yuklab bo'lmadi (RuntimeException)", err(""))
     }
 
     @Test fun rawErrorIsTruncated() {

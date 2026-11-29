@@ -33,6 +33,7 @@ import uz.vohid.uploatv.download.DownloadItem
 import uz.vohid.uploatv.download.DownloadManager
 import uz.vohid.uploatv.download.Status
 import uz.vohid.uploatv.download.InfoFetcher
+import uz.vohid.uploatv.download.errorReport
 import uz.vohid.uploatv.download.friendlyError
 import androidx.compose.runtime.Immutable
 import uz.vohid.uploatv.download.TimeRange
@@ -386,7 +387,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Throwable) {
                 // Yangi kiritish tufayli bekor qilingan bo'lsa, xato ko'rsatilmaydi
                 currentCoroutineContext().ensureActive()
-                _ui.update { it.copy(fetching = false, error = friendlyError(e), errorDetail = rawError(e)) }
+                _ui.update { it.copy(fetching = false, error = friendlyError(e), errorDetail = errorReport(e)) }
             }
         }
     }

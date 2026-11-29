@@ -1,3 +1,6 @@
+# Ilova ochiq kodli: nomlarni yashirmaymiz, shunda xato jurnalida sinf nomlari o'qiladi (F4.o0 emas)
+-dontobfuscate
+
 # Xato hisobotlarida (nusxalangan stack trace) qator raqamlari ko'rinib tursin
 -keepattributes SourceFile,LineNumberTable,Signature,InnerClasses,EnclosingMethod,*Annotation*
 -renamesourcefileattribute SourceFile
