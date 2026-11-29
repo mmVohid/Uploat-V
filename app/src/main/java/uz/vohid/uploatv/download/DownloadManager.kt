@@ -501,6 +501,11 @@ object DownloadManager {
                 addOption("--no-playlist")
             }
 
+            if (item.sectionStart != null && item.sectionEnd != null) {
+                // Faqat tanlangan qism: kesish joyi aniq bo'lishi uchun kalit kadrlar majburlanadi
+                addOption("--download-sections", "*${item.sectionStart}-${item.sectionEnd}")
+                if (item.format != MediaFormat.MP3) addOption("--force-keyframes-at-cuts")
+            }
             if (item.format == MediaFormat.MP3) {
                 // Faqat ovoz: eng yaxshi audio olinib, ffmpeg bilan MP3 ga o'giriladi (sifat: eng yuqori VBR)
                 addOption("-f", "ba/b")

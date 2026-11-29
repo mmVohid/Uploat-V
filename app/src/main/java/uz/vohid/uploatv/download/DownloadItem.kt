@@ -20,6 +20,9 @@ data class DownloadItem(
     val skipDownloaded: Boolean = false,
     /** Shu yuklash qaysi turda olinadi: sozlama keyin o'zgarsa ham bu yuklash o'z turida qoladi. */
     val format: MediaFormat = MediaFormat.MP4,
+    /** Faqat videoning bir qismi yuklanadi: boshlanish va tugash (soniya); null = butun video. */
+    val sectionStart: Long? = null,
+    val sectionEnd: Long? = null,
     val status: Status = Status.QUEUED,
     val progress: Float = 0f,
     val detail: String = "",
@@ -36,6 +39,10 @@ data class DownloadItem(
 ) {
     val isActive get() = status == Status.QUEUED || status == Status.RUNNING
 
+    /** "1:20–3:45" ko'rinishida; butun video bo'lsa null. */
+    val sectionLabel: String?
+        get() = if (sectionStart != null && sectionEnd != null) "${TimeRange.format(sectionStart)}–${TimeRange.format(sectionEnd)}" else null
+
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
         put("url", url)
@@ -47,6 +54,8 @@ data class DownloadItem(
         put("playlistItems", playlistItems)
         put("skipDownloaded", skipDownloaded)
         put("format", format.name)
+        put("sectionStart", sectionStart ?: JSONObject.NULL)
+        put("sectionEnd", sectionEnd ?: JSONObject.NULL)
         put("status", status.name)
         put("detail", detail)
         put("error", error)
@@ -71,6 +80,8 @@ data class DownloadItem(
                 playlistItems = s("playlistItems"),
                 skipDownloaded = o.optBoolean("skipDownloaded"),
                 format = runCatching { MediaFormat.valueOf(o.optString("format")) }.getOrDefault(MediaFormat.MP4),
+                sectionStart = if (o.has("sectionStart") && !o.isNull("sectionStart")) o.getLong("sectionStart") else null,
+                sectionEnd = if (o.has("sectionEnd") && !o.isNull("sectionEnd")) o.getLong("sectionEnd") else null,
                 status = runCatching { Status.valueOf(o.optString("status")) }.getOrDefault(Status.FAILED),
                 progress = if (o.optString("status") == Status.DONE.name) 1f else 0f,
                 detail = o.optString("detail"),

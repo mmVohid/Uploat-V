@@ -34,6 +34,7 @@ import uz.vohid.uploatv.download.Status
 import uz.vohid.uploatv.download.InfoFetcher
 import uz.vohid.uploatv.download.friendlyError
 import androidx.compose.runtime.Immutable
+import uz.vohid.uploatv.download.TimeRange
 import uz.vohid.uploatv.download.UrlCleaner
 import uz.vohid.uploatv.download.rawError
 import java.util.UUID
@@ -74,6 +75,10 @@ data class HomeUi(
     val skipDownloaded: Boolean = true,
     /** Sozlamalardagi yuklash turi: MP3 bo'lsa sifat tanlovi yashiriladi. */
     val format: uz.vohid.uploatv.data.MediaFormat = uz.vohid.uploatv.data.MediaFormat.MP4,
+    /** Faqat bir qismini yuklash: yoqilgan bo'lsa, boshlanish va tugash vaqti matn ko'rinishida (masalan "1:20"). */
+    val sectionOn: Boolean = false,
+    val sectionStart: String = "",
+    val sectionEnd: String = "",
 ) {
     /** Havolada ham video, ham playlist bo'lsa (watch?v=…&list=…) foydalanuvchi tanlaydi. */
     val hasVideoAndList: Boolean
@@ -267,6 +272,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 url = text, info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null,
                 // Maydon tozalansa, tur sozlamadagi standartga qaytadi
                 format = if (text.isBlank()) settingsFormat else it.format,
+                sectionOn = false, sectionStart = "", sectionEnd = "",
             )
         }
         if (!looksLikeUrl(text.trim())) return
@@ -287,6 +293,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     fun setQuality(q: Quality) = _ui.update { it.copy(quality = q) }
 
     /** Shu yuklash uchun tur (video yoki musiqa); yuklangach sozlamadagi standartga qaytadi. */
+    fun setSectionOn(on: Boolean) = _ui.update { it.copy(sectionOn = on) }
+    fun setSectionStart(v: String) = _ui.update { it.copy(sectionStart = v.take(8)) }
+    fun setSectionEnd(v: String) = _ui.update { it.copy(sectionEnd = v.take(8)) }
+
     fun setFormat(f: uz.vohid.uploatv.data.MediaFormat) = _ui.update { it.copy(format = f) }
 
     fun dismissDuplicate() = _ui.update { it.copy(duplicate = false) }
@@ -298,7 +308,23 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         val picked = s.selectedEntries
         if (info.isPlaylist && picked != null && picked.isEmpty()) return false
         val partial = info.isPlaylist && picked != null && picked.size < info.entryCount
-        if (!force && DownloadManager.items.value.any { UrlCleaner.key(it.url) == UrlCleaner.key(url) && it.status == Status.DONE }) {
+        // Qismini yuklash: vaqt tekshiriladi; butun videoni qamrasa, oddiy yuklash bo'ladi
+        var secStart: Long? = null
+        var secEnd: Long? = null
+        if (s.sectionOn && !info.isPlaylist) {
+            val st = if (s.sectionStart.isBlank()) 0L else TimeRange.parse(s.sectionStart)
+            val en = if (s.sectionEnd.isBlank()) info.durationSec else TimeRange.parse(s.sectionEnd)
+            val err = TimeRange.validate(st, en, info.durationSec)
+            if (err != null) {
+                _events.trySend(err)
+                return false
+            }
+            if (!(st == 0L && en == info.durationSec)) {
+                secStart = st
+                secEnd = en
+            }
+        }
+        if (!force && secStart == null && DownloadManager.items.value.any { UrlCleaner.key(it.url) == UrlCleaner.key(url) && it.status == Status.DONE }) {
             _ui.update { it.copy(duplicate = true) }
             return false
         }
@@ -312,13 +338,15 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 uploader = info.uploader,
                 quality = s.quality,
                 format = s.format,
+                sectionStart = secStart,
+                sectionEnd = secEnd,
                 playlist = info.isPlaylist,
                 playlistItems = if (partial) compressIndices(picked.orEmpty()) else null,
                 skipDownloaded = info.isPlaylist && s.skipDownloaded,
                 incognito = incognito,
             )
         )
-        _ui.update { it.copy(url = "", info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, format = settingsFormat) }
+        _ui.update { it.copy(url = "", info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, format = settingsFormat, sectionOn = false, sectionStart = "", sectionEnd = "") }
         return true
     }
 

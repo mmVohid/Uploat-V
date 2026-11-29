@@ -367,7 +367,11 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
         Status.DONE -> if (item.savedUri == null) {
             item.detail.ifBlank { "Tayyor" } to scheme.onSurfaceVariant
         } else {
-            val base = "${if (item.format == uz.vohid.uploatv.data.MediaFormat.MP3) "MP3" else item.quality.label} · ${item.savedTo ?: DEFAULT_FOLDER}"
+            val base = listOfNotNull(
+                if (item.format == uz.vohid.uploatv.data.MediaFormat.MP3) "MP3" else item.quality.label,
+                item.sectionLabel,
+                item.savedTo ?: DEFAULT_FOLDER,
+            ).joinToString(" · ")
             (if (item.detail.isBlank()) base else "$base · ${item.detail}") to scheme.onSurfaceVariant
         }
         Status.FAILED -> (item.error ?: "Xatolik") to scheme.error

@@ -128,6 +128,7 @@ import uz.vohid.uploatv.download.DownloadItem
 import uz.vohid.uploatv.download.ErrorAction
 import uz.vohid.uploatv.download.errorAction
 import uz.vohid.uploatv.download.DownloadManager
+import uz.vohid.uploatv.download.TimeRange
 import uz.vohid.uploatv.download.formatDuration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -611,6 +612,49 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
             }
 
             val info = ui.info
+            // Videoning bir qismini yuklash (faqat bitta video uchun)
+            if (info != null && !info.isPlaylist && (info.durationSec ?: 0L) > 1L) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Faqat bir qismini yuklash", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            "Boshlanish va tugash vaqtini o'zingiz belgilang",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = ui.sectionOn, onCheckedChange = vm::setSectionOn)
+                }
+                if (ui.sectionOn) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        OutlinedTextField(
+                            value = ui.sectionStart,
+                            onValueChange = vm::setSectionStart,
+                            label = { Text("Boshlanish") },
+                            placeholder = { Text("0:00") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f),
+                        )
+                        OutlinedTextField(
+                            value = ui.sectionEnd,
+                            onValueChange = vm::setSectionEnd,
+                            label = { Text("Tugash") },
+                            placeholder = { Text(TimeRange.format(info.durationSec ?: 0L)) },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    Text(
+                        "Video uzunligi ${TimeRange.format(info.durationSec ?: 0L)}. Vaqt 1:20 yoki 1:02:03 ko'rinishida yoziladi",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
             if (info != null && info.isPlaylist && info.entries.isNotEmpty()) {
                 val picked = ui.selectedEntries
                 Row(

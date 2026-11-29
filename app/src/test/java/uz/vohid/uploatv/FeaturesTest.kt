@@ -2,10 +2,12 @@ package uz.vohid.uploatv
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import uz.vohid.uploatv.download.ErrorAction
+import uz.vohid.uploatv.download.TimeRange
 import uz.vohid.uploatv.download.UrlCleaner
 import uz.vohid.uploatv.download.compressIndices
 import uz.vohid.uploatv.download.errorAction
@@ -114,5 +116,27 @@ class FeaturesTest {
         assertTrue(SettingsRoutes.DL_MUSIC in routes("musiqa papka"))
         assertTrue(routes("").isEmpty())
         assertTrue(routes("zzzxxyy").isEmpty())
+    }
+
+    @Test
+    fun timeRange_parseFormatValidate() {
+        assertEquals(80L, TimeRange.parse("1:20"))
+        assertEquals(3723L, TimeRange.parse("1:02:03"))
+        assertEquals(90L, TimeRange.parse(" 90 "))
+        assertNull(TimeRange.parse(""))
+        assertNull(TimeRange.parse("1:75"))
+        assertNull(TimeRange.parse("a:12"))
+        assertNull(TimeRange.parse("1::2"))
+        assertNull(TimeRange.parse("1:2:3:4"))
+        assertEquals("1:20", TimeRange.format(80))
+        assertEquals("1:02:03", TimeRange.format(3723))
+        assertEquals("0:05", TimeRange.format(5))
+        assertNull(TimeRange.validate(80, 225, 296))
+        assertNotNull(TimeRange.validate(null, 225, 296))
+        assertNotNull(TimeRange.validate(80, null, 296))
+        assertNotNull(TimeRange.validate(225, 80, 296))
+        assertNotNull(TimeRange.validate(80, 400, 296))
+        assertNotNull(TimeRange.validate(300, 310, 296))
+        assertNull(TimeRange.validate(0, 10, null))
     }
 }
