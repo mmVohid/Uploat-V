@@ -75,6 +75,21 @@ object Changelog {
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Tune,
+                    "Musiqa pleeri",
+                    "Musiqani alohida pleerda tinglang: muqova, oldingi/keyingi, siljitish. Ilovadan chiqsangiz ham chalinadi, bildirishnomadan boshqariladi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Videoning bir qismini yuklash",
+                    "Havolani tekshirgach, boshlanish va tugash vaqtini yozing: faqat kerakli lavha yuklanadi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Yuklashlarda qidiruv va tanlash",
+                    "Nom yoki muallif bo'yicha qidiring, tartiblang. Faylni uzoq bosib bir nechtasini tanlang va birdan ulashing yoki o'chiring",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
                     "Sozlamalar tartibli va qidiruvli",
                     "Yuklash bo'limi mavzular bo'yicha bo'lindi, tepada qidiruv paydo bo'ldi. Musiqa uchun alohida sahifa: MP3 sifati, muqova rasmi va alohida papka.",
                 ),

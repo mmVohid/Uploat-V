@@ -294,9 +294,15 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                             ErrorAction.NONE -> Unit
                         }
                     },
-                    onPlay = { id -> nav.navigate("player/$id") },
+                    onPlay = { id ->
+                        val isMusic = DownloadManager.items.value.firstOrNull { it.id == id }?.format == uz.vohid.uploatv.data.MediaFormat.MP3
+                        nav.navigate(if (isMusic) "music/$id" else "player/$id")
+                    },
                     onBack = { nav.popBackStack() },
                 )
+            }
+            composable("music/{id}") { entry ->
+                uz.vohid.uploatv.ui.MusicPlayerScreen(id = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
             }
             composable("player/{id}") { entry ->
                 PlayerScreen(id = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })

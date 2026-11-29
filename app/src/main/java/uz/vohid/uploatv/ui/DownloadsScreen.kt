@@ -482,7 +482,7 @@ private fun SwipeDownloadRow(
                 onRemove = { DownloadManager.remove(item.id) },
                 onErrorAction = onErrorAction,
                 // Bitta video fayli ilova ichida ijro etiladi; playlist yoki boshqa turdagi fayllar tashqi ilovada
-                onPlay = if (!item.playlist && item.mime?.startsWith("video") == true) onPlay else null,
+                onPlay = if (!item.playlist && (item.mime?.startsWith("video") == true || item.mime?.startsWith("audio") == true)) onPlay else null,
                 queuePos = queuePos,
                 onMoveToFront = onMoveToFront,
                 dragHandle = dragHandle,

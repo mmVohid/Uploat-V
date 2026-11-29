@@ -195,7 +195,7 @@ fun DownloadRow(
                         FilledTonalButton(onClick = onPlay ?: onOpen) {
                             Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(if (onPlay != null) "Ko'rish" else "Ochish")
+                            Text(if (onPlay == null) "Ochish" else if (item.format == uz.vohid.uploatv.data.MediaFormat.MP3) "Tinglash" else "Ko'rish")
                         }
                         IconButton(onClick = { shareFile(context, item) }) {
                             Icon(Icons.Rounded.Share, contentDescription = "Ulashish")
