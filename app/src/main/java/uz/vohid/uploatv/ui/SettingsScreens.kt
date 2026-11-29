@@ -80,6 +80,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.Share
@@ -1396,7 +1398,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
             )
         }
 
-        SectionLabel("Qo'llab-quvvatlash")
+        SectionLabel("Aloqa")
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Send,
@@ -1413,6 +1415,17 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
                 onClick = { openExternal(context, "https://t.me/Vohidbrend") },
                 trailing = null,
             )
+        }
+
+        SectionLabel("Loyihani qo'llab-quvvatlash")
+        SettingsCard {
+            ActionRow(
+                icon = Icons.Rounded.Star,
+                title = "GitHub'da yulduzcha qo'yish",
+                subtitle = "Loyiha ko'proq odamga ko'rinishiga yordam beradi",
+                onClick = { openExternal(context, "https://github.com/mmVohid/Uploat-V") },
+                trailing = null,
+            )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Share,
@@ -1426,7 +1439,18 @@ fun AboutScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onBack: () -> Un
                 },
                 trailing = null,
             )
+            if (SPONSORS_URL.isNotBlank()) {
+                RowDivider()
+                ActionRow(
+                    icon = Icons.Rounded.Favorite,
+                    title = "Moliyaviy yordam",
+                    subtitle = "GitHub Sponsors orqali (ixtiyoriy)",
+                    onClick = { openExternal(context, SPONSORS_URL) },
+                    trailing = null,
+                )
+            }
         }
+        Caption("Ilova bepul va reklamasiz. Yordam ixtiyoriy: ulashish va yulduzcha ham katta hissa.")
 
         SectionLabel("Xato jurnali")
         SettingsCard {
@@ -2078,3 +2102,6 @@ private fun openExternal(context: android.content.Context, url: String) {
     runCatching { context.startActivity(i) }
         .onFailure { android.widget.Toast.makeText(context, "Ochib bo'lmadi", android.widget.Toast.LENGTH_SHORT).show() }
 }
+
+/** GitHub Sponsors sahifasi tayyor bo'lgach shu yerga havola yoziladi (masalan, https://github.com/sponsors/<login>); bo'sh bo'lsa, tugma ko'rinmaydi. */
+private const val SPONSORS_URL = ""

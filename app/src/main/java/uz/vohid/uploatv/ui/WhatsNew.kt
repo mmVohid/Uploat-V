@@ -91,7 +91,7 @@ object Changelog {
                 ChangeItem(
                     Icons.Rounded.Tune,
                     "Ilg'or sozlamalar va yordam",
-                    "Yuklovchida qo'shimcha yt-dlp argumentlari va jonli log. «Muammolarni tekshirish» ruxsatlar, internet, joy va dvigatelni tekshiradi. Ilova haqida: qo'llab-quvvatlash va Telegramda xato yuborish. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi",
+                    "Yuklovchida qo'shimcha yt-dlp argumentlari va jonli log. «Muammolarni tekshirish» ruxsatlar, internet, joy va dvigatelni tekshiradi. Ilova haqida: aloqa, loyihani qo'llab-quvvatlash (yulduzcha, ulashish) va Telegramda xato yuborish. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi",
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
