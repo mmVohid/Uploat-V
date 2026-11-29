@@ -286,6 +286,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setQuality(q: Quality) = _ui.update { it.copy(quality = q) }
 
+    /** Shu yuklash uchun tur (video yoki musiqa); yuklangach sozlamadagi standartga qaytadi. */
+    fun setFormat(f: uz.vohid.uploatv.data.MediaFormat) = _ui.update { it.copy(format = f) }
+
     fun dismissDuplicate() = _ui.update { it.copy(duplicate = false) }
 
     fun download(force: Boolean = false): Boolean {

@@ -550,7 +550,7 @@ private fun InfoCard(info: MediaInfo) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit) {
     Card(
@@ -559,6 +559,25 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
         colors = glassCardColors(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            // Tur: video (MP4) yoki faqat ovoz (MP3). Tanlov faqat shu yuklash uchun
+            androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                listOf(uz.vohid.uploatv.data.MediaFormat.MP4 to "Video", uz.vohid.uploatv.data.MediaFormat.MP3 to "Musiqa").forEachIndexed { i, (f, label) ->
+                    androidx.compose.material3.SegmentedButton(
+                        selected = ui.format == f,
+                        onClick = { vm.setFormat(f) },
+                        shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, 2),
+                        icon = {},
+                    ) {
+                        Icon(
+                            if (f == uz.vohid.uploatv.data.MediaFormat.MP3) Icons.Rounded.MusicNote else Icons.Rounded.Movie,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(label, maxLines = 1)
+                    }
+                }
+            }
             if (ui.format == uz.vohid.uploatv.data.MediaFormat.MP3) {
                 Text(
                     text = "Faqat ovoz (MP3) · eng yaxshi sifat",
