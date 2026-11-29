@@ -12,7 +12,12 @@ import uz.vohid.uploatv.download.UrlCleaner
 import uz.vohid.uploatv.download.compressIndices
 import uz.vohid.uploatv.download.errorAction
 import uz.vohid.uploatv.download.friendlyError
+import uz.vohid.uploatv.download.DownloadItem
+import uz.vohid.uploatv.data.Quality
 import uz.vohid.uploatv.ui.SettingsIndex
+import uz.vohid.uploatv.ui.SortMode
+import uz.vohid.uploatv.ui.matchesQuery
+import uz.vohid.uploatv.ui.sortFinished
 import uz.vohid.uploatv.ui.SettingsRoutes
 import uz.vohid.uploatv.ui.extractUrls
 import uz.vohid.uploatv.update.UpdateChecker
@@ -138,5 +143,22 @@ class FeaturesTest {
         assertNotNull(TimeRange.validate(80, 400, 296))
         assertNotNull(TimeRange.validate(300, 310, 296))
         assertNull(TimeRange.validate(0, 10, null))
+    }
+
+    @Test
+    fun downloadsFilter_searchAndSort() {
+        fun item(id: String, title: String, at: Long, by: String? = null) =
+            DownloadItem(id, "https://x/$id", title, null, by, Quality.BEST, false, createdAt = at)
+        val a = item("a", "Xoh inon, xoh inonma", 10, "SadoLyrics")
+        val b = item("b", "Abdulla Shomag'rupov", 30)
+        val c = item("c", "Kichkina tabib", 20)
+        assertTrue(matchesQuery(a, ""))
+        assertTrue(matchesQuery(a, "inon"))
+        assertTrue(matchesQuery(a, "sado inon"))
+        assertFalse(matchesQuery(a, "tabib"))
+        assertTrue(matchesQuery(b, "shomagrupov"))
+        assertEquals(listOf("b", "c", "a"), sortFinished(listOf(a, b, c), SortMode.NEW).map { it.id })
+        assertEquals(listOf("a", "c", "b"), sortFinished(listOf(a, b, c), SortMode.OLD).map { it.id })
+        assertEquals(listOf("b", "a", "c"), sortFinished(listOf(a, b, c), SortMode.NAME).map { it.id })
     }
 }
