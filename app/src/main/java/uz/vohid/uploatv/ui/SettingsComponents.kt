@@ -267,6 +267,7 @@ internal fun SettingsPage(
     onBack: () -> Unit,
     onReset: (() -> Unit)? = null,
     changed: Boolean = false,
+    extraActions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -300,6 +301,7 @@ internal fun SettingsPage(
                     }
                 },
                 actions = {
+                    extraActions?.invoke(this)
                     if (onReset != null) {
                         IconButton(onClick = { confirmReset = true }) {
                             androidx.compose.material3.BadgedBox(badge = { if (changed) androidx.compose.material3.Badge() }) {

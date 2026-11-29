@@ -61,6 +61,7 @@ object SettingsIndex {
         SettingsEntry("Pleer: aralashtirish", "Pleer", SettingsRoutes.PLAYER, "musiqa shuffle aralashtirish tasodifiy", section = "Tartib"),
         SettingsEntry("Qo'shimcha yt-dlp argumentlari", "Yuklovchi", SettingsRoutes.ENGINE, "argument buyruq konsol ilg'or qo'shimcha", section = "Qo'shimcha argumentlar"),
         SettingsEntry("Jonli log (yt-dlp chiqishi)", "Yuklovchi", SettingsRoutes.ENGINE, "log konsol chiqish jurnal", section = "Jonli log"),
+        SettingsEntry("Sozlamalar qanday tuzilgan (tushuntirish)", "Sozlamalar", SettingsRoutes.MAIN, "yordam tushuntirish qo'llanma bo'lim nima uchun"),
         SettingsEntry("Muammolarni tekshirish", "Sozlamalar", SettingsRoutes.DIAG, "tekshirish tashxis muammo ruxsat diagnostika"),
         SettingsEntry("Telegramda xato yuborish", "Muammolarni tekshirish › Xato jurnali", SettingsRoutes.DIAG, "xato yuborish telegram bot jurnal", section = "Yordam va aloqa"),
         SettingsEntry("Telegram kanal", "Ilova haqida › Yangilanishlar", SettingsRoutes.ABOUT, "telegram kanal yangilik e'lon aloqa", section = "Yangilanishlar"),

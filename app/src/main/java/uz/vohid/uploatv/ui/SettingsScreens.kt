@@ -141,6 +141,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Color
@@ -195,7 +196,45 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
     }
 
     var query by remember { mutableStateOf("") }
-    SettingsPage(title = "Sozlamalar", onBack = onBack) {
+    var showGuide by remember { mutableStateOf(false) }
+    if (showGuide) {
+        SettingsGuideSheet(
+            onDismiss = { showGuide = false },
+            onOpen = { route ->
+                showGuide = false
+                onNavigate(route)
+            },
+        )
+    }
+    SettingsPage(
+        title = "Sozlamalar",
+        onBack = onBack,
+        extraActions = {
+            // Birinchi kirganda e'tiborni tortadi: nuqta va yengil pulsatsiya; bir marta ochilgach tinchiydi
+            val unseen = settings.loaded && !settings.settingsGuideSeen
+            val pulse by androidx.compose.animation.core.rememberInfiniteTransition(label = "guidePulse").animateFloat(
+                initialValue = 1f,
+                targetValue = if (unseen) 1.18f else 1f,
+                animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                    androidx.compose.animation.core.tween(900),
+                    androidx.compose.animation.core.RepeatMode.Reverse,
+                ),
+                label = "guidePulseScale",
+            )
+            IconButton(onClick = {
+                showGuide = true
+                vm.markSettingsGuideSeen()
+            }) {
+                androidx.compose.material3.BadgedBox(badge = { if (unseen) androidx.compose.material3.Badge() }) {
+                    Icon(
+                        Icons.Rounded.Help,
+                        contentDescription = "Sozlamalar nima uchun? Tushuntirish",
+                        modifier = Modifier.graphicsLayer { scaleX = pulse; scaleY = pulse },
+                    )
+                }
+            }
+        },
+    ) {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },

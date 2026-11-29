@@ -174,6 +174,8 @@ data class AppSettings(
     val extraArgs: String = "",
     /** Yuklashlar sahifalari ochilganda barmoq izi / ekran qulfi so'raladi. */
     val lockDownloads: Boolean = false,
+    /** «Sozlamalar qanday tuzilgan» tushuntirishi bir marta ochilgan. */
+    val settingsGuideSeen: Boolean = false,
     /** Jim soatlar: shu vaqtda natija xabarlari tovushsiz va tebranishsiz keladi. */
     val quietEnabled: Boolean = false,
     val quietStart: Int = 23 * 60,
