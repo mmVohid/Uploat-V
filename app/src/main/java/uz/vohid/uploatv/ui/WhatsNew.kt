@@ -80,11 +80,6 @@ object Changelog {
                 ),
                 ChangeItem(
                     Icons.Rounded.Link,
-                    "Pastdagi panel: Video va Musiqa",
-                    "Havolani joylash tugmasi ikkiga bo'lindi: «Video» (MP4) va «Musiqa» (MP3). Sozlamalardagi qatorlar ham yangilandi.",
-                ),
-                ChangeItem(
-                    Icons.Rounded.Link,
                     "Yangi ulashish variantlari",
                     "Ulashish menyusida «Tezkor video yuklash», «Tezkor musiqa yuklash» va «Ilovani ochish» chiqadi.",
                 ),

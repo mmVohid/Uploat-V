@@ -50,7 +50,6 @@ import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material3.Button
@@ -65,7 +64,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -179,9 +177,9 @@ fun HomeScreen(
     val activeCount = activeIds.size
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
-    val pasteFromClipboard: (uz.vohid.uploatv.data.MediaFormat) -> Unit = { format ->
+    val pasteFromClipboard: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        if (!vm.onPaste(clipboard.getText()?.text.orEmpty(), format)) {
+        if (!vm.onPaste(clipboard.getText()?.text.orEmpty())) {
             scope.launch { snackbar.showSnackbar("Buferda havola yo'q") }
         }
     }
@@ -672,7 +670,7 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit) {
 
 @Composable
 private fun FloatingBar(
-    onPaste: (uz.vohid.uploatv.data.MediaFormat) -> Unit,
+    onPaste: () -> Unit,
     onDownloads: () -> Unit,
     onSettings: () -> Unit,
     activeCount: Int,
@@ -682,7 +680,6 @@ private fun FloatingBar(
     onDownload: () -> Unit,
 ) {
     val pasteSource = remember { MutableInteractionSource() }
-    val musicSource = remember { MutableInteractionSource() }
     val downloadSource = remember { MutableInteractionSource() }
     val setSource = remember { MutableInteractionSource() }
     val dlSource = remember { MutableInteractionSource() }
@@ -699,34 +696,17 @@ private fun FloatingBar(
     ) {
         Crossfade(targetState = downloadLabel, modifier = Modifier.weight(1f), label = "mainAction") { label ->
             if (label == null) {
-                // Ikki tugma: havola buferdan olinadi va tanlangan turda (video yoki musiqa) yuklashga tayyorlanadi
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(
-                        onClick = { onPaste(uz.vohid.uploatv.data.MediaFormat.MP4) },
-                        interactionSource = pasteSource,
-                        contentPadding = PaddingValues(horizontal = 10.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(52.dp)
-                            .pressScale(pasteSource),
-                    ) {
-                        Icon(Icons.Rounded.Movie, contentDescription = null, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Video", style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                    }
-                    FilledTonalButton(
-                        onClick = { onPaste(uz.vohid.uploatv.data.MediaFormat.MP3) },
-                        interactionSource = musicSource,
-                        contentPadding = PaddingValues(horizontal = 10.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(52.dp)
-                            .pressScale(musicSource),
-                    ) {
-                        Icon(Icons.Rounded.MusicNote, contentDescription = null, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Musiqa", style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                    }
+                Button(
+                    onClick = onPaste,
+                    interactionSource = pasteSource,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .pressScale(pasteSource),
+                ) {
+                    Icon(Icons.Rounded.ContentPaste, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Havolani joylash", style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 }
             } else {
                 Button(
@@ -985,7 +965,7 @@ private fun EmptyState() {
         Spacer(Modifier.height(4.dp))
         Text("Havola qo'shing", style = MaterialTheme.typography.titleMedium)
         Text(
-            text = "Havolani nusxalang va pastdagi «Video» yoki «Musiqa» tugmasini bosing, yoki boshqa ilovadan «Ulashish» orqali yuboring",
+            text = "Havolani nusxalang va pastdagi tugmani bosing yoki boshqa ilovadan «Ulashish» orqali yuboring",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp),
