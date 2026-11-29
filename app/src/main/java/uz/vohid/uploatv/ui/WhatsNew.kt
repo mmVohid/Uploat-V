@@ -262,13 +262,21 @@ private fun Modifier.softReveal(index: Int): Modifier {
 fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { onSeen() }
     val scheme = MaterialTheme.colorScheme
+    // Faqat ✕ yoki «Tushunarli» yopadi: pastga surish va tashqariga bosish o'chirilgan.
+    // Orqaga tugmasi tizim qoidasi bo'yicha oynani yopadi.
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        onDismissRequest = {},
+        sheetState = rememberModalBottomSheetState(
+            skipPartiallyExpanded = true,
+            confirmValueChange = { it != androidx.compose.material3.SheetValue.Hidden },
+        ),
+        sheetGesturesEnabled = false,
+        properties = androidx.compose.material3.ModalBottomSheetProperties(shouldDismissOnBackPress = false),
         containerColor = scheme.surface,
         shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
         dragHandle = null,
     ) {
+        androidx.activity.compose.BackHandler(onBack = onDismiss)
         Column(Modifier.fillMaxWidth()) {
             // Yumshoq rangli sarlavha
             Box(
