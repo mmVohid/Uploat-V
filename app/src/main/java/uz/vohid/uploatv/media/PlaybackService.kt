@@ -22,6 +22,8 @@ class PlaybackService : MediaSessionService() {
                 true, // boshqa ilova ovozi chiqsa pauza, naushnik uzilsa to'xtash
             )
             .setHandleAudioBecomingNoisy(true)
+            // Ekran o'chganda ham CPU uxlab qolmasin, aks holda musiqa uziladi
+            .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
         session = MediaSession.Builder(this, player).build()
     }

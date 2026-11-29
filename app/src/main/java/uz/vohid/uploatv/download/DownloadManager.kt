@@ -49,6 +49,7 @@ object DownloadManager {
     private const val UI_INTERVAL_MS = 500L
     private val ITEM_REGEX = Regex("""Downloading item (\d+) of (\d+)""")
     private val SPEED_REGEX = Regex("""\bat\s+(\d+(?:\.\d+)?\s?[KMGT]?i?B/s)""")
+    private val FFMPEG_TIME_REGEX = Regex("""time=(\d+):(\d{2}):(\d{2})""")
 
     private lateinit var app: Context
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -381,7 +382,7 @@ object DownloadManager {
             // yt-dlp eskirgan bo'lsa (sayt o'zgargan), dvigatel yangilanib bir marta qayta uriniladi
             EngineUpdater.healing(cancelled = { get(id)?.status == Status.CANCELED }) {
                 dir.mkdirs()
-                mutate(id) { it.copy(progress = 0f, detail = "Boshlanmoqda…") }
+                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) "Qism tayyorlanmoqda…" else "Boshlanmoqda…") }
 
                 var index = 1
                 var total = 1
@@ -395,6 +396,16 @@ object DownloadManager {
                         total = it.groupValues[2].toInt()
                     }
                     SPEED_REGEX.find(line)?.let { speed = it.groupValues[1].replace("iB", "B") }
+                    // Qismni yuklashda yt-dlp foiz bermaydi: ffmpeg "time=00:01:20" qatoridan hisoblanadi
+                    if (item.sectionStart != null && item.sectionEnd != null) {
+                        FFMPEG_TIME_REGEX.find(line)?.let {
+                            val (h, m, sec) = it.destructured
+                            val done = h.toLong() * 3600 + m.toLong() * 60 + sec.toLong()
+                            val len = (item.sectionEnd - item.sectionStart).coerceAtLeast(1L)
+                            val p = (done.toFloat() / len).coerceIn(0f, 0.99f)
+                            mutate(id) { cur -> cur.copy(progress = maxOf(cur.progress, p), detail = "Qism yuklanmoqda…") }
+                        }
+                    }
                     val nowMs = android.os.SystemClock.elapsedRealtime()
                     if (percent >= 0f && (nowMs - lastUiMs >= UI_INTERVAL_MS || percent >= 100f)) {
                         lastUiMs = nowMs
@@ -502,9 +513,8 @@ object DownloadManager {
             }
 
             if (item.sectionStart != null && item.sectionEnd != null) {
-                // Faqat tanlangan qism: kesish joyi aniq bo'lishi uchun kalit kadrlar majburlanadi
+                // Faqat tanlangan qism: qayta kodlanmaydi (tez); kesish joyi eng yaqin kalit kadrga tushadi
                 addOption("--download-sections", "*${item.sectionStart}-${item.sectionEnd}")
-                if (item.format != MediaFormat.MP3) addOption("--force-keyframes-at-cuts")
             }
             if (item.format == MediaFormat.MP3) {
                 // Faqat ovoz: eng yaxshi audio olinib, ffmpeg bilan MP3 ga o'giriladi (sifat: eng yuqori VBR)

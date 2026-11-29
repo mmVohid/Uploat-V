@@ -62,6 +62,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -99,6 +100,7 @@ fun DownloadsScreen(
     val items = remember(allItems, format) { allItems.filter { it.format == format } }
     val queue by DownloadManager.queue.collectAsStateWithLifecycle()
     val currentQueue by rememberUpdatedState(queue)
+    val hasMini by uz.vohid.uploatv.media.PlayerConnection.state.collectAsStateWithLifecycle().let { s -> remember { derivedStateOf { s.value.hasMedia } } }
     var query by rememberSaveable { mutableStateOf("") }
     var searching by rememberSaveable { mutableStateOf(false) }
     var sort by rememberSaveable { mutableStateOf(SortMode.NEW) }
@@ -321,7 +323,7 @@ fun DownloadsScreen(
                     start = side,
                     end = side,
                     top = pad.calculateTopPadding() + 8.dp,
-                    bottom = 24.dp + navBottom,
+                    bottom = 24.dp + navBottom + if (hasMini) 80.dp else 0.dp,
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {

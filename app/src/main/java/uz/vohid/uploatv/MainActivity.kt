@@ -43,6 +43,11 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -254,6 +259,10 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             }
         },
     ) { _ ->
+        val backEntry by nav.currentBackStackEntryAsState()
+        val route = backEntry?.destination?.route.orEmpty()
+        val miniVisible = !route.startsWith("music/") && !route.startsWith("player/")
+        Box(Modifier.fillMaxSize()) {
         // Sahifalar o'ng tomondan suriladi; chapdan o'ngga surish (orqaga ishorasi) bitta qadam qaytaradi
         val slide = tween<IntOffset>(320)
         val fade = tween<Float>(320)
@@ -348,6 +357,17 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             ) { entry ->
                 LoginWebScreen(startUrl = entry.arguments?.getString("url").orEmpty()) { nav.popBackStack() }
             }
+        }
+        if (miniVisible) {
+            val onHome = route == HOME
+            uz.vohid.uploatv.ui.MiniPlayer(
+                onOpen = { id -> nav.navigate("music/$id") },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = if (onHome) 88.dp else 0.dp),
+            )
+        }
         }
     }
 }

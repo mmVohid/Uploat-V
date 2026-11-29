@@ -362,7 +362,11 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
         Status.QUEUED -> (if (queuePos != null) "Navbatda · $queuePos-o'rin" else "Navbatda") to scheme.onSurfaceVariant
         Status.RUNNING -> {
             val pct = "${(item.progress * 100).toInt()}%"
-            (if (item.detail.isBlank()) pct else "$pct · ${item.detail}") to scheme.primary
+            when {
+                item.progress <= 0f && item.detail.isNotBlank() -> item.detail
+                item.detail.isBlank() -> pct
+                else -> "$pct · ${item.detail}"
+            } to scheme.primary
         }
         Status.DONE -> if (item.savedUri == null) {
             item.detail.ifBlank { "Tayyor" } to scheme.onSurfaceVariant

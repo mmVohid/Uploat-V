@@ -76,12 +76,12 @@ object Changelog {
                 ChangeItem(
                     Icons.Rounded.Tune,
                     "Musiqa pleeri",
-                    "Musiqani alohida pleerda tinglang: muqova, oldingi/keyingi, siljitish. Ilovadan chiqsangiz ham chalinadi, bildirishnomadan boshqariladi",
+                    "Alohida pleer: muqova, navbat, aralashtirish, takrorlash, tezlik va uyqu taymeri. Ilovadan chiqsangiz ham, ekran o'chsa ham chalinadi; pastdagi mini-pleer va bildirishnomadan boshqariladi",
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
                     "Videoning bir qismini yuklash",
-                    "Havolani tekshirgach, boshlanish va tugash vaqtini yozing: faqat kerakli lavha yuklanadi",
+                    "Havolani tekshirgach, boshlanish va tugash vaqtini yozing: faqat kerakli lavha tez yuklanadi (kesish joyi bir necha soniyaga farq qilishi mumkin)",
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
