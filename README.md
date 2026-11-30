@@ -58,13 +58,33 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 ## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port
 
-| | |
-|---|---|
-| <img src="docs/icons/ban.svg" width="20" height="20" alt=""> **Reklamasiz** | Banner ham, obuna ham, majburiy hisob ham yo'q |
-| <img src="docs/icons/code-xml.svg" width="20" height="20" alt=""> **Ochiq kod** | Butun kod shu repoda, GPL-3.0 |
-| <img src="docs/icons/lock.svg" width="20" height="20" alt=""> **Maxfiy** | Hech narsa muallif serveriga yuborilmaydi |
-| <img src="docs/icons/refresh-cw.svg" width="20" height="20" alt=""> **Doim ishlaydi** | Sayt o'zgarib yuklash buzilsa, yt-dlp ni ilovaning o'zida yangilaysiz |
-| <img src="docs/icons/zap.svg" width="20" height="20" alt=""> **Tez** | Boshqa ilovadan «Ulashish» orqali bir bosishda yuklanadi |
+<table>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/ban.svg" width="28" height="28" alt=""></td>
+    <td width="190" valign="middle"><b>Reklamasiz</b></td>
+    <td valign="middle">Banner ham, obuna ham, majburiy hisob ham yo'q</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/code-xml.svg" width="28" height="28" alt=""></td>
+    <td width="190" valign="middle"><b>Ochiq kod</b></td>
+    <td valign="middle">Butun kod shu repoda, GPL-3.0</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/lock.svg" width="28" height="28" alt=""></td>
+    <td width="190" valign="middle"><b>Maxfiy</b></td>
+    <td valign="middle">Hech narsa muallif serveriga yuborilmaydi</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/refresh-cw.svg" width="28" height="28" alt=""></td>
+    <td width="190" valign="middle"><b>Doim ishlaydi</b></td>
+    <td valign="middle">Sayt o'zgarib yuklash buzilsa, yt-dlp ni ilovaning o'zida yangilaysiz</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/zap.svg" width="28" height="28" alt=""></td>
+    <td width="190" valign="middle"><b>Tez</b></td>
+    <td valign="middle">Boshqa ilovadan «Ulashish» orqali bir bosishda yuklanadi</td>
+  </tr>
+</table>
 
 ## <img src="docs/icons/layers.svg" width="26" height="26" alt=""> Imkoniyatlar
 
