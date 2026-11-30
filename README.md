@@ -268,12 +268,47 @@ Bildirishnoma yuklash tugaganini bildiradi. Batareya ruxsati esa ekran o'chganda
 
 ## <img src="docs/icons/code-xml.svg" width="26" height="26" alt=""> Dasturchilar uchun
 
+<table width="100%">
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/code-xml.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Til va ekran</b></td>
+    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Kotlin, Jetpack Compose, Material 3</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/download.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Yuklash</b></td>
+    <td valign="middle"><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>, ilova ichida <a href="https://github.com/JunkFood02/youtubedl-android">youtubedl-android</a> orqali ishlaydi</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/music.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Pleer</b></td>
+    <td valign="middle">Media3</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/layers.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Sozlamalar</b></td>
+    <td valign="middle">DataStore</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/wrench.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Yig'ish</b></td>
+    <td valign="middle">Gradle, JDK 17, Android SDK 35</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/rocket.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Reliz</b></td>
+    <td valign="middle">GitHub Actions: versiya yozilsa, imzolangan APK o'zi chiqadi</td>
+  </tr>
+</table>
+
+Hissa qo'shmoqchi bo'lsangiz: [CONTRIBUTING.md](CONTRIBUTING.md). O'zgarishlar tarixi: [CHANGELOG.md](CHANGELOG.md).
+
 <details>
 <summary><b>Qanday tuzilgan</b></summary>
 
 <br>
 
-Ilova bitta modulli Android loyiha (Kotlin, Jetpack Compose, Material 3). Yuklashni [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi, u [youtubedl-android](https://github.com/JunkFood02/youtubedl-android) orqali ilova ichida ishga tushadi.
+Ilova bitta modulli Android loyiha.
 
 | Papka (`app/src/main/java/uz/vohid/vport`) | Vazifasi |
 |---|---|
@@ -290,7 +325,7 @@ Yuklash oqimi: havola → `InfoFetcher` (formatlarni olish) → `DownloadManager
 </details>
 
 <details>
-<summary><b>Yig'ish va yangi versiya chiqarish</b></summary>
+<summary><b>Yig'ish</b></summary>
 
 <br>
 
@@ -302,9 +337,16 @@ cd V-Port
 ./gradlew assembleRelease     # reliz APK (imzo kaliti kerak)
 ```
 
-JDK 17 va Android SDK 35 kerak. Imzo kalitlari va tokenlar repoga qo'yilmaydi: reliz imzosi faqat GitHub Actions maxfiy qiymatlarida turadi. Yangi versiya chiqarish: Actions → Build APK → Run workflow, versiyani yozing (masalan `1.2.1`).
+JDK 17 va Android SDK 35 kerak.
 
-Hissa qo'shish tartibi: [CONTRIBUTING.md](CONTRIBUTING.md). O'zgarishlar tarixi: [CHANGELOG.md](CHANGELOG.md).
+</details>
+
+<details>
+<summary><b>Yangi versiya chiqarish</b></summary>
+
+<br>
+
+Actions → Build APK → Run workflow, versiyani yozing (masalan `1.2.1`). Imzo kalitlari va tokenlar repoga qo'yilmaydi: reliz imzosi faqat GitHub Actions maxfiy qiymatlarida turadi.
 
 </details>
 
