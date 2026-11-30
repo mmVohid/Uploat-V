@@ -15,29 +15,6 @@ Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 <a href="../../releases/latest"><img alt="Versiya" width="120" src="https://img.shields.io/github/v/release/mmVohid/V-Port?style=flat-square&label=versiya&color=3B82F6"></a>
 </div>
 
-## <img src="docs/icons/rocket.svg" width="26" height="26" alt=""> Tez boshlash
-
-<table width="100%">
-  <tr>
-    <td align="center" width="33%" valign="top">
-      <img src="docs/icons/download.svg" width="32" height="32" alt=""><br><br>
-      <b>1. Yuklab oling</b><br>
-      <a href="../../releases/latest/download/V-Port.apk">APK faylni</a> yuklab oling yoki <a href="../../releases/latest">Releases</a> bo'limiga o'ting
-    </td>
-    <td align="center" width="33%" valign="top">
-      <img src="docs/icons/smartphone.svg" width="32" height="32" alt=""><br><br>
-      <b>2. O'rnating</b><br>
-      APK'ni oching va «Noma'lum manbalardan o'rnatish» ruxsatini bering
-    </td>
-    <td align="center" width="33%" valign="top">
-      <img src="docs/icons/link.svg" width="32" height="32" alt=""><br><br>
-      <b>3. Yuklang</b><br>
-      Videoning havolasini nusxalab V-Port'ni oching, sifatni tanlang va «Yuklash» ni bosing
-    </td>
-  </tr>
-</table>
-
-Talablar: Android 10 va undan yuqori, arm64 qurilma (deyarli barcha zamonaviy telefonlar).
 
 <details>
 <summary><b>APK haqiqiyligini tekshirish</b></summary>
@@ -55,6 +32,8 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 </details>
 
 > **Uploat-V dan o'tayotgan bo'lsangiz.** Ilova oldin Uploat-V deb atalgan. V-Port yangi paket nomi bilan chiqqani uchun alohida ilova bo'lib o'rnatiladi va eski ilovaning sozlamalari hamda yuklashlar ro'yxati ko'chmaydi. Yangisi ishlashini ko'rgach, eskisini o'chirib tashlashingiz mumkin.
+
+> Talablar: Android 10 va undan yuqori, arm64 qurilma (deyarli barcha zamonaviy telefonlar).
 
 ## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port
 
