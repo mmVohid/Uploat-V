@@ -16,15 +16,15 @@ Hozircha Android uchun · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · Kotlin �
 <a href="../../actions/workflows/build.yml"><img alt="Build" src="https://github.com/mmVohid/V-Port/actions/workflows/build.yml/badge.svg"></a>
 <a href="../../releases"><img alt="Yuklab olishlar" src="https://img.shields.io/github/downloads/mmVohid/V-Port/total?label=yuklab%20olishlar"></a>
 
-[📣 Telegram kanal](https://t.me/Vohidbrend) · [🐞 Xato yoki g'oya](../../issues/new/choose) · [📝 O'zgarishlar](CHANGELOG.md)
+<a href="https://t.me/Vohidbrend"><img src="docs/icons/send.svg" width="16" height="16" alt=""> Telegram kanal</a> &nbsp;·&nbsp; <a href="../../issues/new/choose"><img src="docs/icons/bug.svg" width="16" height="16" alt=""> Xato yoki g'oya</a> &nbsp;·&nbsp; <a href="CHANGELOG.md"><img src="docs/icons/file-text.svg" width="16" height="16" alt=""> O'zgarishlar</a>
 
 </div>
 
 ---
 
-## 🚀 Tez boshlash
+## <img src="docs/icons/rocket.svg" width="26" height="26" alt=""> Tez boshlash
 
-| 1️⃣ Yuklab oling | 2️⃣ O'rnating | 3️⃣ Yuklang |
+| <img src="docs/icons/download.svg" width="28" height="28" alt=""><br>**1. Yuklab oling** | <img src="docs/icons/smartphone.svg" width="28" height="28" alt=""><br>**2. O'rnating** | <img src="docs/icons/arrow-down-to-line.svg" width="28" height="28" alt=""><br>**3. Yuklang** |
 |:---:|:---:|:---:|
 | [**Releases**](../../releases/latest) dan `V-Port.apk` ni oling | APK'ni oching va «Noma'lum manbalardan o'rnatish» ruxsatini bering | Havolani nusxalab V-Port'ni oching, sifatni tanlang va «Yuklash» ni bosing |
 
@@ -47,45 +47,45 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 > **Uploat-V dan o'tayotgan bo'lsangiz.** Ilova oldin Uploat-V deb atalgan. V-Port yangi paket nomi bilan chiqqani uchun alohida ilova bo'lib o'rnatiladi va eski ilovaning sozlamalari hamda yuklashlar ro'yxati ko'chmaydi. Yangisi ishlashini ko'rgach, eskisini o'chirib tashlashingiz mumkin.
 
-## ✨ Nega V-Port
+## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port
 
 | | |
 |---|---|
-| 🚫 **Reklamasiz** | Banner ham, obuna ham, majburiy hisob ham yo'q |
-| 🔓 **Ochiq kod** | Butun kod shu repoda, GPL-3.0 |
-| 🔒 **Maxfiy** | Hech narsa muallif serveriga yuborilmaydi |
-| 🔄 **Doim ishlaydi** | Sayt o'zgarib yuklash buzilsa, yt-dlp ni ilovaning o'zida yangilaysiz |
-| ⚡ **Tez** | Boshqa ilovadan «Ulashish» orqali bir bosishda yuklanadi |
+| <img src="docs/icons/ban.svg" width="20" height="20" alt=""> **Reklamasiz** | Banner ham, obuna ham, majburiy hisob ham yo'q |
+| <img src="docs/icons/code-xml.svg" width="20" height="20" alt=""> **Ochiq kod** | Butun kod shu repoda, GPL-3.0 |
+| <img src="docs/icons/lock.svg" width="20" height="20" alt=""> **Maxfiy** | Hech narsa muallif serveriga yuborilmaydi |
+| <img src="docs/icons/refresh-cw.svg" width="20" height="20" alt=""> **Doim ishlaydi** | Sayt o'zgarib yuklash buzilsa, yt-dlp ni ilovaning o'zida yangilaysiz |
+| <img src="docs/icons/zap.svg" width="20" height="20" alt=""> **Tez** | Boshqa ilovadan «Ulashish» orqali bir bosishda yuklanadi |
 
-## 🧰 Imkoniyatlar
+## <img src="docs/icons/layers.svg" width="26" height="26" alt=""> Imkoniyatlar
 
 | | Imkoniyat | Tafsilot |
 |---|---|---|
-| 🎬 | Video va audio | Havola orqali video yoki faqat ovoz (MP3). 360p dan 1080p gacha, fayl hajmi oldindan ko'rinadi |
-| 📥 | Qulay yuklash | Playlistlar, videoning bir qismini yuklash, fon rejimi (bir vaqtda 2 tagacha) |
-| ⏯️ | Pauza va davom | Uzilgan yuklash internet qaytganda o'zi davom etadi, boshidan boshlanmaydi |
-| 📋 | Buferdan yuklash | Tezkor sozlamalardagi plitka yoki bildirishnomadagi tugma |
-| 🎵 | Ichki pleer | Video va musiqa alohida sahifalarda, navbat, tezlik va uyqu taymeri |
-| 🔎 | Yuklashlar | Qidiruv, tartiblash, bir nechta faylni tanlab ulashish yoki o'chirish |
-| 🔔 | Bildirishnomalar | Jim soatlar, tovush tanlash, xabarda Pauza/Bekor qilish tugmalari |
-| 📝 | Fayl nomi | O'z shabloningiz: `{uploader} - {title}` kabi |
-| 🔄 | yt-dlp yangilash | Barqaror, Nightly yoki Master kanali va oldingi versiyaga qaytish |
-| 🍪 | Kirish talab qiladigan saytlar | Cookies orqali kirish yoki `cookies.txt` import |
-| 🔐 | Qulflash | Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopish |
-| 🌓 | Ko'rinish | Yorug' va qorong'i mavzu; sozlamalarda qidiruv va «?» qo'llanma |
-| ⬆️ | Ilova ichida yangilash | Yangi versiya imzosi tekshirilib o'rnatiladi |
+| <img src="docs/icons/clapperboard.svg" width="20" height="20" alt=""> | Video va audio | Havola orqali video yoki faqat ovoz (MP3). 360p dan 1080p gacha, fayl hajmi oldindan ko'rinadi |
+| <img src="docs/icons/download.svg" width="20" height="20" alt=""> | Qulay yuklash | Playlistlar, videoning bir qismini yuklash, fon rejimi (bir vaqtda 2 tagacha) |
+| <img src="docs/icons/circle-pause.svg" width="20" height="20" alt=""> | Pauza va davom | Uzilgan yuklash internet qaytganda o'zi davom etadi, boshidan boshlanmaydi |
+| <img src="docs/icons/clipboard-paste.svg" width="20" height="20" alt=""> | Buferdan yuklash | Tezkor sozlamalardagi plitka yoki bildirishnomadagi tugma |
+| <img src="docs/icons/music.svg" width="20" height="20" alt=""> | Ichki pleer | Video va musiqa alohida sahifalarda, navbat, tezlik va uyqu taymeri |
+| <img src="docs/icons/search.svg" width="20" height="20" alt=""> | Yuklashlar | Qidiruv, tartiblash, bir nechta faylni tanlab ulashish yoki o'chirish |
+| <img src="docs/icons/bell.svg" width="20" height="20" alt=""> | Bildirishnomalar | Jim soatlar, tovush tanlash, xabarda Pauza/Bekor qilish tugmalari |
+| <img src="docs/icons/file-pen.svg" width="20" height="20" alt=""> | Fayl nomi | O'z shabloningiz: `{uploader} - {title}` kabi |
+| <img src="docs/icons/refresh-cw.svg" width="20" height="20" alt=""> | yt-dlp yangilash | Barqaror, Nightly yoki Master kanali va oldingi versiyaga qaytish |
+| <img src="docs/icons/cookie.svg" width="20" height="20" alt=""> | Kirish talab qiladigan saytlar | Cookies orqali kirish yoki `cookies.txt` import |
+| <img src="docs/icons/lock-keyhole.svg" width="20" height="20" alt=""> | Qulflash | Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopish |
+| <img src="docs/icons/sun-moon.svg" width="20" height="20" alt=""> | Ko'rinish | Yorug' va qorong'i mavzu; sozlamalarda qidiruv va «?» qo'llanma |
+| <img src="docs/icons/circle-arrow-up.svg" width="20" height="20" alt=""> | Ilova ichida yangilash | Yangi versiya imzosi tekshirilib o'rnatiladi |
 
 **Qaysi saytlar ishlaydi?** YouTube, Instagram, TikTok, Facebook, X (Twitter), Vimeo, Reddit va yt-dlp qo'llab-quvvatlaydigan boshqa ko'plab saytlar ([to'liq ro'yxat](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)). Saytlar o'zgarib turgani uchun ba'zan biri vaqtincha ishlamay qolishi mumkin: bunday paytda yt-dlp ni yangilang.
 
 <!-- Skrinshotlar bo'limi keyin shu yerga qo'shiladi (V-Port nomi bilan olingan rasmlar) -->
 
-## 🛡️ Maxfiylik va xavfsizlik
+## <img src="docs/icons/shield-check.svg" width="26" height="26" alt=""> Maxfiylik va xavfsizlik
 
 - Ilovada reklama, statistika yoki xatolarni yig'uvchi kutubxona yo'q. Muallif serveri ham yo'q.
 - Internet faqat videoni yuklash uchun (siz bergan havola va uning sayti) hamda yt-dlp va ilova yangilanishini GitHub'dan tekshirish uchun ishlatiladi.
 - Cookie, tarix va sozlamalar faqat telefoningizda saqlanadi. Xato jurnalini faqat o'zingiz xohlasangiz yuborasiz.
 
-## ❓ Tez-tez so'raladigan savollar
+## <img src="docs/icons/circle-help.svg" width="26" height="26" alt=""> Tez-tez so'raladigan savollar
 
 <details>
 <summary><b>Instagram yoki boshqa sayt «kirish kerak» deydi</b></summary>
@@ -153,7 +153,7 @@ Bildirishnoma yuklash tugaganini bildirish uchun. Batareya cheklovisiz ishlash e
 
 </details>
 
-## 🧑‍💻 Dasturchilar uchun
+## <img src="docs/icons/code-xml.svg" width="26" height="26" alt=""> Dasturchilar uchun
 
 <details>
 <summary><b>Qanday tuzilgan</b></summary>
@@ -195,16 +195,16 @@ Hissa qo'shish tartibi: [CONTRIBUTING.md](CONTRIBUTING.md). O'zgarishlar tarixi:
 
 </details>
 
-## 📄 Litsenziya
+## <img src="docs/icons/file-text.svg" width="26" height="26" alt=""> Litsenziya
 
 [GPL-3.0](LICENSE). V-Port faqat shaxsiy foydalanish uchun. Videolarni yuklashda kontent egalarining huquqlari va saytlarning foydalanish qoidalariga rioya qiling: mas'uliyat foydalanuvchida.
 
-## 🙏 Minnatdorchilik
+## <img src="docs/icons/heart.svg" width="26" height="26" alt=""> Minnatdorchilik
 
 [yt-dlp](https://github.com/yt-dlp/yt-dlp), [youtubedl-android](https://github.com/JunkFood02/youtubedl-android), [Haze](https://github.com/chrisbanes/haze), [Coil](https://github.com/coil-kt/coil), [Seal](https://github.com/JunkFood02/Seal) (ilhom manbai).
 
 <div align="center">
 
-⭐ Ilova yoqqan bo'lsa, loyihaga **Star** bosib qo'llab-quvvatlang.
+Ilova yoqqan bo'lsa, loyihaga **Star** bosib qo'llab-quvvatlang.
 
 </div>
