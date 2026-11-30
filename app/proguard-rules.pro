@@ -8,6 +8,12 @@
 # yt-dlp kutubxonasi: Jackson orqali JSON'ni reflection bilan o'qiydi, native kod JNI orqali chaqiriladi
 -keep class com.yausername.** { *; }
 -keep class com.fasterxml.jackson.** { *; }
+
+# commons-compress ZIP'ni ochganda qo'shimcha maydon sinflarini reflection (newInstance) orqali yaratadi:
+# R8 ularning bo'sh konstruktorini olib tashlasa "AsiExtraField is not a concrete class" xatosi chiqadi
+# va dvigatel (Python, yt-dlp) birinchi o'rnatishda ochilmaydi.
+-keep class org.apache.commons.compress.** { *; }
+-keep class org.apache.commons.io.** { *; }
 -keepclassmembers class * { native <methods>; }
 
 # Ixtiyoriy bog'liqliklar (commons-compress va boshqalar) ilovada ishlatilmaydi
