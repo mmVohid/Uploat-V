@@ -278,7 +278,7 @@ fun HomeScreen(
                         trailingIcon = if (ui.url.isNotEmpty()) {
                             {
                                 IconButton(onClick = { vm.onUrlChange("") }) {
-                                    Icon(Icons.Rounded.Close, contentDescription = "Tozalash")
+                                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_tozalash))
                                 }
                             }
                         } else {
@@ -411,7 +411,7 @@ private fun SkeletonInfo() {
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer { alpha = pulse }
-            .semantics { contentDescription = "Ma'lumot olinmoqda" },
+            .semantics { contentDescription = stringResource(R.string.home_screen_malumot_olinmoqda) },
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Card(
@@ -505,7 +505,7 @@ private fun ErrorCard(message: String, detail: String?, url: String, onRetry: ()
                 if (!detail.isNullOrBlank()) {
                     TextButton(onClick = {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString("$url\n$detail"))
-                        Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.common_xato_matni_nusxalandi), Toast.LENGTH_SHORT).show()
                     }) { Text(stringResource(R.string.common_nusxalash)) }
                 }
             }
@@ -766,7 +766,7 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
             contentAlignment = Alignment.Center
         ) {
             IconButton(onClick = onSettings, modifier = Modifier.size(44.dp)) {
-                Icon(Icons.Rounded.Settings, contentDescription = "Sozlamalar", tint = scheme.primary, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.common_sozlamalar), tint = scheme.primary, modifier = Modifier.size(22.dp))
             }
         }
     }
@@ -838,7 +838,7 @@ private fun FloatingBar(
                     .pressScale(dlSource)
             ) {
                 BadgedBox(badge = { if (musicActive > 0) Badge { Text("$musicActive") } }) {
-                    Icon(Icons.Rounded.LibraryMusic, contentDescription = "Musiqa yuklashlari")
+                    Icon(Icons.Rounded.LibraryMusic, contentDescription = stringResource(R.string.home_screen_musiqa_yuklashlari))
                 }
             }
             FilledTonalIconButton(
@@ -849,7 +849,7 @@ private fun FloatingBar(
                     .pressScale(setSource)
             ) {
                 BadgedBox(badge = { if (videoActive > 0) Badge { Text("$videoActive") } }) {
-                    Icon(Icons.Rounded.VideoLibrary, contentDescription = "Video yuklashlari")
+                    Icon(Icons.Rounded.VideoLibrary, contentDescription = stringResource(R.string.home_screen_video_yuklashlari))
                 }
             }
         }
@@ -904,7 +904,7 @@ private fun UpdateBanner(version: String, onDownload: () -> Unit, onDismiss: () 
                 Text("v$version", style = MaterialTheme.typography.bodySmall)
             }
             TextButton(onClick = onDownload) { Text(stringResource(R.string.home_screen_yuklab_olish)) }
-            IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = "Yopish") }
+            IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_yopish)) }
         }
     }
 }
@@ -913,7 +913,7 @@ private fun openExternalUrl(context: android.content.Context, url: String) {
     try {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "Brauzer topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.common_brauzer_topilmadi), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1093,7 +1093,7 @@ internal fun shareFile(context: android.content.Context, item: DownloadItem) {
     try {
         context.startActivity(chooser)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "Ulashish uchun ilova topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.home_screen_ulashish_uchun_ilova_topilmadi), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1101,7 +1101,7 @@ internal fun shareFile(context: android.content.Context, item: DownloadItem) {
 internal fun shareFiles(context: android.content.Context, items: List<DownloadItem>) {
     val uris = items.mapNotNull { it.savedUri?.let(Uri::parse) }
     if (uris.isEmpty()) {
-        Toast.makeText(context, "Ulashish uchun fayl yo'q", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.home_screen_ulashish_uchun_fayl_yoq), Toast.LENGTH_SHORT).show()
         return
     }
     val kinds = items.mapNotNull { it.mime?.substringBefore('/') }.distinct()
@@ -1115,7 +1115,7 @@ internal fun shareFiles(context: android.content.Context, items: List<DownloadIt
     try {
         context.startActivity(chooser)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "Ulashish uchun ilova topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.home_screen_ulashish_uchun_ilova_topilmadi), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1127,6 +1127,6 @@ internal fun openFile(context: android.content.Context, item: DownloadItem) {
     try {
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "Faylni ochadigan ilova topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.home_screen_faylni_ochadigan_ilova_topilmadi), Toast.LENGTH_SHORT).show()
     }
 }

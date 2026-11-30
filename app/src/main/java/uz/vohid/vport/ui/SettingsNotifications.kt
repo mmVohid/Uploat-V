@@ -20,11 +20,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import uz.vohid.vport.R
 
 @Composable
 internal fun NotificationsSection(vm: SettingsViewModel) {
@@ -64,7 +66,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             // "o'chirish" ilova ichida (natija xabarlarini to'xtatish) bajariladi, tizim sozlamalari ochilmaydi.
             SwitchRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Bildirishnoma ruxsati",
+                title = stringResource(R.string.settings_notifications_bildirishnoma_ruxsati),
                 subtitle = when {
                     !enabled -> "Tizimda o'chirilgan. Yoqish uchun bosing"
                     settings.notifyOnDone -> "Yuklash tugaganda xabar chiqadi"
@@ -85,7 +87,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.ErrorOutline,
-                title = "Xatolik haqida xabar",
+                title = stringResource(R.string.settings_notifications_xatolik_haqida_xabar),
                 subtitle = if (settings.notifyOnError) "Yuklab bo'lmasa, sababi bilan xabar chiqadi" else "Xato xabarlari chiqmaydi, holat Yuklashlar sahifasida ko'rinadi",
                 checked = enabled && settings.notifyOnError,
                 onChange = { want ->
@@ -96,8 +98,8 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Tizim sozlamalari",
-                subtitle = "Kanallar, muhimlik va qulf ekrani ko'rinishi",
+                title = stringResource(R.string.settings_notifications_tizim_sozlamalari),
+                subtitle = stringResource(R.string.settings_notifications_kanallar_muhimlik_va_qulf_ekrani_kor),
                 onClick = { openNotificationSettings() }
             )
         }
@@ -115,7 +117,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             SettingsCard {
                 SwitchRow(
                     icon = Icons.Rounded.Bedtime,
-                    title = "Jim soatlar",
+                    title = stringResource(R.string.settings_notifications_jim_soatlar),
                     subtitle = if (settings.quietEnabled) {
                         "${uz.vohid.vport.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.vport.notify.QuietHours.format(settings.quietEnd)} oralig'ida xabarlar tovushsiz va tebranishsiz keladi"
                     } else {
@@ -136,29 +138,29 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
         CollapsibleSection("Xabar ko'rinishi", startExpanded = false) {
             SettingsCard {
                 SwitchRow(
-                    title = "Hamma tugaganda bitta xabar",
+                    title = stringResource(R.string.settings_notifications_hamma_tugaganda_bitta_xabar),
                     subtitle = if (settings.notifySummary) "Navbat tugaganda umumiy xabar chiqadi" else "Har video tugashi bilan alohida xabar chiqadi",
                     checked = settings.notifySummary,
                     onChange = vm::setNotifySummary
                 )
                 RowDivider()
                 SwitchRow(
-                    title = "Jarayon xabarida tugmalar",
-                    subtitle = "«Pauza» va «Bekor qilish». Pauzadan keyin «Davom etish» xabari chiqadi",
+                    title = stringResource(R.string.settings_notifications_jarayon_xabarida_tugmalar),
+                    subtitle = stringResource(R.string.settings_notifications_pauza_va_bekor_qilish_pauzadan_keyin),
                     checked = settings.notifyProgressActions,
                     onChange = vm::setNotifyProgressActions
                 )
                 RowDivider()
                 SwitchRow(
-                    title = "Tugash xabarida tugmalar",
-                    subtitle = "Yuklangan faylni «Ochish» va «Ulashish»",
+                    title = stringResource(R.string.settings_notifications_tugash_xabarida_tugmalar),
+                    subtitle = stringResource(R.string.settings_notifications_yuklangan_faylni_ochish_va_ulashish),
                     checked = settings.notifyResultActions,
                     onChange = vm::setNotifyResultActions
                 )
                 RowDivider()
                 SwitchRow(
-                    title = "Tezlik va qolgan vaqt",
-                    subtitle = "Yuklash xabarida tezlik va qolgan vaqt yoziladi",
+                    title = stringResource(R.string.settings_notifications_tezlik_va_qolgan_vaqt),
+                    subtitle = stringResource(R.string.settings_notifications_yuklash_xabarida_tezlik_va_qolgan_va),
                     checked = settings.notifyDetail,
                     onChange = vm::setNotifyDetail
                 )

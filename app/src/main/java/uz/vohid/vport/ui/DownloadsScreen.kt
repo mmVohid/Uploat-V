@@ -194,25 +194,25 @@ fun DownloadsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = { selected = emptySet() }) {
-                            Icon(Icons.Rounded.Close, contentDescription = "Tanlovni bekor qilish")
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.downloads_screen_tanlovni_bekor_qilish))
                         }
                         Text(
-                            text = "${selected.size} ta tanlandi",
+                            text = stringResource(R.string.downloads_screen_ta_tanlandi, selected.size),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.weight(1f).padding(start = 4.dp)
                         )
                         IconButton(onClick = { selected = ordered.filter { !it.isActive }.map { it.id }.toSet() }) {
-                            Icon(Icons.Rounded.SelectAll, contentDescription = "Hammasini tanlash")
+                            Icon(Icons.Rounded.SelectAll, contentDescription = stringResource(R.string.downloads_screen_hammasini_tanlash))
                         }
                         IconButton(onClick = { shareFiles(context, items.filter { it.id in selected }) }) {
-                            Icon(Icons.Rounded.Share, contentDescription = "Ulashish")
+                            Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.common_ulashish))
                         }
                         IconButton(onClick = {
                             deleteFiles = false
                             confirmDelete = true
                         }) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "O'chirish")
+                            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.common_ochirish))
                         }
                     }
                 } else {
@@ -221,7 +221,7 @@ fun DownloadsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_orqaga))
                         }
                         Text(
                             text = if (isMusic) "Musiqa yuklashlari" else "Video yuklashlari",
@@ -235,12 +235,12 @@ fun DownloadsScreen(
                                 searching = !searching
                                 if (!searching) query = ""
                             }) {
-                                Icon(Icons.Rounded.Search, contentDescription = "Qidirish")
+                                Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.downloads_screen_qidirish))
                             }
                             var sortMenu by remember { mutableStateOf(false) }
                             Box {
                                 IconButton(onClick = { sortMenu = true }) {
-                                    Icon(Icons.Rounded.FilterList, contentDescription = "Tartiblash")
+                                    Icon(Icons.Rounded.FilterList, contentDescription = stringResource(R.string.downloads_screen_tartiblash))
                                 }
                                 androidx.compose.material3.DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
                                     SortMode.entries.forEach { m ->
@@ -265,7 +265,7 @@ fun DownloadsScreen(
                         }
                         if (items.any { !it.isActive }) {
                             IconButton(onClick = { DownloadManager.clearFinished(format) }) {
-                                Icon(Icons.Rounded.DeleteSweep, contentDescription = "Tugaganlarni tozalash")
+                                Icon(Icons.Rounded.DeleteSweep, contentDescription = stringResource(R.string.downloads_screen_tugaganlarni_tozalash))
                             }
                         }
                     }
@@ -282,7 +282,7 @@ fun DownloadsScreen(
                         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
-                                IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalash") }
+                                IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_tozalash)) }
                             }
                         },
                         singleLine = true,
@@ -418,8 +418,8 @@ private fun SwipeDownloadRow(
                 DownloadManager.remove(item.id)
                 scope.launch {
                     val result = snackbar.showSnackbar(
-                        message = "O'chirildi",
-                        actionLabel = "Qaytarish",
+                        message = stringResource(R.string.downloads_screen_ochirildi),
+                        actionLabel = stringResource(R.string.common_qaytarish),
                         duration = SnackbarDuration.Short
                     )
                     if (result == SnackbarResult.ActionPerformed) DownloadManager.restore(item)
@@ -448,7 +448,7 @@ private fun SwipeDownloadRow(
                 ) {
                     Icon(
                         Icons.Rounded.Delete,
-                        contentDescription = "O'chirish",
+                        contentDescription = stringResource(R.string.common_ochirish),
                         tint = MaterialTheme.colorScheme.onErrorContainer
                     )
                 }
@@ -517,7 +517,7 @@ private fun SwipeDownloadRow(
                             .background(MaterialTheme.colorScheme.primary, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Rounded.Check, contentDescription = "Tanlangan", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.Check, contentDescription = stringResource(R.string.downloads_screen_tanlangan), tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -561,7 +561,7 @@ private fun DragHandleBox(onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: (
     ) {
         Icon(
             Icons.Rounded.DragHandle,
-            contentDescription = "Tartibni o'zgartirish (sudrang)",
+            contentDescription = stringResource(R.string.downloads_screen_tartibni_ozgartirish_sudrang),
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }

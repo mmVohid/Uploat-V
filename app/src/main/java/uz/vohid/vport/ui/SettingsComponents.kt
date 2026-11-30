@@ -206,7 +206,7 @@ internal fun SettingsPage(
                 title = { Text(title) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_orqaga))
                     }
                 },
                 actions = {
@@ -214,7 +214,7 @@ internal fun SettingsPage(
                     if (onReset != null) {
                         IconButton(onClick = { confirmReset = true }) {
                             androidx.compose.material3.BadgedBox(badge = { if (changed) androidx.compose.material3.Badge() }) {
-                                Icon(Icons.Rounded.RestartAlt, contentDescription = "Standartga qaytarish")
+                                Icon(Icons.Rounded.RestartAlt, contentDescription = stringResource(R.string.settings_components_standartga_qaytarish))
                             }
                         }
                     }

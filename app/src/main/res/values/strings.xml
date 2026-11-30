@@ -162,4 +162,162 @@
     <string name="whats_new_tushunarli">Tushunarli</string>
     <string name="whats_new_yangi">Yangi</string>
     <string name="whats_new_yangiliklar">Yangiliklar</string>
+
+    <!-- 2-bosqich: nomli argumentlar, Toast va shablonli matnlar -->
+    <!-- clipboard_download_activity -->
+    <string name="clipboard_download_activity_buferda_havola_yoq_avval_videoning_h">Buferda havola yo\'q. Avval videoning havolasini nusxalang</string>
+    <!-- common -->
+    <string name="common_brauzer_topilmadi">Brauzer topilmadi</string>
+    <string name="common_foydalanish_qollanmasi">Foydalanish qo\'llanmasi</string>
+    <string name="common_ilova_haqida">Ilova haqida</string>
+    <string name="common_kop_soraladigan_savollar">Ko\'p so\'raladigan savollar</string>
+    <string name="common_maxfiylik">Maxfiylik</string>
+    <string name="common_muammolarni_tekshirish">Muammolarni tekshirish</string>
+    <string name="common_orqaga">Orqaga</string>
+    <string name="common_pleer">Pleer</string>
+    <string name="common_sozlamalar">Sozlamalar</string>
+    <string name="common_tashqi_korinish">Tashqi ko\'rinish</string>
+    <string name="common_ulashish">Ulashish</string>
+    <string name="common_xato_matni_nusxalandi">Xato matni nusxalandi</string>
+    <string name="common_yuklash">Yuklash</string>
+    <string name="common_yuklovchi">Yuklovchi</string>
+    <!-- components -->
+    <string name="components_boshqa_amallar">Boshqa amallar</string>
+    <!-- diagnostics_screen -->
+    <string name="diagnostics_screen_havola_qoshish_yuklash_akkauntlar_va">Havola qo\'shish, yuklash, akkauntlar va boshqalar</string>
+    <string name="diagnostics_screen_jurnal_nusxalandi">Jurnal nusxalandi</string>
+    <string name="diagnostics_screen_jurnal_nusxalandi_chatga_yopishtirin">Jurnal nusxalandi. Chatga yopishtiring</string>
+    <string name="diagnostics_screen_jurnal_tozalandi">Jurnal tozalandi</string>
+    <string name="diagnostics_screen_muammo_haqida_xabar_berish">Muammo haqida xabar berish</string>
+    <string name="diagnostics_screen_telegramda_yuborish_nusxalash_yoki_t">Telegramda yuborish, nusxalash yoki tozalash</string>
+    <string name="diagnostics_screen_xatolik_yoki_taklifni_issues_bolimig">Xatolik yoki taklifni Issues bo\'limiga yuboring</string>
+    <string name="diagnostics_screen_yuklanmasa_sifat_muqova_fayllar_qaye">Yuklanmasa, sifat, muqova, fayllar qayerda</string>
+    <!-- downloads_screen -->
+    <string name="downloads_screen_hammasini_tanlash">Hammasini tanlash</string>
+    <string name="downloads_screen_ochirildi">O\'chirildi</string>
+    <string name="downloads_screen_qidirish">Qidirish</string>
+    <string name="downloads_screen_ta_tanlandi">%1$s ta tanlandi</string>
+    <string name="downloads_screen_tanlangan">Tanlangan</string>
+    <string name="downloads_screen_tanlovni_bekor_qilish">Tanlovni bekor qilish</string>
+    <string name="downloads_screen_tartiblash">Tartiblash</string>
+    <string name="downloads_screen_tartibni_ozgartirish_sudrang">Tartibni o\'zgartirish (sudrang)</string>
+    <string name="downloads_screen_tugaganlarni_tozalash">Tugaganlarni tozalash</string>
+    <!-- engine_log_screen -->
+    <string name="engine_log_screen_log_nusxalandi">Log nusxalandi</string>
+    <!-- home_screen -->
+    <string name="home_screen_faylni_ochadigan_ilova_topilmadi">Faylni ochadigan ilova topilmadi</string>
+    <string name="home_screen_malumot_olinmoqda">Ma\'lumot olinmoqda</string>
+    <string name="home_screen_musiqa_yuklashlari">Musiqa yuklashlari</string>
+    <string name="home_screen_ulashish_uchun_fayl_yoq">Ulashish uchun fayl yo\'q</string>
+    <string name="home_screen_ulashish_uchun_ilova_topilmadi">Ulashish uchun ilova topilmadi</string>
+    <string name="home_screen_video_yuklashlari">Video yuklashlari</string>
+    <!-- main_activity -->
+    <string name="main_activity_cookielarni_avtomatik_boshqarish">Cookie\'larni avtomatik boshqarish</string>
+    <string name="main_activity_yt_dlp_yangilash">yt-dlp yangilash</string>
+    <!-- music_player_screen -->
+    <string name="music_player_screen_aralashtirish">Aralashtirish</string>
+    <string name="music_player_screen_keyingisi">Keyingisi</string>
+    <string name="music_player_screen_navbat">Navbat</string>
+    <string name="music_player_screen_oldingisi">Oldingisi</string>
+    <string name="music_player_screen_takrorlash">Takrorlash</string>
+    <string name="music_player_screen_tezlik">Tezlik</string>
+    <string name="music_player_screen_uyqu_taymeri">Uyqu taymeri</string>
+    <!-- player_screen -->
+    <string name="player_screen_ekran_ustida_ijro">Ekran ustida ijro</string>
+    <string name="player_screen_toliq_ekran_gorizontal">To\'liq ekran (gorizontal)</string>
+    <!-- quick_notifications -->
+    <string name="quick_notifications_bildirishnoma_panelidagi_doimiy_tugm">Bildirishnoma panelidagi doimiy tugma</string>
+    <!-- quick_share_activity -->
+    <string name="quick_share_activity_havola_topilmadi">Havola topilmadi</string>
+    <!-- settings_about -->
+    <string name="settings_about_backend_va_android_dasturchi_github">Backend va Android dasturchi · GitHub</string>
+    <string name="settings_about_dostlaringizga_havolani_yuboring">Do\'stlaringizga havolani yuboring</string>
+    <string name="settings_about_eng_songgi_versiya">Eng so\'nggi versiya</string>
+    <string name="settings_about_github_sponsors_orqali_ixtiyoriy">GitHub Sponsors orqali (ixtiyoriy)</string>
+    <string name="settings_about_githubda_yulduzcha_qoyish">GitHub\'da yulduzcha qo\'yish</string>
+    <string name="settings_about_har_bir_versiyada_nima_yangilangani">Har bir versiyada nima yangilangani</string>
+    <string name="settings_about_ilovani_ulashish">Ilovani ulashish</string>
+    <string name="settings_about_litsenziyalar">Litsenziyalar</string>
+    <string name="settings_about_loyiha_koproq_odamga_korinishiga_yor">Loyiha ko\'proq odamga ko\'rinishiga yordam beradi</string>
+    <string name="settings_about_moliyaviy_yordam">Moliyaviy yordam</string>
+    <string name="settings_about_nusxalandi">Nusxalandi</string>
+    <string name="settings_about_ochib_bolmadi">Ochib bo\'lmadi</string>
+    <string name="settings_about_ochiq_manba_litsenziyalari">Ochiq manba litsenziyalari</string>
+    <string name="settings_about_ozgarishlar_va_versiyalar">O\'zgarishlar va versiyalar</string>
+    <string name="settings_about_reliz_chiqqanda_bosh_sahifada_bildir">Reliz chiqqanda bosh sahifada bildiriladi</string>
+    <string name="settings_about_telegram_kanal">Telegram kanal</string>
+    <string name="settings_about_vohid">Vohid</string>
+    <string name="settings_about_vohid_logosi">Vohid logosi</string>
+    <string name="settings_about_yangi_apkni_yuklab_olish_sahifasi">Yangi APK\'ni yuklab olish sahifasi</string>
+    <string name="settings_about_yangi_versiya_haqida_xabar">Yangi versiya haqida xabar</string>
+    <string name="settings_about_yangilanishni_tekshirish">Yangilanishni tekshirish</string>
+    <string name="settings_about_yangiliklar_va_yangilanishlar_eloni">Yangiliklar va yangilanishlar e\'loni</string>
+    <string name="settings_about_yt_dlp_ffmpeg_media3_va_boshqa_kutub">yt-dlp, FFmpeg, Media3 va boshqa kutubxonalar</string>
+    <!-- settings_components -->
+    <string name="settings_components_standartga_qaytarish">Standartga qaytarish</string>
+    <!-- settings_download -->
+    <string name="settings_download_aniq_kesish">Aniq kesish</string>
+    <string name="settings_download_batareya_bildirishnomalar_signal_kes">Batareya · bildirishnomalar · signal · kesh</string>
+    <string name="settings_download_batareya_cheklovisiz_ishlash">Batareya cheklovisiz ishlash</string>
+    <string name="settings_download_bildirishnomada_buferdan_yuklash_tug">Bildirishnomada «Buferdan yuklash» tugmasi</string>
+    <string name="settings_download_havolalar_va_fayl_nomi">Havolalar va fayl nomi</string>
+    <string name="settings_download_havolani_nusxalang_panelni_tushirib">Havolani nusxalang, panelni tushirib tugmani bosing. Tezkor sozlamalarga ham plitka qo\'shishingiz mumkin</string>
+    <string name="settings_download_keshni_tozalash">Keshni tozalash</string>
+    <string name="settings_download_mp3">MP3 · %1$s · %2$s</string>
+    <string name="settings_download_mp4">MP4 · %1$s · %2$s</string>
+    <string name="settings_download_muqova_rasmini_joylash">Muqova rasmini joylash</string>
+    <string name="settings_download_musiqa_papkasi">Musiqa papkasi</string>
+    <string name="settings_download_musiqa_pleyerlarida_albom_rasmi_kori">Musiqa pleyerlarida albom rasmi ko\'rinadi. Nom va ijrochi har doim yoziladi</string>
+    <string name="settings_download_playlist_qayta_yuklanganda_faqat_yan">Playlist qayta yuklanganda faqat yangi videolar tushadi</string>
+    <string name="settings_download_qulaylik_va_xotira">Qulaylik va xotira</string>
+    <string name="settings_download_saqlash_joyi">Saqlash joyi</string>
+    <string name="settings_download_standart_joyga_qaytarish">Standart joyga qaytarish</string>
+    <string name="settings_download_standart_papkaga_qaytarish">Standart papkaga qaytarish</string>
+    <string name="settings_download_ta_parallel">%1$s · %2$s ta parallel · %3$s</string>
+    <string name="settings_download_tarmoq_va_tezlik">Tarmoq va tezlik</string>
+    <string name="settings_download_video">Video</string>
+    <string name="settings_download_yuklangan_videolar_royxatini_tozalas">Yuklangan videolar ro\'yxatini tozalash</string>
+    <!-- settings_engine -->
+    <string name="settings_engine_avtomatik_yangilash">Avtomatik yangilash</string>
+    <string name="settings_engine_kuniga_bir_marta_internet_sarflaydi">Kuniga bir marta, internet sarflaydi</string>
+    <string name="settings_engine_yt_dlp_chiqishini_korish">yt-dlp chiqishini ko\'rish</string>
+    <string name="settings_engine_yuklash_paytida_dvigatel_yozgan_qato">Yuklash paytida dvigatel yozgan qatorlar</string>
+    <!-- settings_notifications -->
+    <string name="settings_notifications_bildirishnoma_ruxsati">Bildirishnoma ruxsati</string>
+    <string name="settings_notifications_hamma_tugaganda_bitta_xabar">Hamma tugaganda bitta xabar</string>
+    <string name="settings_notifications_jarayon_xabarida_tugmalar">Jarayon xabarida tugmalar</string>
+    <string name="settings_notifications_jim_soatlar">Jim soatlar</string>
+    <string name="settings_notifications_kanallar_muhimlik_va_qulf_ekrani_kor">Kanallar, muhimlik va qulf ekrani ko\'rinishi</string>
+    <string name="settings_notifications_pauza_va_bekor_qilish_pauzadan_keyin">«Pauza» va «Bekor qilish». Pauzadan keyin «Davom etish» xabari chiqadi</string>
+    <string name="settings_notifications_tezlik_va_qolgan_vaqt">Tezlik va qolgan vaqt</string>
+    <string name="settings_notifications_tizim_sozlamalari">Tizim sozlamalari</string>
+    <string name="settings_notifications_tugash_xabarida_tugmalar">Tugash xabarida tugmalar</string>
+    <string name="settings_notifications_xatolik_haqida_xabar">Xatolik haqida xabar</string>
+    <string name="settings_notifications_yuklangan_faylni_ochish_va_ulashish">Yuklangan faylni «Ochish» va «Ulashish»</string>
+    <string name="settings_notifications_yuklash_xabarida_tezlik_va_qolgan_va">Yuklash xabarida tezlik va qolgan vaqt yoziladi</string>
+    <!-- settings_player_appearance -->
+    <string name="settings_player_appearance_aralashtirib_chalish">Aralashtirib chalish</string>
+    <string name="settings_player_appearance_qorongi_rejimda_fon_sof_qora_boladi">Qorong\'i rejimda fon sof qora bo\'ladi. OLED ekranda batareya tejaydi</string>
+    <string name="settings_player_appearance_toza_qora_amoled">Toza qora (AMOLED)</string>
+    <string name="settings_player_appearance_yangi_navbat_boshlanganda_treklar_ta">Yangi navbat boshlanganda treklar tasodifiy tartibda chalinadi</string>
+    <!-- settings_privacy -->
+    <string name="settings_privacy_avtomatik_boshqarish">Avtomatik boshqarish</string>
+    <string name="settings_privacy_cookies">Cookies</string>
+    <string name="settings_privacy_inkognito">Inkognito</string>
+    <string name="settings_privacy_instagram_kabi_saytlar_uchun_kirish">Instagram kabi saytlar uchun kirish belgilari (cookie) avtomatik olinadi va yangilab turiladi</string>
+    <string name="settings_privacy_yuklashlar_tarixga_saqlanmaydi">Yuklashlar tarixga saqlanmaydi</string>
+    <string name="settings_privacy_yuklashlarni_qulflash">Yuklashlarni qulflash</string>
+    <!-- settings_screens -->
+    <string name="settings_screens_ruxsatlar_internet_xotira_yordam">Ruxsatlar, internet, xotira, yordam</string>
+    <string name="settings_screens_sozlamalar_nima_uchun_tushuntirish">Sozlamalar nima uchun? Tushuntirish</string>
+    <string name="settings_screens_versiya">Versiya %1$s</string>
+    <!-- settings_view_model -->
+    <string name="settings_view_model_tozalandi">%1$s tozalandi</string>
+    <string name="settings_view_model_yuklash_davom_etayotganda_keshni_toz">Yuklash davom etayotganda keshni tozalab bo\'lmaydi</string>
+    <!-- whats_new -->
+    <string name="whats_new_versiya_1_1_0_qulaylik_va_korinish">Versiya 1.1.0: qulaylik va ko\'rinish</string>
+    <string name="whats_new_versiya_1_1_0_tezlik_va_ishonchlilik">Versiya 1.1.0: tezlik va ishonchlilik</string>
+    <string name="whats_new_versiya_1_1_0_yangi_imkoniyatlar">Versiya 1.1.0: yangi imkoniyatlar</string>
+    <string name="whats_new_versiya_1_2_0">Versiya 1.2.0</string>
+    <string name="whats_new_xabarlar">Xabarlar</string>
 </resources>

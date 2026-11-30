@@ -46,14 +46,14 @@ fun EngineLogScreen(onBack: () -> Unit) {
     LaunchedEffect(lines.size) { if (lines.isNotEmpty()) state.scrollToItem(lines.lastIndex) }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_orqaga)) }
             Text(stringResource(R.string.engine_log_screen_jonli_log), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(start = 4.dp))
             IconButton(onClick = {
                 context.getSystemService(ClipboardManager::class.java)
                     .setPrimaryClip(ClipData.newPlainText("yt-dlp log", lines.joinToString("\n")))
-                Toast.makeText(context, "Log nusxalandi", Toast.LENGTH_SHORT).show()
-            }) { Icon(Icons.Rounded.ContentCopy, contentDescription = "Nusxalash") }
-            IconButton(onClick = EngineLog::clear) { Icon(Icons.Rounded.DeleteSweep, contentDescription = "Tozalash") }
+                Toast.makeText(context, context.getString(R.string.engine_log_screen_log_nusxalandi), Toast.LENGTH_SHORT).show()
+            }) { Icon(Icons.Rounded.ContentCopy, contentDescription = stringResource(R.string.common_nusxalash)) }
+            IconButton(onClick = EngineLog::clear) { Icon(Icons.Rounded.DeleteSweep, contentDescription = stringResource(R.string.common_tozalash)) }
         }
         if (lines.isEmpty()) {
             Text(

@@ -116,7 +116,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 val treeUri = settings.saveTreeUri
                 ActionRow(
                     icon = Icons.Rounded.Folder,
-                    title = "Saqlash joyi",
+                    title = stringResource(R.string.settings_download_saqlash_joyi),
                     subtitle = treeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER,
                     onClick = { pickFolder.launch(null) }
                 )
@@ -124,7 +124,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowDivider()
                     ActionRow(
                         icon = Icons.Rounded.RestartAlt,
-                        title = "Standart papkaga qaytarish",
+                        title = stringResource(R.string.settings_download_standart_papkaga_qaytarish),
                         subtitle = DEFAULT_FOLDER,
                         onClick = { vm.setSaveTree(null) },
                         trailing = null
@@ -136,7 +136,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 SettingsCard {
                     SwitchRow(
                         icon = Icons.Rounded.ContentCut,
-                        title = "Aniq kesish",
+                        title = stringResource(R.string.settings_download_aniq_kesish),
                         subtitle = if (settings.preciseCut) {
                             "Qism aniq kesiladi, lekin ancha sekin bo'ladi"
                         } else {
@@ -294,15 +294,15 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     var confirmClear by remember { mutableStateOf(false) }
                     SwitchRow(
                         icon = Icons.Rounded.PlaylistAddCheck,
-                        title = "Yuklanganlarini o'tkazib yuborish",
-                        subtitle = "Playlist qayta yuklanganda faqat yangi videolar tushadi",
+                        title = stringResource(R.string.home_screen_yuklanganlarini_otkazib_yuborish),
+                        subtitle = stringResource(R.string.settings_download_playlist_qayta_yuklanganda_faqat_yan),
                         checked = settings.skipDownloaded,
                         onChange = vm::setSkipDownloaded
                     )
                     RowDivider()
                     ActionRow(
                         icon = Icons.Rounded.DeleteSweep,
-                        title = "Yuklangan videolar ro'yxatini tozalash",
+                        title = stringResource(R.string.settings_download_yuklangan_videolar_royxatini_tozalas),
                         subtitle = if (archived == 0) "Hozircha bo'sh" else "$archived ta video ro'yxatda",
                         onClick = { if (archived > 0) confirmClear = true },
                         trailing = null
@@ -355,7 +355,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 }
                 SwitchRow(
                     icon = Icons.Rounded.BatteryChargingFull,
-                    title = "Batareya cheklovisiz ishlash",
+                    title = stringResource(R.string.settings_download_batareya_cheklovisiz_ishlash),
                     subtitle = if (unrestricted) {
                         "Yoqilgan. O'chirish uchun tizim ro'yxatidan «Optimallashtirish»ni tanlang"
                     } else {
@@ -376,8 +376,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 RowDivider()
                 SwitchRow(
                     icon = Icons.Rounded.ContentPaste,
-                    title = "Bildirishnomada «Buferdan yuklash» tugmasi",
-                    subtitle = "Havolani nusxalang, panelni tushirib tugmani bosing. Tezkor sozlamalarga ham plitka qo'shishingiz mumkin",
+                    title = stringResource(R.string.settings_download_bildirishnomada_buferdan_yuklash_tug),
+                    subtitle = stringResource(R.string.settings_download_havolani_nusxalang_panelni_tushirib),
                     checked = settings.clipShortcut,
                     onChange = vm::setClipShortcut
                 )
@@ -422,7 +422,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 SettingsCard {
                     ActionRow(
                         icon = Icons.Rounded.DeleteSweep,
-                        title = "Keshni tozalash",
+                        title = stringResource(R.string.settings_download_keshni_tozalash),
                         subtitle = when {
                             cache.busy -> "Tozalanmoqda…"
                             cache.message != null -> cache.message.orEmpty()
@@ -465,20 +465,20 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
         uz.vohid.vport.data.NetworkMode.WIFI -> "Faqat Wi‑Fi"
         uz.vohid.vport.data.NetworkMode.MOBILE -> "Faqat mobil"
     }
-    SettingsPage(title = "Yuklash", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.common_yuklash), onBack = onBack) {
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Movie,
-                title = "Video",
-                subtitle = "MP4 · ${settings.defaultQuality.label} · $videoFolder",
+                title = stringResource(R.string.settings_download_video),
+                subtitle = stringResource(R.string.settings_download_mp4, settings.defaultQuality.label, videoFolder),
                 onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
                 changed = "video" in settings.changedPages()
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.MusicNote,
-                title = "Musiqa",
-                subtitle = "MP3 · ${settings.musicQuality.label} · $musicFolder",
+                title = stringResource(R.string.music_player_screen_musiqa),
+                subtitle = stringResource(R.string.settings_download_mp3, settings.musicQuality.label, musicFolder),
                 onClick = { onNavigate(SettingsRoutes.DL_MUSIC) },
                 changed = "music" in settings.changedPages()
             )
@@ -486,15 +486,15 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Speed,
-                title = "Tarmoq va tezlik",
-                subtitle = "$networkShort · ${settings.maxParallel} ta parallel · ${settings.speedLimit.label}",
+                title = stringResource(R.string.settings_download_tarmoq_va_tezlik),
+                subtitle = stringResource(R.string.settings_download_ta_parallel, networkShort, settings.maxParallel, settings.speedLimit.label),
                 onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
                 changed = "network" in settings.changedPages()
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Link,
-                title = "Havolalar va fayl nomi",
+                title = stringResource(R.string.settings_download_havolalar_va_fayl_nomi),
                 subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
                 onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
                 changed = "links" in settings.changedPages()
@@ -503,8 +503,8 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Tune,
-                title = "Qulaylik va xotira",
-                subtitle = "Batareya · bildirishnomalar · signal · kesh",
+                title = stringResource(R.string.settings_download_qulaylik_va_xotira),
+                subtitle = stringResource(R.string.settings_download_batareya_bildirishnomalar_signal_kes),
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
                 changed = "comfort" in settings.changedPages()
             )
@@ -529,7 +529,7 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             vm.setMusicTree(uri.toString())
         }
     }
-    SettingsPage(title = "Musiqa", onBack = onBack, onReset = { vm.resetPage("music") }, changed = "music" in settings.changedPages()) {
+    SettingsPage(title = stringResource(R.string.music_player_screen_musiqa), onBack = onBack, onReset = { vm.resetPage("music") }, changed = "music" in settings.changedPages()) {
         SectionLabel("Sifat")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -558,8 +558,8 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Image,
-                title = "Muqova rasmini joylash",
-                subtitle = "Musiqa pleyerlarida albom rasmi ko'rinadi. Nom va ijrochi har doim yoziladi",
+                title = stringResource(R.string.settings_download_muqova_rasmini_joylash),
+                subtitle = stringResource(R.string.settings_download_musiqa_pleyerlarida_albom_rasmi_kori),
                 checked = settings.musicCover,
                 onChange = vm::setMusicCover
             )
@@ -570,7 +570,7 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             val tree = settings.musicTreeUri
             ActionRow(
                 icon = Icons.Rounded.Folder,
-                title = "Musiqa papkasi",
+                title = stringResource(R.string.settings_download_musiqa_papkasi),
                 subtitle = tree?.let { describeTree(Uri.parse(it)) }
                     ?: (settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"),
                 onClick = { pickFolder.launch(null) }
@@ -579,7 +579,7 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 RowDivider()
                 ActionRow(
                     icon = Icons.Rounded.RestartAlt,
-                    title = "Standart joyga qaytarish",
+                    title = stringResource(R.string.settings_download_standart_joyga_qaytarish),
                     subtitle = "$DEFAULT_FOLDER/Musiqa",
                     onClick = { vm.setMusicTree(null) },
                     trailing = null

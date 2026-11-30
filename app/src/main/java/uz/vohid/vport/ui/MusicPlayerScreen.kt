@@ -158,9 +158,9 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             .navigationBarsPadding()
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_orqaga)) }
             Text(stringResource(R.string.music_player_screen_musiqa), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp).weight(1f))
-            IconButton(onClick = { showQueue = true }) { Icon(Icons.Rounded.QueueMusic, contentDescription = "Navbat") }
+            IconButton(onClick = { showQueue = true }) { Icon(Icons.Rounded.QueueMusic, contentDescription = stringResource(R.string.music_player_screen_navbat)) }
         }
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 28.dp),
@@ -216,7 +216,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = { PlayerConnection.controller?.seekToPreviousMediaItem() }, enabled = st.hasPrev, modifier = Modifier.size(64.dp)) {
-                Icon(Icons.Rounded.SkipPrevious, contentDescription = "Oldingisi", modifier = Modifier.size(36.dp))
+                Icon(Icons.Rounded.SkipPrevious, contentDescription = stringResource(R.string.music_player_screen_oldingisi), modifier = Modifier.size(36.dp))
             }
             Spacer(Modifier.size(16.dp))
             Box(
@@ -237,7 +237,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             }
             Spacer(Modifier.size(16.dp))
             IconButton(onClick = { PlayerConnection.controller?.seekToNextMediaItem() }, enabled = st.hasNext, modifier = Modifier.size(64.dp)) {
-                Icon(Icons.Rounded.SkipNext, contentDescription = "Keyingisi", modifier = Modifier.size(36.dp))
+                Icon(Icons.Rounded.SkipNext, contentDescription = stringResource(R.string.music_player_screen_keyingisi), modifier = Modifier.size(36.dp))
             }
         }
         // Qo'shimcha boshqaruv: aralashtirish, takrorlash, tezlik, uyqu taymeri
@@ -249,7 +249,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             val on = MaterialTheme.colorScheme.primary
             val off = MaterialTheme.colorScheme.onSurfaceVariant
             IconButton(onClick = { PlayerConnection.controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled } }) {
-                Icon(Icons.Rounded.Shuffle, contentDescription = "Aralashtirish", tint = if (st.shuffle) on else off)
+                Icon(Icons.Rounded.Shuffle, contentDescription = stringResource(R.string.music_player_screen_aralashtirish), tint = if (st.shuffle) on else off)
             }
             IconButton(onClick = {
                 PlayerConnection.controller?.let {
@@ -262,13 +262,13 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             }) {
                 Icon(
                     if (st.repeat == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
-                    contentDescription = "Takrorlash",
+                    contentDescription = stringResource(R.string.music_player_screen_takrorlash),
                     tint = if (st.repeat == Player.REPEAT_MODE_OFF) off else on
                 )
             }
             Box {
                 IconButton(onClick = { speedMenu = true }) {
-                    Icon(Icons.Rounded.Speed, contentDescription = "Tezlik", tint = if (st.speed != 1f) on else off)
+                    Icon(Icons.Rounded.Speed, contentDescription = stringResource(R.string.music_player_screen_tezlik), tint = if (st.speed != 1f) on else off)
                 }
                 DropdownMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false }) {
                     listOf(0.75f, 1f, 1.25f, 1.5f, 2f).forEach { sp ->
@@ -284,7 +284,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             }
             Box {
                 IconButton(onClick = { sleepMenu = true }) {
-                    Icon(Icons.Rounded.Bedtime, contentDescription = "Uyqu taymeri", tint = if (sleepEnd != null) on else off)
+                    Icon(Icons.Rounded.Bedtime, contentDescription = stringResource(R.string.music_player_screen_uyqu_taymeri), tint = if (sleepEnd != null) on else off)
                 }
                 DropdownMenu(expanded = sleepMenu, onDismissRequest = { sleepMenu = false }) {
                     listOf(15, 30, 45, 60).forEach { m ->
@@ -380,7 +380,7 @@ fun MiniPlayer(onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
                 Icon(if (st.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = if (st.playing) "To'xtatish" else "Ijro etish")
             }
             IconButton(onClick = { PlayerConnection.stop() }) {
-                Icon(Icons.Rounded.Close, contentDescription = "Yopish")
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_yopish))
             }
         }
     }

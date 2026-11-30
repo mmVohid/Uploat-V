@@ -33,7 +33,7 @@ private fun ComponentActivity.handleQuickShare(format: MediaFormat) {
     val text = if (intent?.action == Intent.ACTION_SEND) intent.getStringExtra(Intent.EXTRA_TEXT) else null
     val url = text?.let { URL_REGEX.find(it)?.value }
     if (url == null) {
-        Toast.makeText(this, "Havola topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, this.getString(R.string.quick_share_activity_havola_topilmadi), Toast.LENGTH_SHORT).show()
     } else {
         DownloadManager.quickDownload(url, format)
         Toast.makeText(

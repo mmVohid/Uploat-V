@@ -1,6 +1,7 @@
 package uz.vohid.vport.ui
 
 import android.app.Application
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.yausername.youtubedl_android.YoutubeDL
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import uz.vohid.vport.R
 import uz.vohid.vport.VPortApp
 import uz.vohid.vport.data.AppSettings
 import uz.vohid.vport.data.Quality
@@ -200,7 +202,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun clearCache() {
         if (_cache.value.busy) return
         if (DownloadManager.items.value.any { it.isActive }) {
-            _cache.update { it.copy(message = "Yuklash davom etayotganda keshni tozalab bo'lmaydi") }
+            _cache.update { it.copy(message = stringResource(R.string.settings_view_model_yuklash_davom_etayotganda_keshni_toz)) }
             return
         }
         _cache.update { it.copy(busy = true, message = null) }
@@ -216,7 +218,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                 dirs[1].deleteRecursively()
                 total
             }
-            _cache.update { CacheUi(bytes = 0L, busy = false, message = "${formatBytes(freed)} tozalandi") }
+            _cache.update { CacheUi(bytes = 0L, busy = false, message = stringResource(R.string.settings_view_model_tozalandi, formatBytes(freed))) }
         }
     }
 

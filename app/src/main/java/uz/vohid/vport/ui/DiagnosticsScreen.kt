@@ -71,18 +71,18 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
                 Column {
                     androidx.compose.material3.TextButton(onClick = {
                         copyErrorLog(context, engine.version)
-                        android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
+                        android.widget.Toast.makeText(context, context.getString(R.string.diagnostics_screen_jurnal_nusxalandi_chatga_yopishtirin), android.widget.Toast.LENGTH_LONG).show()
                         showLog = false
                         openExternal(context, "https://t.me/mmvohidbot")
                     }) { Text(stringResource(R.string.diagnostics_screen_telegramda_yuborish)) }
                     androidx.compose.material3.TextButton(onClick = {
                         copyErrorLog(context, engine.version)
-                        android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(context, context.getString(R.string.diagnostics_screen_jurnal_nusxalandi), android.widget.Toast.LENGTH_SHORT).show()
                         showLog = false
                     }) { Text(stringResource(R.string.common_nusxalash)) }
                     androidx.compose.material3.TextButton(onClick = {
                         uz.vohid.vport.download.ErrorLog.clear()
-                        android.widget.Toast.makeText(context, "Jurnal tozalandi", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(context, context.getString(R.string.diagnostics_screen_jurnal_tozalandi), android.widget.Toast.LENGTH_SHORT).show()
                         showLog = false
                     }) { Text(stringResource(R.string.common_tozalash)) }
                 }
@@ -90,7 +90,7 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
             confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text(stringResource(R.string.common_yopish)) } }
         )
     }
-    SettingsPage(title = "Muammolarni tekshirish", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.common_muammolarni_tekshirish), onBack = onBack) {
         Text(
             if (problems == 0) "Hammasi joyida" else "$problems ta muammo topildi",
             style = MaterialTheme.typography.titleMedium,
@@ -127,30 +127,30 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
         SettingsCard {
             ActionRow(
                 icon = Icons.AutoMirrored.Rounded.MenuBook,
-                title = "Foydalanish qo'llanmasi",
-                subtitle = "Havola qo'shish, yuklash, akkauntlar va boshqalar",
+                title = stringResource(R.string.common_foydalanish_qollanmasi),
+                subtitle = stringResource(R.string.diagnostics_screen_havola_qoshish_yuklash_akkauntlar_va),
                 onClick = onOpenGuide
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Help,
-                title = "Ko'p so'raladigan savollar",
-                subtitle = "Yuklanmasa, sifat, muqova, fayllar qayerda",
+                title = stringResource(R.string.common_kop_soraladigan_savollar),
+                subtitle = stringResource(R.string.diagnostics_screen_yuklanmasa_sifat_muqova_fayllar_qaye),
                 onClick = onOpenFaq
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.BugReport,
-                title = "Muammo haqida xabar berish",
-                subtitle = "Xatolik yoki taklifni Issues bo'limiga yuboring",
+                title = stringResource(R.string.diagnostics_screen_muammo_haqida_xabar_berish),
+                subtitle = stringResource(R.string.diagnostics_screen_xatolik_yoki_taklifni_issues_bolimig),
                 onClick = { openUrl(context, "$REPO_URL/issues/new/choose") },
                 trailing = { OpenInNewIcon() }
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.ContentCopy,
-                title = "Xato jurnali",
-                subtitle = "Telegramda yuborish, nusxalash yoki tozalash",
+                title = stringResource(R.string.diagnostics_screen_xato_jurnali),
+                subtitle = stringResource(R.string.diagnostics_screen_telegramda_yuborish_nusxalash_yoki_t),
                 onClick = { showLog = true }
             )
         }

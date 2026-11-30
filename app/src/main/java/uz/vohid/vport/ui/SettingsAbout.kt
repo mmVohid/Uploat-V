@@ -109,14 +109,14 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 androidx.compose.material3.TextButton(onClick = {
                     context.getSystemService(android.content.ClipboardManager::class.java)
                         .setPrimaryClip(android.content.ClipData.newPlainText("V-Port versiya", deviceInfo(engine.version)))
-                    android.widget.Toast.makeText(context, "Nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
+                    android.widget.Toast.makeText(context, context.getString(R.string.settings_about_nusxalandi), android.widget.Toast.LENGTH_SHORT).show()
                     showVersion = false
                 }) { Text(stringResource(R.string.common_nusxalash)) }
             },
             dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text(stringResource(R.string.common_yopish)) } }
         )
     }
-    SettingsPage(title = "Ilova haqida", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.common_ilova_haqida), onBack = onBack) {
         // Tepa karta: bosilsa versiya tafsiloti ochiladi
         Column(
             modifier = Modifier
@@ -130,7 +130,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
         ) {
             androidx.compose.foundation.Image(
                 bitmap = androidx.compose.ui.graphics.ImageBitmap.imageResource(uz.vohid.vport.R.drawable.vohid_logo),
-                contentDescription = "Vohid logosi",
+                contentDescription = stringResource(R.string.settings_about_vohid_logosi),
                 modifier = Modifier.size(96.dp),
                 filterQuality = androidx.compose.ui.graphics.FilterQuality.None
             )
@@ -183,14 +183,14 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
             val check by vm.updateCheck.collectAsStateWithLifecycle()
             ActionRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Yangiliklar",
+                title = stringResource(R.string.whats_new_yangiliklar),
                 subtitle = if (hasNews) "Yangi xabar bor" else "Ilovada nimalar o'zgardi",
                 onClick = { showNews = true }
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Refresh,
-                title = "Yangilanishni tekshirish",
+                title = stringResource(R.string.settings_about_yangilanishni_tekshirish),
                 subtitle = when {
                     check.checking -> "Tekshirilmoqda…"
                     check.message != null -> check.message
@@ -206,32 +206,32 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Yangi versiya haqida xabar",
-                subtitle = "Reliz chiqqanda bosh sahifada bildiriladi",
+                title = stringResource(R.string.settings_about_yangi_versiya_haqida_xabar),
+                subtitle = stringResource(R.string.settings_about_reliz_chiqqanda_bosh_sahifada_bildir),
                 checked = settings.updateCheck,
                 onChange = vm::setUpdateCheck
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.SystemUpdate,
-                title = "Eng so'nggi versiya",
-                subtitle = "Yangi APK'ni yuklab olish sahifasi",
+                title = stringResource(R.string.settings_about_eng_songgi_versiya),
+                subtitle = stringResource(R.string.settings_about_yangi_apkni_yuklab_olish_sahifasi),
                 onClick = { openUrl(context, "$REPO_URL/releases/latest") },
                 trailing = { OpenInNewIcon() }
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.History,
-                title = "O'zgarishlar va versiyalar",
-                subtitle = "Har bir versiyada nima yangilangani",
+                title = stringResource(R.string.settings_about_ozgarishlar_va_versiyalar),
+                subtitle = stringResource(R.string.settings_about_har_bir_versiyada_nima_yangilangani),
                 onClick = { openUrl(context, "$REPO_URL/releases") },
                 trailing = { OpenInNewIcon() }
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Campaign,
-                title = "Telegram kanal",
-                subtitle = "Yangiliklar va yangilanishlar e'loni",
+                title = stringResource(R.string.settings_about_telegram_kanal),
+                subtitle = stringResource(R.string.settings_about_yangiliklar_va_yangilanishlar_eloni),
                 onClick = { openExternal(context, "https://t.me/Vohidbrend") },
                 trailing = null
             )
@@ -241,16 +241,16 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Star,
-                title = "GitHub'da yulduzcha qo'yish",
-                subtitle = "Loyiha ko'proq odamga ko'rinishiga yordam beradi",
+                title = stringResource(R.string.settings_about_githubda_yulduzcha_qoyish),
+                subtitle = stringResource(R.string.settings_about_loyiha_koproq_odamga_korinishiga_yor),
                 onClick = { openExternal(context, REPO_URL) },
                 trailing = null
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Share,
-                title = "Ilovani ulashish",
-                subtitle = "Do'stlaringizga havolani yuboring",
+                title = stringResource(R.string.settings_about_ilovani_ulashish),
+                subtitle = stringResource(R.string.settings_about_dostlaringizga_havolani_yuboring),
                 onClick = {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND)
                         .setType("text/plain")
@@ -263,8 +263,8 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 RowDivider()
                 ActionRow(
                     icon = Icons.Rounded.Favorite,
-                    title = "Moliyaviy yordam",
-                    subtitle = "GitHub Sponsors orqali (ixtiyoriy)",
+                    title = stringResource(R.string.settings_about_moliyaviy_yordam),
+                    subtitle = stringResource(R.string.settings_about_github_sponsors_orqali_ixtiyoriy),
                     onClick = { openExternal(context, SPONSORS_URL) },
                     trailing = null
                 )
@@ -276,16 +276,16 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Info,
-                title = "Vohid",
-                subtitle = "Backend va Android dasturchi · GitHub",
+                title = stringResource(R.string.settings_about_vohid),
+                subtitle = stringResource(R.string.settings_about_backend_va_android_dasturchi_github),
                 onClick = { openExternal(context, "https://github.com/mmVohid") },
                 trailing = { OpenInNewIcon() }
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Code,
-                title = "Ochiq manba litsenziyalari",
-                subtitle = "yt-dlp, FFmpeg, Media3 va boshqa kutubxonalar",
+                title = stringResource(R.string.settings_about_ochiq_manba_litsenziyalari),
+                subtitle = stringResource(R.string.settings_about_yt_dlp_ffmpeg_media3_va_boshqa_kutub),
                 onClick = onOpenLicenses
             )
         }
@@ -309,7 +309,7 @@ internal val OSS_ITEMS = listOf(
 @Composable
 fun LicensesScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    SettingsPage(title = "Litsenziyalar", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.settings_about_litsenziyalar), onBack = onBack) {
         SettingsCard {
             OSS_ITEMS.forEachIndexed { i, item ->
                 if (i > 0) RowDivider()
@@ -342,7 +342,7 @@ internal fun openUrl(context: android.content.Context, url: String) {
     runCatching {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }.onFailure {
-        android.widget.Toast.makeText(context, "Brauzer topilmadi", android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, context.getString(R.string.common_brauzer_topilmadi), android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -360,7 +360,7 @@ internal val GUIDE = listOf(
 
 @Composable
 fun GuideScreen(onBack: () -> Unit) {
-    SettingsPage(title = "Foydalanish qo'llanmasi", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.common_foydalanish_qollanmasi), onBack = onBack) {
         SectionLabel("Tez boshlash")
         SettingsCard {
             Row(
@@ -392,7 +392,7 @@ internal fun openExternal(context: android.content.Context, url: String) {
     val i = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
     runCatching { context.startActivity(i) }
-        .onFailure { android.widget.Toast.makeText(context, "Ochib bo'lmadi", android.widget.Toast.LENGTH_SHORT).show() }
+        .onFailure { android.widget.Toast.makeText(context, context.getString(R.string.settings_about_ochib_bolmadi), android.widget.Toast.LENGTH_SHORT).show() }
 }
 
 /** GitHub Sponsors sahifasi tayyor bo'lgach shu yerga havola yoziladi (masalan, https://github.com/sponsors/<login>); bo'sh bo'lsa, tugma ko'rinmaydi. */
@@ -487,7 +487,7 @@ internal val FAQ_ITEMS = listOf(
 
 @Composable
 fun FaqScreen(onBack: () -> Unit) {
-    SettingsPage(title = "Ko'p so'raladigan savollar", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.common_kop_soraladigan_savollar), onBack = onBack) {
         FAQ_ITEMS.forEach { (q, a) ->
             var open by remember { mutableStateOf(false) }
             SettingsCard {

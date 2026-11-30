@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -76,6 +77,7 @@ import androidx.media3.common.VideoSize
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.delay
+import uz.vohid.vport.R
 import uz.vohid.vport.download.DownloadManager
 
 private const val SEEK_MS = 10_000L
@@ -319,7 +321,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_orqaga), tint = Color.White)
                     }
                     Text(
                         text = item.title,
@@ -351,12 +353,12 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                         }
                     }
                     IconButton(onClick = { activity?.let { PlayerPip.enter(it) } }) {
-                        Icon(Icons.Rounded.PictureInPictureAlt, contentDescription = "Ekran ustida ijro", tint = Color.White)
+                        Icon(Icons.Rounded.PictureInPictureAlt, contentDescription = stringResource(R.string.player_screen_ekran_ustida_ijro), tint = Color.White)
                     }
                     IconButton(onClick = { forceLandscape = !forceLandscape }) {
                         Icon(
                             Icons.Rounded.ScreenRotation,
-                            contentDescription = "To'liq ekran (gorizontal)",
+                            contentDescription = stringResource(R.string.player_screen_toliq_ekran_gorizontal),
                             tint = if (forceLandscape) MaterialTheme.colorScheme.primary else Color.White
                         )
                     }

@@ -61,7 +61,7 @@ class ClipboardDownloadActivity : ComponentActivity() {
         checked = true
         val found = ClipLink.read(this)
         if (found == null) {
-            Toast.makeText(this, "Buferda havola yo'q. Avval videoning havolasini nusxalang", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, this.getString(R.string.clipboard_download_activity_buferda_havola_yoq_avval_videoning_h), Toast.LENGTH_LONG).show()
             finish()
         } else {
             url = found

@@ -127,7 +127,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                 ) {
                     Text(stringResource(R.string.settings_guide_sheet_sozlamalar_qanday_tuzilgan), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Rounded.Close, contentDescription = "Yopish")
+                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_yopish))
                     }
                 }
                 Column(

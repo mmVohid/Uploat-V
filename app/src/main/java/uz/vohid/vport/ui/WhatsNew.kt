@@ -74,7 +74,7 @@ object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
             id = "v1.2.0",
-            title = "Versiya 1.2.0",
+            title = stringResource(R.string.whats_new_versiya_1_2_0),
             date = "29-noyabr 2026",
             items = listOf(
                 ChangeItem(
@@ -186,7 +186,7 @@ object Changelog {
         ),
         ChangeEntry(
             id = "v1.1.0",
-            title = "Versiya 1.1.0: yangi imkoniyatlar",
+            title = stringResource(R.string.whats_new_versiya_1_1_0_yangi_imkoniyatlar),
             date = "28-noyabr 2026",
             items = listOf(
                 ChangeItem(
@@ -243,7 +243,7 @@ object Changelog {
         ),
         ChangeEntry(
             id = "v1.1.0-improve",
-            title = "Versiya 1.1.0: qulaylik va ko'rinish",
+            title = stringResource(R.string.whats_new_versiya_1_1_0_qulaylik_va_korinish),
             date = null,
             items = listOf(
                 ChangeItem(
@@ -285,7 +285,7 @@ object Changelog {
         ),
         ChangeEntry(
             id = "v1.1.0-tech",
-            title = "Versiya 1.1.0: tezlik va ishonchlilik",
+            title = stringResource(R.string.whats_new_versiya_1_1_0_tezlik_va_ishonchlilik),
             date = null,
             items = listOf(
                 ChangeItem(
@@ -326,7 +326,7 @@ fun NewsButton(hasNews: Boolean, onClick: () -> Unit, modifier: Modifier = Modif
         ) {
             Icon(
                 Icons.Rounded.Notifications,
-                contentDescription = "Xabarlar",
+                contentDescription = stringResource(R.string.whats_new_xabarlar),
                 tint = scheme.primary,
                 modifier = Modifier.size(22.dp)
             )
@@ -403,7 +403,7 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
                         ) {
                             Icon(
                                 Icons.Rounded.Close,
-                                contentDescription = "Yopish",
+                                contentDescription = stringResource(R.string.common_yopish),
                                 tint = scheme.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp)
                             )

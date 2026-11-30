@@ -25,8 +25,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import uz.vohid.vport.R
 
 /**
  * Yangi yt-dlp bor bo'lganda ko'rinadigan sariq taklif. Sariq faqat shu kartochka uchun ishlatiladi,
@@ -97,7 +99,7 @@ fun EngineBanner(
                     Text(if (state.phase == BannerPhase.FAILED) "Qayta" else "Yangilash", maxLines = 1)
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Yopish", tint = onContainer)
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_yopish), tint = onContainer)
                 }
             }
         }

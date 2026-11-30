@@ -155,13 +155,13 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 PermissionRow(
                     icon = Icons.Rounded.SystemUpdate,
-                    title = "yt-dlp yangilash",
+                    title = stringResource(R.string.main_activity_yt_dlp_yangilash),
                     text = "Sayt o'zgarganda video yuklanishi uchun yuklovchi (yt-dlp) kuniga bir marta " +
                         "avtomatik yangilanadi (internet sarflaydi). Sozlamalardan o'chirish mumkin."
                 )
                 PermissionRow(
                     icon = Icons.Rounded.Cookie,
-                    title = "Cookie'larni avtomatik boshqarish",
+                    title = stringResource(R.string.main_activity_cookielarni_avtomatik_boshqarish),
                     text = "Instagram kabi saytlar uchun kirish belgilari avtomatik olinadi va yangilab turiladi. " +
                         "Parol saqlanmaydi, ma'lumot telefoningizda qoladi."
                 )

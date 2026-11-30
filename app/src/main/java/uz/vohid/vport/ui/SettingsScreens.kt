@@ -96,7 +96,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         )
     }
     SettingsPage(
-        title = "Sozlamalar",
+        title = stringResource(R.string.common_sozlamalar),
         onBack = onBack,
         extraActions = {
             // Birinchi kirganda e'tiborni tortadi: nuqta va yengil pulsatsiya; bir marta ochilgach tinchiydi
@@ -117,7 +117,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 androidx.compose.material3.BadgedBox(badge = { if (unseen) androidx.compose.material3.Badge() }) {
                     Icon(
                         Icons.Rounded.Help,
-                        contentDescription = "Sozlamalar nima uchun? Tushuntirish",
+                        contentDescription = stringResource(R.string.settings_screens_sozlamalar_nima_uchun_tushuntirish),
                         modifier = Modifier.graphicsLayer {
                             scaleX = pulse
                             scaleY = pulse
@@ -135,7 +135,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalash") }
+                    IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_tozalash)) }
                 }
             },
             singleLine = true,
@@ -182,14 +182,14 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryGroup {
                 CategoryRow(
                     icon = Icons.Rounded.Download,
-                    title = "Yuklash",
+                    title = stringResource(R.string.common_yuklash),
                     subtitle = downloadSubtitle,
                     onClick = { onNavigate(SettingsRoutes.DOWNLOAD) }
                 )
                 CategoryDivider()
                 CategoryRow(
                     icon = Icons.Rounded.Shield,
-                    title = "Maxfiylik",
+                    title = stringResource(R.string.common_maxfiylik),
                     subtitle = privacySubtitle,
                     onClick = { onNavigate(SettingsRoutes.PRIVACY) }
                 )
@@ -197,7 +197,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryGroup {
                 CategoryRow(
                     icon = Icons.Rounded.MusicNote,
-                    title = "Pleer",
+                    title = stringResource(R.string.common_pleer),
                     subtitle = "Tezlik ${settings.playerSpeed}x · Takrorlash ${when (settings.playerRepeat) {
                         1 -> "bitta"
                         2 -> "hammasi"
@@ -209,7 +209,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 CategoryDivider()
                 CategoryRow(
                     icon = Icons.Rounded.Palette,
-                    title = "Tashqi ko'rinish",
+                    title = stringResource(R.string.common_tashqi_korinish),
                     subtitle = buildString {
                         append(settings.themeMode.label)
                         append(" · ").append(settings.accent.label)
@@ -221,7 +221,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 CategoryDivider()
                 CategoryRow(
                     icon = Icons.Rounded.Memory,
-                    title = "Yuklovchi",
+                    title = stringResource(R.string.common_yuklovchi),
                     subtitle = "yt-dlp ${engine.version ?: ""}".trim(),
                     onClick = { onNavigate(SettingsRoutes.ENGINE) },
                     changed = "engine" in settings.changedPages()
@@ -230,15 +230,15 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryGroup {
                 CategoryRow(
                     icon = Icons.Rounded.Build,
-                    title = "Muammolarni tekshirish",
-                    subtitle = "Ruxsatlar, internet, xotira, yordam",
+                    title = stringResource(R.string.common_muammolarni_tekshirish),
+                    subtitle = stringResource(R.string.settings_screens_ruxsatlar_internet_xotira_yordam),
                     onClick = { onNavigate(SettingsRoutes.DIAG) }
                 )
                 CategoryDivider()
                 CategoryRow(
                     icon = Icons.Rounded.Info,
-                    title = "Ilova haqida",
-                    subtitle = "Versiya ${BuildConfig.VERSION_NAME}",
+                    title = stringResource(R.string.common_ilova_haqida),
+                    subtitle = stringResource(R.string.settings_screens_versiya, BuildConfig.VERSION_NAME),
                     onClick = { onNavigate(SettingsRoutes.ABOUT) }
                 )
             }

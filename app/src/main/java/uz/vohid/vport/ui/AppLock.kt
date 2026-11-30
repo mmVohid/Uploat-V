@@ -94,7 +94,7 @@ fun LockGate(enabled: Boolean, onBack: () -> Unit, content: @Composable () -> Un
     LaunchedEffect(Unit) { ask() }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp)) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_orqaga)) }
         }
         Column(
             Modifier.weight(1f).fillMaxWidth().padding(32.dp),

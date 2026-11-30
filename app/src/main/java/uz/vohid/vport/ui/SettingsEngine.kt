@@ -40,7 +40,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Yuklovchi", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+    SettingsPage(title = stringResource(R.string.common_yuklovchi), onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
         SettingsCard {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -92,8 +92,8 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Autorenew,
-                title = "Avtomatik yangilash",
-                subtitle = "Kuniga bir marta, internet sarflaydi",
+                title = stringResource(R.string.settings_engine_avtomatik_yangilash),
+                subtitle = stringResource(R.string.settings_engine_kuniga_bir_marta_internet_sarflaydi),
                 checked = settings.autoUpdateYtdlp,
                 onChange = vm::setAutoUpdate
             )
@@ -172,8 +172,8 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
             SettingsCard {
                 ActionRow(
                     icon = Icons.Rounded.Code,
-                    title = "yt-dlp chiqishini ko'rish",
-                    subtitle = "Yuklash paytida dvigatel yozgan qatorlar",
+                    title = stringResource(R.string.settings_engine_yt_dlp_chiqishini_korish),
+                    subtitle = stringResource(R.string.settings_engine_yuklash_paytida_dvigatel_yozgan_qato),
                     onClick = onOpenLog
                 )
             }

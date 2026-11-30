@@ -69,7 +69,7 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
     var custom by remember { mutableStateOf("") }
     var confirmClear by remember { mutableStateOf(false) }
 
-    SettingsPage(title = "Cookies", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.settings_privacy_cookies), onBack = onBack) {
         Text(
             "Ba'zi saytlar (masalan Instagram) akkauntsiz video bermaydi. Saytga shu yerda kirsangiz, " +
                 "ilova sizning nomingizdan yuklaydi. Parol saqlanmaydi, faqat kirish belgisi (cookie).",
@@ -79,8 +79,8 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
         )
         SettingsCard {
             SwitchRow(
-                title = "Avtomatik boshqarish",
-                subtitle = "Instagram kabi saytlar uchun kirish belgilari (cookie) avtomatik olinadi va yangilab turiladi",
+                title = stringResource(R.string.settings_privacy_avtomatik_boshqarish),
+                subtitle = stringResource(R.string.settings_privacy_instagram_kabi_saytlar_uchun_kirish),
                 checked = settings.autoCookies,
                 onChange = vm::setAutoCookies
             )
@@ -195,7 +195,7 @@ fun LoginWebScreen(startUrl: String, onDone: () -> Unit) {
                 title = { Text(Uri.parse(startUrl).host.orEmpty()) },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_orqaga))
                     }
                 },
                 actions = {
@@ -246,12 +246,12 @@ fun LoginWebScreen(startUrl: String, onDone: () -> Unit) {
 @Composable
 fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
-    SettingsPage(title = "Maxfiylik", onBack = onBack) {
+    SettingsPage(title = stringResource(R.string.common_maxfiylik), onBack = onBack) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.VisibilityOff,
-                title = "Inkognito",
-                subtitle = "Yuklashlar tarixga saqlanmaydi",
+                title = stringResource(R.string.settings_privacy_inkognito),
+                subtitle = stringResource(R.string.settings_privacy_yuklashlar_tarixga_saqlanmaydi),
                 checked = settings.incognito,
                 onChange = vm::setIncognito
             )
@@ -263,7 +263,7 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Lock,
-                title = "Yuklashlarni qulflash",
+                title = stringResource(R.string.settings_privacy_yuklashlarni_qulflash),
                 subtitle = if (lockAvailable) {
                     "Video va Musiqa yuklashlari sahifasi barmoq izi yoki ekran qulfi bilan ochiladi"
                 } else {
@@ -309,7 +309,7 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Public,
-                title = "Cookies",
+                title = stringResource(R.string.settings_privacy_cookies),
                 subtitle = CookieStore.count().let { if (it == 0) "Hozircha yo'q" else "$it ta cookie saqlangan" },
                 onClick = onOpenCookies
             )

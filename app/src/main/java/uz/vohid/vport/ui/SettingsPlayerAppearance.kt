@@ -47,7 +47,7 @@ import uz.vohid.vport.data.changedPages
 @Composable
 fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
-    SettingsPage(title = "Pleer", onBack = onBack, onReset = { vm.resetPage("player") }, changed = "player" in settings.changedPages()) {
+    SettingsPage(title = stringResource(R.string.common_pleer), onBack = onBack, onReset = { vm.resetPage("player") }, changed = "player" in settings.changedPages()) {
         SectionLabel("Standart tezlik")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -87,8 +87,8 @@ fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Shuffle,
-                title = "Aralashtirib chalish",
-                subtitle = "Yangi navbat boshlanganda treklar tasodifiy tartibda chalinadi",
+                title = stringResource(R.string.settings_player_appearance_aralashtirib_chalish),
+                subtitle = stringResource(R.string.settings_player_appearance_yangi_navbat_boshlanganda_treklar_ta),
                 checked = settings.playerShuffle,
                 onChange = vm::setPlayerShuffle
             )
@@ -102,7 +102,7 @@ fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Tashqi ko'rinish", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
+    SettingsPage(title = stringResource(R.string.common_tashqi_korinish), onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(stringResource(R.string.settings_player_appearance_rang_mavzusi), style = MaterialTheme.typography.titleMedium)
@@ -153,8 +153,8 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.DarkMode,
-                title = "Toza qora (AMOLED)",
-                subtitle = "Qorong'i rejimda fon sof qora bo'ladi. OLED ekranda batareya tejaydi",
+                title = stringResource(R.string.settings_player_appearance_toza_qora_amoled),
+                subtitle = stringResource(R.string.settings_player_appearance_qorongi_rejimda_fon_sof_qora_boladi),
                 checked = settings.amoled,
                 onChange = vm::setAmoled
             )

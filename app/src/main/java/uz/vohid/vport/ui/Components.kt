@@ -196,7 +196,7 @@ fun DownloadRow(
                     Status.DONE -> if (item.savedUri == null) {
                         // Yangi video bo'lmagan: ochiladigan fayl yo'q, faqat ro'yxatdan olib tashlash
                         IconButton(onClick = onRemove) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "Ro'yxatdan olib tashlash")
+                            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.components_royxatdan_olib_tashlash))
                         }
                     } else {
                         var menuOpen by remember { mutableStateOf(false) }
@@ -216,11 +216,11 @@ fun DownloadRow(
                             )
                         }
                         IconButton(onClick = { shareFile(context, item) }) {
-                            Icon(Icons.Rounded.Share, contentDescription = "Ulashish")
+                            Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.common_ulashish))
                         }
                         Box {
                             IconButton(onClick = { menuOpen = true }) {
-                                Icon(Icons.Rounded.MoreVert, contentDescription = "Boshqa amallar")
+                                Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.components_boshqa_amallar))
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 if (onPlay != null) {
@@ -282,7 +282,7 @@ fun DownloadRow(
                         if (item.status == Status.FAILED && !item.errorDetail.isNullOrBlank()) {
                             TextButton(onClick = {
                                 clipboard.setText(AnnotatedString("${item.url}\n${item.errorDetail}"))
-                                Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.common_xato_matni_nusxalandi), Toast.LENGTH_SHORT).show()
                             }) { Text(stringResource(R.string.common_nusxalash)) }
                         }
                         if (item.status == Status.CANCELED && item.paused) {
@@ -299,7 +299,7 @@ fun DownloadRow(
                             }
                         }
                         IconButton(onClick = onRemove) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "Ro'yxatdan olib tashlash")
+                            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.components_royxatdan_olib_tashlash))
                         }
                     }
                 }
