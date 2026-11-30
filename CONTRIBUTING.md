@@ -1,39 +1,41 @@
-# Hissa qo'shish
+# Dasturchilar uchun yo'riqnoma
 
-V-Port'ga qo'shgan hissangiz uchun rahmat. Xato haqida xabar berish ham, bitta so'zni tuzatish ham katta yordam.
+V-Port'ga kod qo'shmoqchi bo'lsangiz, rahmat. Bu fayl dasturchilar uchun. Xato yoki g'oya bo'lsa, kod yozmasdan ham [Issue ochishingiz](../../issues/new/choose) mumkin.
 
-## Qaerdan boshlash
+## Kerakli narsalar
 
-| Nima qilmoqchisiz | Qanday |
-|---|---|
-| Xato topdingiz | [Issue ochish](../../issues/new/choose), «Xatolik haqida xabar» shablonini tanlang |
-| G'oyangiz bor | [Issue ochish](../../issues/new/choose), «Taklif» shablonini tanlang |
-| Savolingiz bor | Telegram kanal: [@Vohidbrend](https://t.me/Vohidbrend) |
-| Kodni o'zgartirmoqchisiz | Pastdagi «Pull request» bo'limi |
+- JDK 17
+- Android SDK 35 (minSdk 29)
+- Haqiqiy **arm64** telefon yoki emulyator. Ilova faqat `arm64-v8a` uchun yig'iladi, chunki yt-dlp, Python va ffmpeg juda og'ir.
 
-**Xato haqida yozganda:** ilovada Sozlamalar → Muammolarni tekshirish → Xato jurnali → Nusxalash ni bosib, matnni Issue'ga qo'ying. Shunda sababini tez topamiz. Qurilma va Android versiyasini ham yozing.
-
-**Katta o'zgarishdan oldin** avval Issue ochib kelishib oling: bu sizning vaqtingizni tejaydi.
-
-## Loyihani ishga tushirish
+## Ishga tushirish
 
 ```bash
 git clone https://github.com/mmVohid/V-Port.git
 cd V-Port
-./gradlew testDebugUnitTest   # testlar
-./gradlew assembleDebug       # sinov APK
+./gradlew testDebugUnitTest   # unit testlar
+./gradlew assembleDebug       # sinov APK (app/build/outputs/apk/debug)
 ```
 
-JDK 17 va Android SDK 35 kerak. Kod qanday tuzilgani [README](README.md) dagi «Dasturchilar uchun» bo'limida yozilgan.
+- Imzo kaliti shart emas: `assembleDebug` debug kaliti bilan yig'iladi. Reliz kaliti faqat GitHub Actions maxfiy qiymatlarida turadi.
+- **x86_64 emulyator** ishlatsangiz: `./gradlew assembleDebug -Pabi=x86_64`. Oddiy buyruq faqat arm64 yig'adi.
+- Kod tuzilishi va oqim: [README](README.md) → «Dasturchilar uchun».
 
-## Pull request
+## O'zgarish kiritish
 
-1. `main` dan yangi tarmoq oching.
-2. O'zgarishni kichik va bitta maqsadli qiling.
-3. Yangi mantiq uchun unit test yozing (`app/src/test`). Testlar va build CI'da yashil bo'lishi kerak.
-4. Ilova matnlari o'zbek tilida, sodda va tushunarli bo'lsin.
+1. Katta o'zgarishdan oldin Issue ochib kelishib oling.
+2. `main` dan yangi tarmoq oching.
+3. O'zgarishni kichik va bitta maqsadli qiling.
+4. Yangi mantiq uchun unit test yozing (`app/src/test`). Namuna: `FileNameBuilderTest`, `UrlCleanerTest`.
 5. Foydalanuvchiga ko'rinadigan o'zgarish bo'lsa, [CHANGELOG.md](CHANGELOG.md) ga qisqa qator qo'shing.
-6. PR shabloni dagi bandlarni to'ldiring va iloji bo'lsa telefonda sinab ko'ring.
+6. Pull request oching va shablondagi bandlarni to'ldiring. CI (testlar va build) yashil bo'lishi kerak.
+
+## Kod qoidalari
+
+- Til: Kotlin, ekranlar Jetpack Compose (Material 3) da.
+- **Ilova matnlari o'zbek tilida**, sodda va tushunarli. Matnlar hozir kodning o'zida yoziladi.
+- Mavjud kod uslubiga rioya qiling: yangi fayl yoki papka kerak bo'lsa, [README](README.md) dagi papkalar jadvaliga qarab joyini tanlang.
+- Yangi kutubxona qo'shishdan oldin Issue'da so'rang: APK hajmiga ta'sir qiladi.
 
 ## Qoidalar
 
