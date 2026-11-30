@@ -1,0 +1,32 @@
+# Standart sozlamalar ustiga qo'yilgan o'zgarishlar (--build-upon-default-config).
+# Hozircha hisobot rejimi: topilgan muammolar build'ni to'xtatmaydi (maxIssues: -1).
+# Muammolar tuzatilgach, maxIssues ni 0 ga o'zgartiring.
+build:
+  maxIssues: -1
+
+complexity:
+  LongMethod:
+    active: true
+    threshold: 150
+  LongParameterList:
+    active: true
+    functionThreshold: 12
+    ignoreDefaultParameters: true
+    ignoreAnnotated:
+      - 'Composable'
+  TooManyFunctions:
+    active: false
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated:
+      - 'Composable'
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: false
+  ReturnCount:
+    active: false

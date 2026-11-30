@@ -58,6 +58,14 @@ android {
 
     testOptions { unitTests.isReturnDefaultValues = true }
 
+    // Android Lint: hisobot HTML va SARIF ko'rinishida. Hozircha build'ni to'xtatmaydi (CI: lint.yml)
+    lint {
+        abortOnError = false
+        checkDependencies = false
+        htmlReport = true
+        sarifReport = true
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

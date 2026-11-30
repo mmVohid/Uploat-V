@@ -30,10 +30,19 @@ cd V-Port
 5. Foydalanuvchiga ko'rinadigan o'zgarish bo'lsa, [CHANGELOG.md](CHANGELOG.md) ga qisqa qator qo'shing.
 6. Pull request oching va shablondagi bandlarni to'ldiring. CI (testlar va build) yashil bo'lishi kerak.
 
+## Tekshiruvlar
+
+PR ochilganda CI quyidagilarni ishga tushiradi:
+
+- `testDebugUnitTest`: unit testlar (shart, yashil bo'lishi kerak)
+- `lint.yml`: Android Lint, ktlint va detekt (hozircha hisobot rejimida: natijani ko'rib, o'zingiz tuzatib qo'ying). Sozlamalar: `.editorconfig`, `config/detekt/detekt.yml`
+
+Lokal ishga tushirish: `./gradlew lintDebug`
+
 ## Kod qoidalari
 
 - Til: Kotlin, ekranlar Jetpack Compose (Material 3) da.
-- **Ilova matnlari o'zbek tilida**, sodda va tushunarli. Matnlar hozir kodning o'zida yoziladi.
+- **Ilova matnlari o'zbek tilida**, sodda va tushunarli. Yangi matnlarni `res/values/strings.xml` ga yozing va `stringResource(R.string.…)` orqali oling: shunda keyinchalik `values-en` qo'shib, ingliz tilini ulash oson bo'ladi. Eski ekranlardagi ayrim matnlar hali kodning o'zida, ularni bosqichma-bosqich ko'chiramiz.
 - Mavjud kod uslubiga rioya qiling: yangi fayl yoki papka kerak bo'lsa, [README](README.md) dagi papkalar jadvaliga qarab joyini tanlang.
 - Yangi kutubxona qo'shishdan oldin Issue'da so'rang: APK hajmiga ta'sir qiladi.
 
