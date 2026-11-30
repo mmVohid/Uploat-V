@@ -16,3 +16,12 @@ app/build/
 *.hprof
 *.log
 *.pcap
+
+# Maxfiy fayllar va muhit
+.env
+.env.*
+!.env.example
+secrets.properties
+keystore.properties
+*.pem
+*.p12

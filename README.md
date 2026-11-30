@@ -23,6 +23,7 @@
 <p align="center">
   <a href="#imkoniyatlar">Imkoniyatlar</a> ·
   <a href="#qanday-ishlatiladi">Qanday ishlatiladi</a> ·
+  <a href="#qanday-tuzilgan">Tuzilishi</a> ·
   <a href="#ornatish">O'rnatish</a> ·
   <a href="#tez-tez-soraladigan-savollar">Savollar</a> ·
   <a href="#litsenziya">Litsenziya</a>
@@ -76,14 +77,24 @@
 
 ## Imkoniyatlar
 
-- Havola orqali video yuklash, boshqa ilovadan «Ulashish» ham ishlaydi
+**Yuklash**
+- Havola orqali video yoki faqat ovoz (MP3) yuklash; boshqa ilovadan «Ulashish» ham ishlaydi
 - Sifatni tanlash (360p dan 1080p gacha), fayl hajmi oldindan ko'rinadi
-- Playlistlar va fon rejimida yuklash (bir vaqtda 2 tagacha)
-- Uzilgan yuklash davom etadi, internet qaytganda avtomatik qayta urinadi
-- Tarmoq rejimi: Wi-Fi va mobil internet / faqat Wi-Fi / faqat mobil internet
-- Yuklash tarixini avtomatik tozalash (cheksiz, 30 kun, 7 kun yoki 24 soat)
-- Buferdan yuklash: Tezkor sozlamalardagi plitka yoki bildirishnomadagi tugma (v1.1.0)
-- Yorug' va qorong'i mavzu
+- Playlistlar, videoning bir qismini yuklash, fon rejimida yuklash (bir vaqtda 2 tagacha)
+- Pauza va davom ettirish; uzilgan yuklash internet qaytganda o'zi davom etadi
+- Buferdan yuklash: Tezkor sozlamalardagi plitka yoki bildirishnomadagi tugma
+
+**Qulaylik**
+- Video va musiqa uchun alohida sahifalar, ichki pleer (navbat, tezlik, uyqu taymeri)
+- Yuklashlarda qidiruv, tartiblash va bir nechta faylni tanlab ulashish yoki o'chirish
+- O'z fayl nomi shabloni, jim soatlar, bildirishnoma tovushi va tugmalari
+- Yorug' va qorong'i mavzu; sozlamalarda qidiruv va «?» qo'llanma
+
+**Maxfiylik va ishonchlilik**
+- Reklama, kuzatuvchi va hisob talab qilinmaydi; yuklashlarni barmoq izi bilan qulflash mumkin
+- yt-dlp ni ilovaning o'zida yangilash (Barqaror, Nightly yoki Master kanali) va oldingi versiyaga qaytish
+- Kirish talab qiladigan saytlar uchun cookies.txt import
+- Ilova ichida yangilash: imzosi tekshirilib o'rnatiladi
 
 ## Qanday ishlatiladi
 
@@ -103,10 +114,10 @@ YouTube, Instagram, TikTok, Facebook, X (Twitter), Vimeo, Reddit va yt-dlp qo'll
 <summary><h2>Tez-tez so'raladigan savollar</h2></summary>
 
 **Instagram yoki boshqa sayt «kirish kerak» deydi.**
-Sozlamalar → Cookies bo'limida o'sha saytga kiring. Ilova sizning nomingizdan yuklaydi. Parol saqlanmaydi, faqat kirish belgisi (cookie) saqlanadi.
+Sozlamalar → Cookies bo'limida o'sha saytga kiring yoki brauzerdan saqlangan `cookies.txt` faylini import qiling. Ilova sizning nomingizdan yuklaydi. Parol saqlanmaydi, faqat kirish belgisi (cookie) saqlanadi.
 
 **Video yuklanmayapti yoki «xato» chiqyapti.**
-Sozlamalardan yt-dlp ni yangilang (bosh sahifadagi sariq kartochka ham shuni qiladi). Yordam bermasa, Sozlamalar → Ilova haqida → «Xato jurnali» → Nusxalash va [shu yerga](../../issues/new/choose) yuboring.
+Sozlamalardan yt-dlp ni yangilang (bosh sahifadagi sariq kartochka ham shuni qiladi). Yordam bermasa, Sozlamalar → Muammolarni tekshirish → «Xato jurnali» → Nusxalash va [shu yerga](../../issues/new/choose) yuboring.
 
 **Nega ilova bildirishnoma va batareya ruxsatini so'raydi?**
 Bildirishnoma yuklash tugaganini bildirish uchun. Batareya cheklovisiz ishlash esa ekran o'chiq paytda yuklash to'xtab qolmasligi uchun. Ikkalasini ham Sozlamalardan o'chirib qo'yish mumkin.
@@ -125,8 +136,8 @@ Yuklash to'xtaydi va internet qaytganda o'zi davom etadi, boshidan boshlamaydi.
 - **APK hajmi taxminan 80 MB:** ichida yt-dlp va ffmpeg bor.
 - **Faqat arm64 qurilmalar** (deyarli barcha zamonaviy telefonlar) va Android 10 yoki yangisi.
 - **Instagram kabi saytlar** ba'zan kirishni talab qiladi: Sozlamalar → Cookies orqali kirsangiz ishlaydi. Saytlar o'zgarib turgani uchun ba'zan yt-dlp yangilanishini kutish kerak bo'ladi.
-- **Faqat video yuklanadi**, alohida audio yuklash yo'q.
-- **Play Market'da yo'q:** ilova o'zi yangilanmaydi, yangi versiyani Releases'dan qo'lda yuklaysiz.
+- **Audio MP3 ko'rinishida** yuklanadi; boshqa audio formatlar tanlanmaydi.
+- **Play Market'da yo'q:** yangi versiya chiqsa, «Ilova haqida» da yangilash kartasi chiqadi yoki APK'ni Releases'dan yuklaysiz.
 
 </details>
 
@@ -157,15 +168,38 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 **Yangilash:** yangi APK'ni yuklab, eskisining ustiga o'rnating. Tarix va sozlamalar saqlanadi.
 
+> Ilova oldin **Uploat-V** deb atalgan. V-Port yangi paket nomi bilan chiqqani uchun u alohida ilova bo'lib o'rnatiladi va eski Uploat-V ning ma'lumotlari ko'chmaydi. Yangisi ishlashini ko'rgach, eskisini o'chirib tashlashingiz mumkin.
+
+## Qanday tuzilgan
+
+Ilova bitta modulli Android loyiha (Kotlin, Jetpack Compose, Material 3). Yuklashni [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi, u [youtubedl-android](https://github.com/JunkFood02/youtubedl-android) orqali ilova ichida ishga tushadi.
+
+| Papka (`app/src/main/java/uz/vohid/vport`) | Vazifasi |
+|---|---|
+| `ui/` | Ekranlar, sozlamalar sahifalari, ViewModel'lar, mavzu |
+| `download/` | Yuklash navbati va xizmati, yt-dlp dvigateli, yangilash, fayl nomi, cookies, xato jurnali |
+| `data/` | Sozlamalar modeli va DataStore ombori |
+| `media/` | Ichki pleer va fon xizmati (Media3) |
+| `quick/` | Tezkor yuklash: ulashish, buferdan yuklash, plitka |
+| `notify/` | Bildirishnoma kanallari va jim soatlar |
+| `update/` | Ilovaning o'zini yangilash (reliz tekshirish, imzoni tekshirib o'rnatish) |
+
+Yuklash oqimi: havola → `InfoFetcher` (formatlarni olish) → `DownloadManager` (navbat) → `DownloadService` (fon xizmati, bildirishnoma) → yt-dlp. Dvigatel birinchi ekran chizilgach ishga tushadi, shu sabab ilova tez ochiladi.
+
 <details>
 <summary><h2>Dasturchilar uchun</h2></summary>
 
 ```bash
+git clone https://github.com/mmVohid/V-Port.git
+cd V-Port
 ./gradlew testDebugUnitTest   # testlar
-./gradlew assembleRelease     # APK
+./gradlew assembleDebug       # sinov APK
+./gradlew assembleRelease     # reliz APK (imzo kaliti kerak)
 ```
 
-JDK 17 kerak. Yangi versiya chiqarish: Actions → Build APK → Run workflow, versiyani yozing (masalan `1.0.1`).
+JDK 17 va Android SDK 35 kerak. Imzo kalitlari va tokenlar repoga qo'yilmaydi: reliz imzosi faqat GitHub Actions maxfiy qiymatlarida turadi. Yangi versiya chiqarish: Actions → Build APK → Run workflow, versiyani yozing (masalan `1.2.1`).
+
+Hissa qo'shish tartibi: [CONTRIBUTING.md](CONTRIBUTING.md). O'zgarishlar tarixi: [CHANGELOG.md](CHANGELOG.md).
 
 </details>
 
