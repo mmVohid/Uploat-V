@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -216,7 +218,7 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     SettingsPage(title = "Tashqi ko'rinish", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text("Rang mavzusi", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.settings_player_appearance_rang_mavzusi), style = MaterialTheme.typography.titleMedium)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ThemeMode.entries.forEach { mode ->
                         ThemePreview(

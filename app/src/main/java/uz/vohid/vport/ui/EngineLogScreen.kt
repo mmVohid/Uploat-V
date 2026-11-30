@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -45,7 +47,7 @@ fun EngineLogScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga") }
-            Text("Jonli log", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(start = 4.dp))
+            Text(stringResource(R.string.engine_log_screen_jonli_log), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(start = 4.dp))
             IconButton(onClick = {
                 context.getSystemService(ClipboardManager::class.java)
                     .setPrimaryClip(ClipData.newPlainText("yt-dlp log", lines.joinToString("\n")))
@@ -55,7 +57,7 @@ fun EngineLogScreen(onBack: () -> Unit) {
         }
         if (lines.isEmpty()) {
             Text(
-                "Hozircha log yo'q. Yuklashni boshlang: yt-dlp qatorlari shu yerda ko'rinadi.",
+                stringResource(R.string.engine_log_screen_hozircha_log_yoq_yuklashni_boshlang),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(24.dp),

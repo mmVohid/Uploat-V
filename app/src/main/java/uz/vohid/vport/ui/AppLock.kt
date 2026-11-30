@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.biometric.BiometricManager
@@ -101,15 +103,15 @@ fun LockGate(enabled: Boolean, onBack: () -> Unit, content: @Composable () -> Un
             verticalArrangement = Arrangement.Center,
         ) {
             Icon(Icons.Rounded.Lock, contentDescription = null, modifier = Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
-            Text("Yuklashlar qulflangan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp))
+            Text(stringResource(R.string.app_lock_yuklashlar_qulflangan), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp))
             Text(
-                "Ochish uchun barmoq izi yoki ekran qulfini tasdiqlang",
+                stringResource(R.string.app_lock_ochish_uchun_barmoq_izi_yoki_ekran_q),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
             )
-            Button(onClick = { ask() }) { Text("Ochish") }
+            Button(onClick = { ask() }) { Text(stringResource(R.string.common_ochish)) }
         }
     }
 }

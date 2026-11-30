@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -207,8 +209,8 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
                 onValueChange = { custom = it },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                 singleLine = true,
-                label = { Text("Boshqa sayt manzili") },
-                placeholder = { Text("example.com") },
+                label = { Text(stringResource(R.string.settings_privacy_boshqa_sayt_manzili)) },
+                placeholder = { Text(stringResource(R.string.settings_privacy_example_com)) },
             )
             FilledTonalButton(
                 onClick = {
@@ -216,7 +218,7 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
                     if (t.isNotEmpty()) onOpenLogin(if (t.startsWith("http")) t else "https://$t")
                 },
                 modifier = Modifier.padding(16.dp),
-            ) { Text("Ochish") }
+            ) { Text(stringResource(R.string.common_ochish)) }
         }
 
         SectionLabel("Fayldan import")
@@ -261,7 +263,7 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
                 TextButton(
                     onClick = { confirmClear = true },
                     modifier = Modifier.padding(horizontal = 8.dp),
-                ) { Text("Barcha cookie'larni tozalash", color = MaterialTheme.colorScheme.error) }
+                ) { Text(stringResource(R.string.settings_privacy_barcha_cookielarni_tozalash), color = MaterialTheme.colorScheme.error) }
             }
         }
     }
@@ -269,16 +271,16 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
     if (confirmClear) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text("Cookie'larni tozalash") },
-            text = { Text("Barcha saytlardan chiqiladi. Kerak bo'lsa, qayta kirasiz.") },
+            title = { Text(stringResource(R.string.settings_privacy_cookielarni_tozalash)) },
+            text = { Text(stringResource(R.string.settings_privacy_barcha_saytlardan_chiqiladi_kerak_bo)) },
             confirmButton = {
                 TextButton(onClick = {
                     CookieStore.clear()
                     refresh++
                     confirmClear = false
-                }) { Text("Tozalash", color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.common_tozalash), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Bekor qilish") } },
+            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.common_bekor_qilish)) } },
         )
     }
 }
@@ -302,7 +304,7 @@ fun LoginWebScreen(startUrl: String, onDone: () -> Unit) {
                     TextButton(onClick = {
                         val current = webRef[0]?.url ?: startUrl
                         if (CookieStore.saveFromWebView(current)) onDone() else failed = true
-                    }) { Text("Tayyor") }
+                    }) { Text(stringResource(R.string.settings_privacy_tayyor)) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
@@ -311,7 +313,7 @@ fun LoginWebScreen(startUrl: String, onDone: () -> Unit) {
         Column(Modifier.padding(pad).fillMaxSize()) {
             if (failed) {
                 Text(
-                    "Hali kirilmagan ko'rinadi. Avval saytga kiring, so'ng \"Tayyor\" ni bosing.",
+                    stringResource(R.string.settings_privacy_hali_kirilmagan_korinadi_avval_saytg),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(16.dp, 4.dp),
@@ -385,7 +387,7 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.History)
                     Spacer(Modifier.width(16.dp))
-                    Text("Yuklashlar tarixini saqlash", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.settings_privacy_yuklashlar_tarixini_saqlash), style = MaterialTheme.typography.bodyLarge)
                 }
                 val options = uz.vohid.vport.data.Retention.entries
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {

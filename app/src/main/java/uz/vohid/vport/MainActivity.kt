@@ -1,5 +1,6 @@
 package uz.vohid.vport
 
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -150,7 +151,7 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
         onDismissRequest = {},
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-        title = { Text("Boshlashdan oldin") },
+        title = { Text(stringResource(R.string.main_activity_boshlashdan_oldin)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 PermissionRow(
@@ -167,8 +168,8 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
                 )
             }
         },
-        confirmButton = { Button(onClick = onAccept) { Text("Ruxsat berish") } },
-        dismissButton = { TextButton(onClick = onSkip) { Text("Hozir emas") } },
+        confirmButton = { Button(onClick = onAccept) { Text(stringResource(R.string.main_activity_ruxsat_berish)) } },
+        dismissButton = { TextButton(onClick = onSkip) { Text(stringResource(R.string.main_activity_hozir_emas)) } },
     )
 }
 

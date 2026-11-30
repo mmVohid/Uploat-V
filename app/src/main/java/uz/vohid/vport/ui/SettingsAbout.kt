@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -197,7 +199,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
     if (showVersion) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showVersion = false },
-            title = { Text("Versiya haqida") },
+            title = { Text(stringResource(R.string.settings_about_versiya_haqida)) },
             text = { Text(deviceInfo(engine.version), style = MaterialTheme.typography.bodyMedium) },
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
@@ -205,9 +207,9 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                         .setPrimaryClip(android.content.ClipData.newPlainText("V-Port versiya", deviceInfo(engine.version)))
                     android.widget.Toast.makeText(context, "Nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
                     showVersion = false
-                }) { Text("Nusxalash") }
+                }) { Text(stringResource(R.string.common_nusxalash)) }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text("Yopish") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text(stringResource(R.string.common_yopish)) } },
         )
     }
     SettingsPage(title = "Ilova haqida", onBack = onBack) {
@@ -228,9 +230,9 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 modifier = Modifier.size(96.dp),
                 filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
             )
-            Text("V-Port", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+            Text(stringResource(R.string.common_v_port), style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
             Text(
-                "Video va musiqa yuklovchi",
+                stringResource(R.string.settings_about_video_va_musiqa_yuklovchi),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -532,7 +534,7 @@ internal fun UpdateCard(
             Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("Yangi versiya mavjud", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(stringResource(R.string.settings_about_yangi_versiya_mavjud), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
                 Text(
                     "$version · hozir ${BuildConfig.VERSION_NAME}",
                     style = MaterialTheme.typography.bodySmall,
@@ -546,9 +548,9 @@ internal fun UpdateCard(
                 Text("Yuklanmoqda… ${(state.progress * 100).toInt()}%", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
             }
             is uz.vohid.vport.update.ApkInstaller.State.Ready -> {
-                FilledTonalButton(onClick = { onInstall(state.file) }, modifier = Modifier.fillMaxWidth()) { Text("O'rnatish") }
+                FilledTonalButton(onClick = { onInstall(state.file) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_about_ornatish)) }
                 Text(
-                    "Agar so'ralsa, «Noma'lum manbalardan o'rnatish» ruxsatini bering va ortga qaytib, yana «O'rnatish» ni bosing",
+                    stringResource(R.string.settings_about_agar_soralsa_nomalum_manbalardan_orn),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                 )
@@ -556,13 +558,13 @@ internal fun UpdateCard(
             is uz.vohid.vport.update.ApkInstaller.State.Failed -> {
                 Text(state.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(onClick = onRetry) { Text("Qayta urinish") }
-                    androidx.compose.material3.TextButton(onClick = onOpenPage) { Text("Sahifada ochish") }
+                    FilledTonalButton(onClick = onRetry) { Text(stringResource(R.string.common_qayta_urinish)) }
+                    androidx.compose.material3.TextButton(onClick = onOpenPage) { Text(stringResource(R.string.settings_about_sahifada_ochish)) }
                 }
             }
             uz.vohid.vport.update.ApkInstaller.State.Idle -> {
-                FilledTonalButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Yuklab olish va o'rnatish") }
-                androidx.compose.material3.TextButton(onClick = onOpenPage) { Text("Nima yangi (GitHub)") }
+                FilledTonalButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_about_yuklab_olish_va_ornatish)) }
+                androidx.compose.material3.TextButton(onClick = onOpenPage) { Text(stringResource(R.string.settings_about_nima_yangi_github)) }
             }
         }
     }

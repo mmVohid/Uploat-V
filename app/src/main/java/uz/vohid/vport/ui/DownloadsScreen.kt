@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.rounded.DeleteSweep
@@ -161,7 +163,7 @@ fun DownloadsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     androidx.compose.material3.Checkbox(checked = deleteFiles, onCheckedChange = { deleteFiles = it })
-                    Text("Telefondagi fayllar ham o'chirilsin")
+                    Text(stringResource(R.string.downloads_screen_telefondagi_fayllar_ham_ochirilsin))
                 }
             },
             confirmButton = {
@@ -174,9 +176,9 @@ fun DownloadsScreen(
                         ids.forEach { DownloadManager.remove(it) }
                         snackbar.showSnackbar("${ids.size} ta o'chirildi")
                     }
-                }) { Text("O'chirish") }
+                }) { Text(stringResource(R.string.common_ochirish)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Bekor qilish") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_bekor_qilish)) } },
         )
     }
     Scaffold(
@@ -274,7 +276,7 @@ fun DownloadsScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 4.dp)
                             .focusRequester(searchFocus),
-                        placeholder = { Text("Nom yoki muallif bo'yicha qidirish") },
+                        placeholder = { Text(stringResource(R.string.downloads_screen_nom_yoki_muallif_boyicha_qidirish)) },
                         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
@@ -330,7 +332,7 @@ fun DownloadsScreen(
                 if (ordered.isEmpty()) {
                     item(key = "empty") {
                         Text(
-                            "Hech narsa topilmadi",
+                            stringResource(R.string.common_hech_narsa_topilmadi),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,

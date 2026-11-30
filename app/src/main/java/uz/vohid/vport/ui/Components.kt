@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -174,20 +176,20 @@ fun DownloadRow(
                             TextButton(onClick = onMoveToFront) {
                                 Icon(Icons.Rounded.ArrowUpward, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Birinchi")
+                                Text(stringResource(R.string.components_birinchi))
                             }
                         }
                         if (item.status == Status.RUNNING) {
                             TextButton(onClick = { DownloadManager.pause(item.id) }) {
                                 Icon(Icons.Rounded.Pause, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Pauza")
+                                Text(stringResource(R.string.components_pauza))
                             }
                         }
                         TextButton(onClick = onCancel) {
                             Icon(Icons.Rounded.Close, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Bekor qilish")
+                            Text(stringResource(R.string.common_bekor_qilish))
                         }
                         dragHandle?.invoke()
                     }
@@ -215,7 +217,7 @@ fun DownloadRow(
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 if (onPlay != null) {
                                     DropdownMenuItem(
-                                        text = { Text("Boshqa ilovada ochish") },
+                                        text = { Text(stringResource(R.string.components_boshqa_ilovada_ochish)) },
                                         leadingIcon = { Icon(Icons.Rounded.OpenInNew, contentDescription = null) },
                                         onClick = {
                                             menuOpen = false
@@ -224,7 +226,7 @@ fun DownloadRow(
                                     )
                                 }
                                 DropdownMenuItem(
-                                    text = { Text("Ro'yxatdan olib tashlash") },
+                                    text = { Text(stringResource(R.string.components_royxatdan_olib_tashlash)) },
                                     leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
                                     onClick = {
                                         menuOpen = false
@@ -233,7 +235,7 @@ fun DownloadRow(
                                 )
                                 if (!item.playlist) {
                                     DropdownMenuItem(
-                                        text = { Text("Telefondan ham o'chirish") },
+                                        text = { Text(stringResource(R.string.components_telefondan_ham_ochirish)) },
                                         leadingIcon = { Icon(Icons.Rounded.DeleteForever, contentDescription = null) },
                                         onClick = {
                                             menuOpen = false
@@ -246,7 +248,7 @@ fun DownloadRow(
                         if (confirmDelete) {
                             AlertDialog(
                                 onDismissRequest = { confirmDelete = false },
-                                title = { Text("Faylni o'chirasizmi?") },
+                                title = { Text(stringResource(R.string.components_faylni_ochirasizmi)) },
                                 text = { Text("«${item.title}» telefondan butunlay o'chadi. Buni qaytarib bo'lmaydi.") },
                                 confirmButton = {
                                     TextButton(onClick = {
@@ -260,10 +262,10 @@ fun DownloadRow(
                                             ).show()
                                             if (ok) onRemove()
                                         }
-                                    }) { Text("O'chirish", color = MaterialTheme.colorScheme.error) }
+                                    }) { Text(stringResource(R.string.common_ochirish), color = MaterialTheme.colorScheme.error) }
                                 },
                                 dismissButton = {
-                                    TextButton(onClick = { confirmDelete = false }) { Text("Bekor qilish") }
+                                    TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_bekor_qilish)) }
                                 },
                             )
                         }
@@ -273,19 +275,19 @@ fun DownloadRow(
                             TextButton(onClick = {
                                 clipboard.setText(AnnotatedString("${item.url}\n${item.errorDetail}"))
                                 Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
-                            }) { Text("Nusxalash") }
+                            }) { Text(stringResource(R.string.common_nusxalash)) }
                         }
                         if (item.status == Status.CANCELED && item.paused) {
                             FilledTonalButton(onClick = { DownloadManager.resume(item.id) }) {
                                 Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Davom ettirish")
+                                Text(stringResource(R.string.components_davom_ettirish))
                             }
                         } else {
                             TextButton(onClick = onRetry) {
                                 Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Qayta urinish")
+                                Text(stringResource(R.string.common_qayta_urinish))
                             }
                         }
                         IconButton(onClick = onRemove) {

@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -275,15 +277,15 @@ internal fun SettingsPage(
     if (confirmReset && onReset != null) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text("Standartga qaytarilsinmi?") },
-            text = { Text("Shu sahifadagi sozlamalar boshlang'ich holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.") },
+            title = { Text(stringResource(R.string.settings_components_standartga_qaytarilsinmi)) },
+            text = { Text(stringResource(R.string.settings_components_shu_sahifadagi_sozlamalar_boshlangic)) },
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
                     confirmReset = false
                     onReset()
-                }) { Text("Qaytarish") }
+                }) { Text(stringResource(R.string.common_qaytarish)) }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text("Bekor qilish") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.common_bekor_qilish)) } },
         )
     }
     val side = adaptiveSidePadding()

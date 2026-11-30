@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -170,7 +172,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     RowIcon(Icons.Rounded.Memory)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("yt-dlp", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.settings_engine_yt_dlp), style = MaterialTheme.typography.titleMedium)
                         Text(
                             text = "Versiya: ${engine.version ?: "…"}",
                             style = MaterialTheme.typography.bodyMedium,
@@ -193,7 +195,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         LinearProgressIndicator(Modifier.fillMaxWidth())
                         Text(
-                            "Yangilanmoqda…",
+                            stringResource(R.string.settings_engine_yangilanmoqda),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -202,7 +204,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     FilledTonalButton(onClick = vm::updateEngine, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Yangilash")
+                        Text(stringResource(R.string.settings_engine_yangilash))
                     }
                 }
             }
@@ -241,12 +243,12 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 if (confirmRollback) {
                     androidx.compose.material3.AlertDialog(
                         onDismissRequest = { confirmRollback = false },
-                        title = { Text("Oldingi versiyaga qaytish") },
+                        title = { Text(stringResource(R.string.settings_engine_oldingi_versiyaga_qaytish)) },
                         text = { Text("Yuklovchi $prev versiyasiga qaytariladi. Yangi versiya yuklashni buzgan bo'lsa shu yordam beradi. Avtomatik yangilash keyingi kunga qadar o'tkazib yuboriladi.") },
                         confirmButton = {
-                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text("Qaytarish") }
+                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text(stringResource(R.string.common_qaytarish)) }
                         },
-                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text("Bekor qilish") } },
+                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text(stringResource(R.string.common_bekor_qilish)) } },
                     )
                 }
             }
@@ -264,8 +266,8 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     value = text,
                     onValueChange = { text = it.take(500) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("yt-dlp argumentlari") },
-                    placeholder = { Text("--sleep-requests 1 --geo-bypass") },
+                    label = { Text(stringResource(R.string.settings_engine_yt_dlp_argumentlari)) },
+                    placeholder = { Text(stringResource(R.string.settings_engine_sleep_requests_1_geo_bypass)) },
                     isError = blockedArgs.isNotEmpty(),
                     supportingText = {
                         Text(
@@ -279,7 +281,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     onClick = { vm.setExtraArgs(text) },
                     enabled = text.trim() != settings.extraArgs && blockedArgs.isEmpty(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text("Saqlash") }
+                ) { Text(stringResource(R.string.common_saqlash)) }
             }
         }
         }

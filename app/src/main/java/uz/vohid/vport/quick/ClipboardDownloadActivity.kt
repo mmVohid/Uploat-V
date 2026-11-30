@@ -1,5 +1,7 @@
 package uz.vohid.vport.quick
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -35,17 +37,17 @@ class ClipboardDownloadActivity : ComponentActivity() {
                 if (u != null) {
                     AlertDialog(
                         onDismissRequest = { finish() },
-                        title = { Text("Havolani yuklaymi?") },
+                        title = { Text(stringResource(R.string.clipboard_download_activity_havolani_yuklaymi)) },
                         text = { Text("Salom, olgan havolangizni yuklaymi?\n\n${ClipLink.host(u)}") },
                         confirmButton = {
                             TextButton(onClick = {
                                 DownloadManager.quickDownload(u)
                                 Toast.makeText(this@ClipboardDownloadActivity, "Yuklash boshlandi", Toast.LENGTH_SHORT).show()
                                 finish()
-                            }) { Text("Ha, yuklashni boshla") }
+                            }) { Text(stringResource(R.string.clipboard_download_activity_ha_yuklashni_boshla)) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { finish() }) { Text("Yo'q, hozir emas") }
+                            TextButton(onClick = { finish() }) { Text(stringResource(R.string.clipboard_download_activity_yoq_hozir_emas)) }
                         },
                     )
                 }

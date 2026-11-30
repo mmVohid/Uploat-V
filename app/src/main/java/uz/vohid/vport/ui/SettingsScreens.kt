@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -240,7 +242,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             value = query,
             onValueChange = { query = it },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Sozlamalardan qidirish") },
+            placeholder = { Text(stringResource(R.string.settings_screens_sozlamalardan_qidirish)) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
@@ -254,7 +256,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         if (query.isNotBlank()) {
             if (results.isEmpty()) {
                 Text(
-                    text = "Hech narsa topilmadi",
+                    text = stringResource(R.string.common_hech_narsa_topilmadi),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp),
@@ -352,16 +354,16 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             onClick = { confirmAll = true },
             enabled = settings.changedPages().isNotEmpty(),
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Hamma sozlamalarni standartga qaytarish") }
+        ) { Text(stringResource(R.string.settings_screens_hamma_sozlamalarni_standartga_qaytar)) }
         if (confirmAll) {
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { confirmAll = false },
-                title = { Text("Hammasi standartga qaytarilsinmi?") },
-                text = { Text("Yuklash, pleer, tashqi ko'rinish va yuklovchi sozlamalari boshlang'ich holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.") },
+                title = { Text(stringResource(R.string.settings_screens_hammasi_standartga_qaytarilsinmi)) },
+                text = { Text(stringResource(R.string.settings_screens_yuklash_pleer_tashqi_korinish_va_yuk)) },
                 confirmButton = {
-                    TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text("Qaytarish") }
+                    TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text(stringResource(R.string.common_qaytarish)) }
                 },
-                dismissButton = { TextButton(onClick = { confirmAll = false }) { Text("Bekor qilish") } },
+                dismissButton = { TextButton(onClick = { confirmAll = false }) { Text(stringResource(R.string.common_bekor_qilish)) } },
             )
         }
         }

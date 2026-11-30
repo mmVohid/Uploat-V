@@ -1,4 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">V-Port</string>
+
+    <!-- common -->
+    <string name="common_bekor_qilish">Bekor qilish</string>
+    <string name="common_hech_narsa_topilmadi">Hech narsa topilmadi</string>
+    <string name="common_nusxalash">Nusxalash</string>
+    <string name="common_ochirish">O\'chirish</string>
+    <string name="common_ochish">Ochish</string>
+    <string name="common_qayta_urinish">Qayta urinish</string>
+    <string name="common_qaytarish">Qaytarish</string>
+    <string name="common_saqlash">Saqlash</string>
+    <string name="common_tozalash">Tozalash</string>
+    <string name="common_v_port">V-Port</string>
+    <string name="common_yopish">Yopish</string>
+
+    <!-- app_lock -->
+    <string name="app_lock_ochish_uchun_barmoq_izi_yoki_ekran_q">Ochish uchun barmoq izi yoki ekran qulfini tasdiqlang</string>
+    <string name="app_lock_yuklashlar_qulflangan">Yuklashlar qulflangan</string>
+
+    <!-- battery_card -->
+    <string name="battery_card_batareya_cheklovini_ochiring">Batareya cheklovini o\'chiring</string>
+    <string name="battery_card_ekran_ochiq_paytda_yuklash_uzilib_qo">Ekran o\'chiq paytda yuklash uzilib qolmasligi uchun</string>
+    <string name="battery_card_ruxsat">Ruxsat</string>
+
+    <!-- clipboard_download_activity -->
+    <string name="clipboard_download_activity_ha_yuklashni_boshla">Ha, yuklashni boshla</string>
+    <string name="clipboard_download_activity_havolani_yuklaymi">Havolani yuklaymi?</string>
+    <string name="clipboard_download_activity_yoq_hozir_emas">Yo\'q, hozir emas</string>
+
+    <!-- components -->
+    <string name="components_birinchi">Birinchi</string>
+    <string name="components_boshqa_ilovada_ochish">Boshqa ilovada ochish</string>
+    <string name="components_davom_ettirish">Davom ettirish</string>
+    <string name="components_faylni_ochirasizmi">Faylni o\'chirasizmi?</string>
+    <string name="components_pauza">Pauza</string>
+    <string name="components_royxatdan_olib_tashlash">Ro\'yxatdan olib tashlash</string>
+    <string name="components_telefondan_ham_ochirish">Telefondan ham o\'chirish</string>
+
+    <!-- diagnostics_screen -->
+    <string name="diagnostics_screen_telegramda_yuborish">Telegramda yuborish</string>
+    <string name="diagnostics_screen_xato_jurnali">Xato jurnali</string>
+
+    <!-- downloads_screen -->
+    <string name="downloads_screen_nom_yoki_muallif_boyicha_qidirish">Nom yoki muallif bo\'yicha qidirish</string>
+    <string name="downloads_screen_telefondagi_fayllar_ham_ochirilsin">Telefondagi fayllar ham o\'chirilsin</string>
+
+    <!-- engine_log_screen -->
+    <string name="engine_log_screen_hozircha_log_yoq_yuklashni_boshlang">Hozircha log yo\'q. Yuklashni boshlang: yt-dlp qatorlari shu yerda ko\'rinadi.</string>
+    <string name="engine_log_screen_jonli_log">Jonli log</string>
+
+    <!-- home_screen -->
+    <string name="home_screen_avval_yuklangan_videolar_qayta_tushm">Avval yuklangan videolar qayta tushmaydi, faqat yangilari</string>
+    <string name="home_screen_boshlanish">Boshlanish</string>
+    <string name="home_screen_boshlanish_va_tugash_vaqtini_ozingiz">Boshlanish va tugash vaqtini o\'zingiz belgilang</string>
+    <string name="home_screen_bu_video_avval_yuklangan">Bu video avval yuklangan</string>
+    <string name="home_screen_butun_playlistni_yuklash">Butun playlistni yuklash</string>
+    <string name="home_screen_faol_yuklashlar">Faol yuklashlar</string>
+    <string name="home_screen_faqat_bir_qismini_yuklash">Faqat bir qismini yuklash</string>
+    <string name="home_screen_faqat_ovoz_mp3_eng_yaxshi_sifat">Faqat ovoz (MP3) · eng yaxshi sifat</string>
+    <string name="home_screen_hammasi">Hammasi</string>
+    <string name="home_screen_havola_playlist_ichidagi_videoga_teg">Havola playlist ichidagi videoga tegishli</string>
+    <string name="home_screen_havola_qoshing">Havola qo\'shing</string>
+    <string name="home_screen_havolani_joylash">Havolani joylash</string>
+    <string name="home_screen_havolani_nusxalang_va_pastdagi_tugma">Havolani nusxalang va pastdagi tugmani bosing yoki boshqa ilovadan «Ulashish» orqali yuboring</string>
+    <string name="home_screen_hech_biri">Hech biri</string>
+    <string name="home_screen_https">https://…</string>
+    <string name="home_screen_qayta">Qayta</string>
+    <string name="home_screen_shu_havola_ilgari_yuklab_olingan_yan">Shu havola ilgari yuklab olingan. Yana yuklaysizmi?</string>
+    <string name="home_screen_tugash">Tugash</string>
+    <string name="home_screen_video_havolasi">Video havolasi</string>
+    <string name="home_screen_video_sifati">Video sifati</string>
+    <string name="home_screen_videolarni_tanlang">Videolarni tanlang</string>
+    <string name="home_screen_videolarni_tanlash">Videolarni tanlash</string>
+    <string name="home_screen_yana_yuklash">Yana yuklash</string>
+    <string name="home_screen_yangi_versiya_bor">Yangi versiya bor</string>
+    <string name="home_screen_yuklab_olish">Yuklab olish</string>
+    <string name="home_screen_yuklanganlarini_otkazib_yuborish">Yuklanganlarini o\'tkazib yuborish</string>
+    <string name="home_screen_yuklovchi_xatosi">Yuklovchi xatosi</string>
+
+    <!-- main_activity -->
+    <string name="main_activity_boshlashdan_oldin">Boshlashdan oldin</string>
+    <string name="main_activity_hozir_emas">Hozir emas</string>
+    <string name="main_activity_ruxsat_berish">Ruxsat berish</string>
+
+    <!-- music_player_screen -->
+    <string name="music_player_screen_musiqa">Musiqa</string>
+    <string name="music_player_screen_taymerni_ochirish">Taymerni o\'chirish</string>
+
+    <!-- settings_about -->
+    <string name="settings_about_agar_soralsa_nomalum_manbalardan_orn">Agar so\'ralsa, «Noma\'lum manbalardan o\'rnatish» ruxsatini bering va ortga qaytib, yana «O\'rnatish» ni bosing</string>
+    <string name="settings_about_nima_yangi_github">Nima yangi (GitHub)</string>
+    <string name="settings_about_ornatish">O\'rnatish</string>
+    <string name="settings_about_sahifada_ochish">Sahifada ochish</string>
+    <string name="settings_about_versiya_haqida">Versiya haqida</string>
+    <string name="settings_about_video_va_musiqa_yuklovchi">Video va musiqa yuklovchi</string>
+    <string name="settings_about_yangi_versiya_mavjud">Yangi versiya mavjud</string>
+    <string name="settings_about_yuklab_olish_va_ornatish">Yuklab olish va o\'rnatish</string>
+
+    <!-- settings_components -->
+    <string name="settings_components_shu_sahifadagi_sozlamalar_boshlangic">Shu sahifadagi sozlamalar boshlang\'ich holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.</string>
+    <string name="settings_components_standartga_qaytarilsinmi">Standartga qaytarilsinmi?</string>
+
+    <!-- settings_download -->
+    <string name="settings_download_bir_vaqtda_yuklashlar">Bir vaqtda yuklashlar</string>
+    <string name="settings_download_har_bir_yuklash_uchun_alohida">Har bir yuklash uchun alohida</string>
+    <string name="settings_download_mp3_sifati">MP3 sifati</string>
+    <string name="settings_download_playlistlar_keyingi_yuklashda_hamma">Playlistlar keyingi yuklashda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar o\'chmaydi.</string>
+    <string name="settings_download_qolganlari_navbatda_kutadi">Qolganlari navbatda kutadi</string>
+    <string name="settings_download_royxat_tozalansinmi">Ro\'yxat tozalansinmi?</string>
+    <string name="settings_download_shablon">Shablon</string>
+    <string name="settings_download_standart_video_sifati">Standart video sifati</string>
+    <string name="settings_download_tezlashtirish">Tezlashtirish</string>
+    <string name="settings_download_tezlik_chegarasi">Tezlik chegarasi</string>
+    <string name="settings_download_uploader_title">{uploader} - {title}</string>
+    <string name="settings_download_video_bir_necha_bolakda_bir_vaqtda_t">Video bir necha bo\'lakda bir vaqtda tushadi: ko\'p bo\'lsa tezroq</string>
+
+    <!-- settings_engine -->
+    <string name="settings_engine_oldingi_versiyaga_qaytish">Oldingi versiyaga qaytish</string>
+    <string name="settings_engine_sleep_requests_1_geo_bypass">--sleep-requests 1 --geo-bypass</string>
+    <string name="settings_engine_yangilanmoqda">Yangilanmoqda…</string>
+    <string name="settings_engine_yangilash">Yangilash</string>
+    <string name="settings_engine_yt_dlp">yt-dlp</string>
+    <string name="settings_engine_yt_dlp_argumentlari">yt-dlp argumentlari</string>
+
+    <!-- settings_guide_sheet -->
+    <string name="settings_guide_sheet_har_bir_bolim_nima_uchun_ekanini_bil">Har bir bo\'lim nima uchun ekanini bilib oling. «Ochish» ni bossangiz, shu bo\'limga o\'tasiz. Xohlagan narsani yuqoridagi qidiruvdan ham topasiz.</string>
+    <string name="settings_guide_sheet_maslahat_hamma_narsa_chalkashib_kets">Maslahat: hamma narsa chalkashib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytarish» tugmasi bilan boshlang\'ich holatga qaytasiz.</string>
+    <string name="settings_guide_sheet_sozlamalar_qanday_tuzilgan">Sozlamalar qanday tuzilgan</string>
+
+    <!-- settings_player_appearance -->
+    <string name="settings_player_appearance_rang_mavzusi">Rang mavzusi</string>
+
+    <!-- settings_privacy -->
+    <string name="settings_privacy_barcha_cookielarni_tozalash">Barcha cookie\'larni tozalash</string>
+    <string name="settings_privacy_barcha_saytlardan_chiqiladi_kerak_bo">Barcha saytlardan chiqiladi. Kerak bo\'lsa, qayta kirasiz.</string>
+    <string name="settings_privacy_boshqa_sayt_manzili">Boshqa sayt manzili</string>
+    <string name="settings_privacy_cookielarni_tozalash">Cookie\'larni tozalash</string>
+    <string name="settings_privacy_example_com">example.com</string>
+    <string name="settings_privacy_hali_kirilmagan_korinadi_avval_saytg">Hali kirilmagan ko\'rinadi. Avval saytga kiring, so\'ng \"Tayyor\" ni bosing.</string>
+    <string name="settings_privacy_tayyor">Tayyor</string>
+    <string name="settings_privacy_yuklashlar_tarixini_saqlash">Yuklashlar tarixini saqlash</string>
+
+    <!-- settings_screens -->
+    <string name="settings_screens_hamma_sozlamalarni_standartga_qaytar">Hamma sozlamalarni standartga qaytarish</string>
+    <string name="settings_screens_hammasi_standartga_qaytarilsinmi">Hammasi standartga qaytarilsinmi?</string>
+    <string name="settings_screens_sozlamalardan_qidirish">Sozlamalardan qidirish</string>
+    <string name="settings_screens_yuklash_pleer_tashqi_korinish_va_yuk">Yuklash, pleer, tashqi ko\'rinish va yuklovchi sozlamalari boshlang\'ich holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.</string>
+
+    <!-- whats_new -->
+    <string name="whats_new_ilovada_nimalar_ozgardi">Ilovada nimalar o\'zgardi</string>
+    <string name="whats_new_tushunarli">Tushunarli</string>
+    <string name="whats_new_yangi">Yangi</string>
+    <string name="whats_new_yangiliklar">Yangiliklar</string>
 </resources>

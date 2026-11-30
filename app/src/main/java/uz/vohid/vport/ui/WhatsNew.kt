@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -386,9 +388,9 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
                     }
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Yangiliklar", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.whats_new_yangiliklar), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
                         Text(
-                            "Ilovada nimalar o'zgardi",
+                            stringResource(R.string.whats_new_ilovada_nimalar_ozgardi),
                             style = MaterialTheme.typography.bodyMedium,
                             color = scheme.onSurfaceVariant,
                         )
@@ -430,7 +432,7 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
                     .padding(horizontal = 20.dp, vertical = 12.dp)
                     .height(52.dp),
             ) {
-                Text("Tushunarli", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.whats_new_tushunarli), style = MaterialTheme.typography.titleMedium)
             }
         }
       }
@@ -457,7 +459,7 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier 
             if (isLatest) {
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    "Yangi",
+                    stringResource(R.string.whats_new_yangi),
                     style = MaterialTheme.typography.labelMedium,
                     color = scheme.onPrimaryContainer,
                     modifier = Modifier

@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -185,7 +187,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.HighQuality)
                     Spacer(Modifier.width(16.dp))
-                    Text("Standart video sifati", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.settings_download_standart_video_sifati), style = MaterialTheme.typography.bodyLarge)
                 }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -275,9 +277,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Layers)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Bir vaqtda yuklashlar", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.settings_download_bir_vaqtda_yuklashlar), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Qolganlari navbatda kutadi",
+                            stringResource(R.string.settings_download_qolganlari_navbatda_kutadi),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -301,9 +303,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Speed)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Tezlik chegarasi", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.settings_download_tezlik_chegarasi), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Har bir yuklash uchun alohida",
+                            stringResource(R.string.settings_download_har_bir_yuklash_uchun_alohida),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -328,9 +330,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Bolt)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Tezlashtirish", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.settings_download_tezlashtirish), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Video bir necha bo'lakda bir vaqtda tushadi: ko'p bo'lsa tezroq",
+                            stringResource(R.string.settings_download_video_bir_necha_bolakda_bir_vaqtda_t),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -398,16 +400,16 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             if (confirmClear) {
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirmClear = false },
-                    title = { Text("Ro'yxat tozalansinmi?") },
-                    text = { Text("Playlistlar keyingi yuklashda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar o'chmaydi.") },
+                    title = { Text(stringResource(R.string.settings_download_royxat_tozalansinmi)) },
+                    text = { Text(stringResource(R.string.settings_download_playlistlar_keyingi_yuklashda_hamma)) },
                     confirmButton = {
                         TextButton(onClick = {
                             uz.vohid.vport.download.PlaylistArchive.clear(appContext)
                             archived = 0
                             confirmClear = false
-                        }) { Text("Tozalash") }
+                        }) { Text(stringResource(R.string.common_tozalash)) }
                     },
-                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Bekor qilish") } },
+                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.common_bekor_qilish)) } },
                 )
             }
         }
@@ -624,7 +626,7 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.MusicNote)
                     Spacer(Modifier.width(16.dp))
-                    Text("MP3 sifati", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.settings_download_mp3_sifati), style = MaterialTheme.typography.bodyLarge)
                 }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -694,8 +696,8 @@ internal fun CustomNameEditor(saved: String, onSave: (String) -> Unit) {
             onValueChange = { text = it.take(max) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            label = { Text("Shablon") },
-            placeholder = { Text("{uploader} - {title}") },
+            label = { Text(stringResource(R.string.settings_download_shablon)) },
+            placeholder = { Text(stringResource(R.string.settings_download_uploader_title)) },
             isError = check is uz.vohid.vport.download.FileNameBuilder.Check.Bad,
             supportingText = {
                 Text(
@@ -721,6 +723,6 @@ internal fun CustomNameEditor(saved: String, onSave: (String) -> Unit) {
             onClick = { onSave(text) },
             enabled = check is uz.vohid.vport.download.FileNameBuilder.Check.Ok && text.trim() != saved,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) { Text("Saqlash") }
+        ) { Text(stringResource(R.string.common_saqlash)) }
     }
 }

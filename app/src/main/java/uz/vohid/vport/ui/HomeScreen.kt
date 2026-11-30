@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
@@ -150,10 +152,10 @@ fun HomeScreen(
     if (ui.duplicate) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = vm::dismissDuplicate,
-            title = { Text("Bu video avval yuklangan") },
-            text = { Text("Shu havola ilgari yuklab olingan. Yana yuklaysizmi?") },
-            confirmButton = { TextButton(onClick = { vm.download(force = true) }) { Text("Yana yuklash") } },
-            dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text("Bekor qilish") } },
+            title = { Text(stringResource(R.string.home_screen_bu_video_avval_yuklangan)) },
+            text = { Text(stringResource(R.string.home_screen_shu_havola_ilgari_yuklab_olingan_yan)) },
+            confirmButton = { TextButton(onClick = { vm.download(force = true) }) { Text(stringResource(R.string.home_screen_yana_yuklash)) } },
+            dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text(stringResource(R.string.common_bekor_qilish)) } },
         )
     }
     // Faqat faol yuklashlar id ro'yxati kuzatiladi: progress o'zgarganda butun sahifa emas, faqat o'sha qator qayta chiziladi
@@ -272,8 +274,8 @@ fun HomeScreen(
                         focusedBorderColor = Color.Transparent,
                         unfocusedBorderColor = Color.Transparent,
                     ),
-                    label = { Text("Video havolasi") },
-                    placeholder = { Text("https://…") },
+                    label = { Text(stringResource(R.string.home_screen_video_havolasi)) },
+                    placeholder = { Text(stringResource(R.string.home_screen_https)) },
                     leadingIcon = { PlatformBadge(ui.url) },
                     trailingIcon = if (ui.url.isNotEmpty()) {
                         {
@@ -342,7 +344,7 @@ fun HomeScreen(
             if (activeIds.isNotEmpty()) {
                 item(key = "active-header") {
                     Text(
-                        text = "Faol yuklashlar",
+                        text = stringResource(R.string.home_screen_faol_yuklashlar),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 4.dp, top = 12.dp),
                     )
@@ -495,12 +497,12 @@ private fun ErrorCard(message: String, detail: String?, url: String, onRetry: ()
                 if (action != ErrorAction.NONE) {
                     TextButton(onClick = { onAction(action) }) { Text(action.label) }
                 }
-                TextButton(onClick = onRetry) { Text("Qayta") }
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.home_screen_qayta)) }
                 if (!detail.isNullOrBlank()) {
                     TextButton(onClick = {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString("$url\n$detail"))
                         Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
-                    }) { Text("Nusxalash") }
+                    }) { Text(stringResource(R.string.common_nusxalash)) }
                 }
             }
         }
@@ -586,13 +588,13 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
             }
             if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) {
                 Text(
-                    text = "Faqat ovoz (MP3) · eng yaxshi sifat",
+                    text = stringResource(R.string.home_screen_faqat_ovoz_mp3_eng_yaxshi_sifat),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
                 Text(
-                    text = "Video sifati",
+                    text = stringResource(R.string.home_screen_video_sifati),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -619,9 +621,9 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Faqat bir qismini yuklash", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.home_screen_faqat_bir_qismini_yuklash), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Boshlanish va tugash vaqtini o'zingiz belgilang",
+                            stringResource(R.string.home_screen_boshlanish_va_tugash_vaqtini_ozingiz),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -633,7 +635,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                         OutlinedTextField(
                             value = ui.sectionStart,
                             onValueChange = vm::setSectionStart,
-                            label = { Text("Boshlanish") },
+                            label = { Text(stringResource(R.string.home_screen_boshlanish)) },
                             placeholder = { Text("0:00") },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
@@ -641,7 +643,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                         OutlinedTextField(
                             value = ui.sectionEnd,
                             onValueChange = vm::setSectionEnd,
-                            label = { Text("Tugash") },
+                            label = { Text(stringResource(R.string.home_screen_tugash)) },
                             placeholder = { Text(TimeRange.format(info.durationSec ?: 0L)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
@@ -666,7 +668,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Videolarni tanlash", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.home_screen_videolarni_tanlash), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             text = if (picked == null) "Hammasi (${info.entryCount})" else "${picked.size} / ${info.entryCount} tanlangan",
                             style = MaterialTheme.typography.bodySmall,
@@ -683,9 +685,9 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Yuklanganlarini o'tkazib yuborish", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.home_screen_yuklanganlarini_otkazib_yuborish), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Avval yuklangan videolar qayta tushmaydi, faqat yangilari",
+                            stringResource(R.string.home_screen_avval_yuklangan_videolar_qayta_tushm),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -700,9 +702,9 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Butun playlistni yuklash", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.home_screen_butun_playlistni_yuklash), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Havola playlist ichidagi videoga tegishli",
+                            stringResource(R.string.home_screen_havola_playlist_ichidagi_videoga_teg),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -727,7 +729,7 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "V-Port",
+            text = stringResource(R.string.common_v_port),
             style = MaterialTheme.typography.headlineLarge.copy(
                 color = scheme.onSurface,
                 fontWeight = FontWeight.ExtraBold,
@@ -745,7 +747,7 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
                 ) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(scheme.error))
                     Spacer(Modifier.width(8.dp))
-                    Text("Yuklovchi xatosi", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.home_screen_yuklovchi_xatosi), style = MaterialTheme.typography.labelLarge)
                 }
                 Spacer(Modifier.width(10.dp))
             }
@@ -805,7 +807,7 @@ private fun FloatingBar(
                 ) {
                     Icon(Icons.Rounded.ContentPaste, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Havolani joylash", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    Text(stringResource(R.string.home_screen_havolani_joylash), style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 }
             } else {
                 Button(
@@ -894,10 +896,10 @@ private fun UpdateBanner(version: String, onDownload: () -> Unit, onDismiss: () 
             Icon(Icons.Rounded.SystemUpdate, contentDescription = null)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("Yangi versiya bor", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.home_screen_yangi_versiya_bor), style = MaterialTheme.typography.titleSmall)
                 Text("v$version", style = MaterialTheme.typography.bodySmall)
             }
-            TextButton(onClick = onDownload) { Text("Yuklab olish") }
+            TextButton(onClick = onDownload) { Text(stringResource(R.string.home_screen_yuklab_olish)) }
             IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = "Yopish") }
         }
     }
@@ -928,12 +930,12 @@ private fun BulkHeader(bulk: BulkUi, onCancel: () -> Unit, onAll: () -> Unit, on
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                TextButton(onClick = onCancel) { Text("Bekor qilish") }
+                TextButton(onClick = onCancel) { Text(stringResource(R.string.common_bekor_qilish)) }
             }
             if (bulk.selectable) {
                 Row {
-                    TextButton(onClick = onAll) { Text("Hammasi") }
-                    TextButton(onClick = onNone) { Text("Hech biri") }
+                    TextButton(onClick = onAll) { Text(stringResource(R.string.home_screen_hammasi)) }
+                    TextButton(onClick = onNone) { Text(stringResource(R.string.home_screen_hech_biri)) }
                 }
             }
         }
@@ -989,7 +991,7 @@ private fun PlaylistPickerSheet(
                 modifier = Modifier.padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Videolarni tanlang", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.home_screen_videolarni_tanlang), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 Text(
                     "${selected.size} / ${entries.size}",
                     style = MaterialTheme.typography.labelLarge,
@@ -997,8 +999,8 @@ private fun PlaylistPickerSheet(
                 )
             }
             Row(Modifier.padding(horizontal = 12.dp)) {
-                TextButton(onClick = { selected = entries.map { it.index }.toSet() }) { Text("Hammasi") }
-                TextButton(onClick = { selected = emptySet() }) { Text("Hech biri") }
+                TextButton(onClick = { selected = entries.map { it.index }.toSet() }) { Text(stringResource(R.string.home_screen_hammasi)) }
+                TextButton(onClick = { selected = emptySet() }) { Text(stringResource(R.string.home_screen_hech_biri)) }
             }
             LazyColumn(Modifier.weight(1f, fill = false)) {
                 items(entries, key = { it.index }, contentType = { "entry" }) { e ->
@@ -1064,9 +1066,9 @@ private fun EmptyState() {
             filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
         )
         Spacer(Modifier.height(4.dp))
-        Text("Havola qo'shing", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.home_screen_havola_qoshing), style = MaterialTheme.typography.titleMedium)
         Text(
-            text = "Havolani nusxalang va pastdagi tugmani bosing yoki boshqa ilovadan «Ulashish» orqali yuboring",
+            text = stringResource(R.string.home_screen_havolani_nusxalang_va_pastdagi_tugma),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp),

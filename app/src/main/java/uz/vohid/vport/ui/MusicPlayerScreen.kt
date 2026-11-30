@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -158,7 +160,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga") }
-            Text("Musiqa", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp).weight(1f))
+            Text(stringResource(R.string.music_player_screen_musiqa), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp).weight(1f))
             IconButton(onClick = { showQueue = true }) { Icon(Icons.Rounded.QueueMusic, contentDescription = "Navbat") }
         }
         Column(
@@ -293,7 +295,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                         })
                     }
                     if (sleepEnd != null) {
-                        DropdownMenuItem(text = { Text("Taymerni o'chirish") }, onClick = {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.music_player_screen_taymerni_ochirish)) }, onClick = {
                             PlayerConnection.setSleepTimer(null)
                             sleepMenu = false
                         })

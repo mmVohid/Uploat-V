@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -116,7 +118,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                     Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Sozlamalar qanday tuzilgan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.settings_guide_sheet_sozlamalar_qanday_tuzilgan), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Rounded.Close, contentDescription = "Yopish")
                     }
@@ -130,7 +132,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Text(
-                        "Har bir bo'lim nima uchun ekanini bilib oling. «Ochish» ni bossangiz, shu bo'limga o'tasiz. Xohlagan narsani yuqoridagi qidiruvdan ham topasiz.",
+                        stringResource(R.string.settings_guide_sheet_har_bir_bolim_nima_uchun_ekanini_bil),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -151,7 +153,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                         }
                         Spacer(Modifier.width(12.dp))
                         Text(s.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { onOpen(s.route) }) { Text("Ochish") }
+                        TextButton(onClick = { onOpen(s.route) }) { Text(stringResource(R.string.common_ochish)) }
                     }
                     Text(s.purpose, style = MaterialTheme.typography.bodyMedium)
                     s.inside.forEach { line ->
@@ -164,7 +166,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                 }
             }
             Text(
-                "Maslahat: hamma narsa chalkashib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytarish» tugmasi bilan boshlang'ich holatga qaytasiz.",
+                stringResource(R.string.settings_guide_sheet_maslahat_hamma_narsa_chalkashib_kets),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

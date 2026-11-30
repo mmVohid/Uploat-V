@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -64,7 +66,7 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
     if (showLog) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showLog = false },
-            title = { Text("Xato jurnali") },
+            title = { Text(stringResource(R.string.diagnostics_screen_xato_jurnali)) },
             text = {
                 Column {
                     androidx.compose.material3.TextButton(onClick = {
@@ -72,20 +74,20 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
                         android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
                         showLog = false
                         openExternal(context, "https://t.me/mmvohidbot")
-                    }) { Text("Telegramda yuborish") }
+                    }) { Text(stringResource(R.string.diagnostics_screen_telegramda_yuborish)) }
                     androidx.compose.material3.TextButton(onClick = {
                         copyErrorLog(context, engine.version)
                         android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
                         showLog = false
-                    }) { Text("Nusxalash") }
+                    }) { Text(stringResource(R.string.common_nusxalash)) }
                     androidx.compose.material3.TextButton(onClick = {
                         uz.vohid.vport.download.ErrorLog.clear()
                         android.widget.Toast.makeText(context, "Jurnal tozalandi", android.widget.Toast.LENGTH_SHORT).show()
                         showLog = false
-                    }) { Text("Tozalash") }
+                    }) { Text(stringResource(R.string.common_tozalash)) }
                 }
             },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text("Yopish") } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text(stringResource(R.string.common_yopish)) } },
         )
     }
     SettingsPage(title = "Muammolarni tekshirish", onBack = onBack) {
