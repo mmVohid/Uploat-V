@@ -17,7 +17,7 @@ Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 
 ## <img src="docs/icons/rocket.svg" width="26" height="26" alt=""> Tez boshlash
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" width="33%" valign="top">
       <img src="docs/icons/download.svg" width="32" height="32" alt=""><br><br>
@@ -58,7 +58,7 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 ## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port
 
-<table>
+<table width="100%">
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/ban.svg" width="28" height="28" alt=""></td>
     <td width="190" valign="middle"><b>Reklamasiz</b></td>
