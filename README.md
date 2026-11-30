@@ -5,7 +5,7 @@
 <h1 align="center">V-Port</h1>
 
 <p align="center">
-  Android uchun yengil, ishonchli <b>video yuklovchi</b>.<br>
+  Istalgan platformangizdan Video, Audio xavfsiz ishonchli yuklovchi <b>Reklama va Obunalarsiz</b>.<br>
   Dvigatel: <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> · Kotlin · Jetpack Compose
 </p>
 
