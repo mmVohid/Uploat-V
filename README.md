@@ -1,32 +1,21 @@
 <div align="center">
 
-<br>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
-  <img src="docs/hero-light.png" width="380" alt="V-Port">
+  <img src="docs/hero-light.png" width="320" alt="V-Port">
 </picture>
-
-<br><br>
 
 ### Istalgan saytdan video va audio yuklang
 
-Bepul · Reklamasiz · Hisobsiz
+Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 
-<br>
-
-<a href="../../releases/latest/download/V-Port.apk"><img alt="APK yuklab olish" src="https://img.shields.io/badge/APK_yuklab_olish-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
-<a href="https://t.me/Vohidbrend"><img alt="Telegram kanal" src="https://img.shields.io/badge/Telegram_kanal-229ED9?style=for-the-badge&logo=telegram&logoColor=white"></a>
-<a href="../../issues/new/choose"><img alt="Xato yoki g'oya yuborish" src="https://img.shields.io/badge/Xato_yuborish-3B3F47?style=for-the-badge&logo=github&logoColor=white"></a>
-
-<br><br>
-
+<a href="../../releases/latest/download/V-Port.apk"><img alt="APK yuklab olish" src="https://img.shields.io/badge/APK_yuklab_olish-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+<a href="https://t.me/Vohidbrend"><img alt="Telegram kanal" src="https://img.shields.io/badge/Telegram_kanal-229ED9?style=flat-square&logo=telegram&logoColor=white"></a>
+<a href="../../issues/new/choose"><img alt="Xato yoki g'oya yuborish" src="https://img.shields.io/badge/Xato_yuborish-3B3F47?style=flat-square&logo=github&logoColor=white"></a>
 <a href="../../releases/latest"><img alt="Versiya" src="https://img.shields.io/github/v/release/mmVohid/V-Port?style=flat-square&label=versiya&color=3B82F6"></a>
 <a href="LICENSE"><img alt="Litsenziya" src="https://img.shields.io/github/license/mmVohid/V-Port?style=flat-square&label=litsenziya&color=3B82F6"></a>
 <a href="../../actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/mmVohid/V-Port/build.yml?style=flat-square&label=build"></a>
 <a href="../../releases"><img alt="Yuklab olishlar" src="https://img.shields.io/github/downloads/mmVohid/V-Port/total?style=flat-square&label=yuklab%20olishlar&color=3B82F6"></a>
-
-<sub>Android 10+ · yt-dlp asosida · ochiq kod (GPL-3.0)</sub>
 
 </div>
 
