@@ -5,7 +5,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import androidx.compose.ui.res.stringResource
 import androidx.core.app.NotificationCompat
 import uz.vohid.vport.R
 
@@ -19,7 +18,7 @@ object QuickNotifications {
     fun createChannels(nm: NotificationManager) {
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_SHORTCUT, "Buferdan yuklash tugmasi", NotificationManager.IMPORTANCE_LOW).apply {
-                description = stringResource(R.string.quick_notifications_bildirishnoma_panelidagi_doimiy_tugm)
+                description = "Bildirishnoma panelidagi doimiy tugma"
             }
         )
     }

@@ -74,7 +74,7 @@ object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
             id = "v1.2.0",
-            title = stringResource(R.string.whats_new_versiya_1_2_0),
+            title = "Versiya 1.2.0",
             date = "29-noyabr 2026",
             items = listOf(
                 ChangeItem(
@@ -186,7 +186,7 @@ object Changelog {
         ),
         ChangeEntry(
             id = "v1.1.0",
-            title = stringResource(R.string.whats_new_versiya_1_1_0_yangi_imkoniyatlar),
+            title = "Versiya 1.1.0: yangi imkoniyatlar",
             date = "28-noyabr 2026",
             items = listOf(
                 ChangeItem(
@@ -243,7 +243,7 @@ object Changelog {
         ),
         ChangeEntry(
             id = "v1.1.0-improve",
-            title = stringResource(R.string.whats_new_versiya_1_1_0_qulaylik_va_korinish),
+            title = "Versiya 1.1.0: qulaylik va ko'rinish",
             date = null,
             items = listOf(
                 ChangeItem(
@@ -285,7 +285,7 @@ object Changelog {
         ),
         ChangeEntry(
             id = "v1.1.0-tech",
-            title = stringResource(R.string.whats_new_versiya_1_1_0_tezlik_va_ishonchlilik),
+            title = "Versiya 1.1.0: tezlik va ishonchlilik",
             date = null,
             items = listOf(
                 ChangeItem(

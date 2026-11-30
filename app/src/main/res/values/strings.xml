@@ -163,7 +163,6 @@
     <string name="whats_new_yangi">Yangi</string>
     <string name="whats_new_yangiliklar">Yangiliklar</string>
 
-    <!-- 2-bosqich: nomli argumentlar, Toast va shablonli matnlar -->
     <!-- clipboard_download_activity -->
     <string name="clipboard_download_activity_buferda_havola_yoq_avval_videoning_h">Buferda havola yo\'q. Avval videoning havolasini nusxalang</string>
     <!-- common -->
@@ -194,7 +193,6 @@
     <string name="diagnostics_screen_yuklanmasa_sifat_muqova_fayllar_qaye">Yuklanmasa, sifat, muqova, fayllar qayerda</string>
     <!-- downloads_screen -->
     <string name="downloads_screen_hammasini_tanlash">Hammasini tanlash</string>
-    <string name="downloads_screen_ochirildi">O\'chirildi</string>
     <string name="downloads_screen_qidirish">Qidirish</string>
     <string name="downloads_screen_ta_tanlandi">%1$s ta tanlandi</string>
     <string name="downloads_screen_tanlangan">Tanlangan</string>
@@ -206,7 +204,6 @@
     <string name="engine_log_screen_log_nusxalandi">Log nusxalandi</string>
     <!-- home_screen -->
     <string name="home_screen_faylni_ochadigan_ilova_topilmadi">Faylni ochadigan ilova topilmadi</string>
-    <string name="home_screen_malumot_olinmoqda">Ma\'lumot olinmoqda</string>
     <string name="home_screen_musiqa_yuklashlari">Musiqa yuklashlari</string>
     <string name="home_screen_ulashish_uchun_fayl_yoq">Ulashish uchun fayl yo\'q</string>
     <string name="home_screen_ulashish_uchun_ilova_topilmadi">Ulashish uchun ilova topilmadi</string>
@@ -225,8 +222,6 @@
     <!-- player_screen -->
     <string name="player_screen_ekran_ustida_ijro">Ekran ustida ijro</string>
     <string name="player_screen_toliq_ekran_gorizontal">To\'liq ekran (gorizontal)</string>
-    <!-- quick_notifications -->
-    <string name="quick_notifications_bildirishnoma_panelidagi_doimiy_tugm">Bildirishnoma panelidagi doimiy tugma</string>
     <!-- quick_share_activity -->
     <string name="quick_share_activity_havola_topilmadi">Havola topilmadi</string>
     <!-- settings_about -->
@@ -311,13 +306,6 @@
     <string name="settings_screens_ruxsatlar_internet_xotira_yordam">Ruxsatlar, internet, xotira, yordam</string>
     <string name="settings_screens_sozlamalar_nima_uchun_tushuntirish">Sozlamalar nima uchun? Tushuntirish</string>
     <string name="settings_screens_versiya">Versiya %1$s</string>
-    <!-- settings_view_model -->
-    <string name="settings_view_model_tozalandi">%1$s tozalandi</string>
-    <string name="settings_view_model_yuklash_davom_etayotganda_keshni_toz">Yuklash davom etayotganda keshni tozalab bo\'lmaydi</string>
     <!-- whats_new -->
-    <string name="whats_new_versiya_1_1_0_qulaylik_va_korinish">Versiya 1.1.0: qulaylik va ko\'rinish</string>
-    <string name="whats_new_versiya_1_1_0_tezlik_va_ishonchlilik">Versiya 1.1.0: tezlik va ishonchlilik</string>
-    <string name="whats_new_versiya_1_1_0_yangi_imkoniyatlar">Versiya 1.1.0: yangi imkoniyatlar</string>
-    <string name="whats_new_versiya_1_2_0">Versiya 1.2.0</string>
     <string name="whats_new_xabarlar">Xabarlar</string>
 </resources>

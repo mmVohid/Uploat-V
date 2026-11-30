@@ -411,7 +411,7 @@ private fun SkeletonInfo() {
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer { alpha = pulse }
-            .semantics { contentDescription = stringResource(R.string.home_screen_malumot_olinmoqda) },
+            .semantics { contentDescription = "Ma'lumot olinmoqda" },
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Card(

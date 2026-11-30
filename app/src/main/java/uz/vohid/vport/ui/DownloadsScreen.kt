@@ -418,8 +418,8 @@ private fun SwipeDownloadRow(
                 DownloadManager.remove(item.id)
                 scope.launch {
                     val result = snackbar.showSnackbar(
-                        message = stringResource(R.string.downloads_screen_ochirildi),
-                        actionLabel = stringResource(R.string.common_qaytarish),
+                        message = "O'chirildi",
+                        actionLabel = "Qaytarish",
                         duration = SnackbarDuration.Short
                     )
                     if (result == SnackbarResult.ActionPerformed) DownloadManager.restore(item)
