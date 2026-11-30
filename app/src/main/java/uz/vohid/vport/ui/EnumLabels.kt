@@ -2,7 +2,18 @@ package uz.vohid.vport.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.data.*
+import uz.vohid.vport.data.AccentColor
+import uz.vohid.vport.data.BulkMode
+import uz.vohid.vport.data.DoneVibration
+import uz.vohid.vport.data.EngineChannel
+import uz.vohid.vport.data.FileNameTemplate
+import uz.vohid.vport.data.MediaFormat
+import uz.vohid.vport.data.MusicQuality
+import uz.vohid.vport.data.NetworkMode
+import uz.vohid.vport.data.Quality
+import uz.vohid.vport.data.Retention
+import uz.vohid.vport.data.SpeedLimit
+import uz.vohid.vport.data.ThemeMode
 
 // Enum yorliqlari resurs ID sifatida saqlanadi (Models.kt); ekranda tanlangan tilda o'qiladi.
 
