@@ -36,7 +36,9 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 >
 > **V-Port buni oddiy qiladi.** Havolani ulashasiz, video yoki musiqa (MP3) telefoningizga tushadi. Reklama yo'q, ro'yxatdan o'tish yo'q, havolangiz hech kimga yuborilmaydi.
 >
-> **Nega bepul?** Bu ochiq kodli shaxsiy loyiha. Hamma ish telefoningizda bajariladi, muallifning serveri yo'q, shuning uchun pul sarflanmaydi. Reklama yoki ma'lumot sotib daromad olinmaydi.
+> **Nega bepul?** Muallif Vohid bu muammodan o'zi zerikkan. Boshqa ilovalarda unga kerakli imkoniyatlar yo'q edi, shuning uchun o'ziga mos, telefonda mustaqil ishlaydigan ilovani o'zi yaratdi. Reklama yoki ma'lumot sotib daromad olinmaydi.
+>
+> **Hammasi o'zingizniki.** Internet ham, telefon xotirasi ham, yuklangan fayllar ham sizniki. V-Port telefon zaryadkasining simiga o'xshaydi: tokni o'tkazib turadi, qolgan hamma narsa o'zingizniki.
 >
 > **Talab:** Android 10 yoki yangisi, arm64 telefon (deyarli hamma zamonaviy telefonlar).
 
@@ -105,7 +107,7 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 <br>
 
-Bu ochiq kodli shaxsiy loyiha. Hamma ish telefoningizda bajariladi, muallifning serveri yo'q, shuning uchun pul sarflanmaydi. Reklama yoki ma'lumot sotib daromad olinmaydi. Yuklashni ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi. Ilova yoqsa, repoga Star bosing yoki do'stlaringizga ayting.
+Muallif Vohid bu muammodan o'zi zerikkan va boshqa ilovalarda o'ziga kerakli imkoniyatlarni topmagan, shuning uchun telefonda mustaqil ishlaydigan ilovani o'zi yaratdi. Muallifning serveri yo'q, reklama yoki ma'lumot sotib daromad ham olinmaydi. Yuklashni ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi. Ilova yoqsa, repoga Star bosing yoki do'stlaringizga ayting.
 
 </details>
 
