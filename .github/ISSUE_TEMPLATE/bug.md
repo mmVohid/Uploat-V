@@ -8,7 +8,7 @@ labels: bug
 
 **Havola (agar ochiq bo'lsa)**
 
-**Xatolik matni** (Sozlamalar → Ilova haqida → Nusxalash)
+**Xatolik matni** (Sozlamalar → Muammolarni tekshirish → Xato jurnali → Nusxalash)
 
 **Qurilma va Android versiyasi**
 
