@@ -31,7 +31,7 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 </details>
 
-> **Qanday muammoni hal qiladi.** Ijtimoiy tarmoqdagi yoqqan videoni yoki musiqani telefonga saqlash odatda reklama, majburiy ro'yxatdan o'tish yoki shubhali saytlar bilan bog'liq. V-Port buni bitta ilovada hal qiladi: havolani ulashasiz, video yoki MP3 telefoningizga tushadi. Reklamasiz, hisobsiz va ma'lumotingizni hech kimga bermasdan.
+> **Qanday muammoni hal qiladi.** Ijtimoiy tarmoqdagi yoqqan videoni yoki musiqani telefonga saqlash odatda reklama, majburiy ro'yxatdan o'tish yoki shubhali saytlar bilan bog'liq. Telegram botlar ham qulay, lekin ular ko'pincha kanalga majburiy obuna, reklama, fayl hajmi cheklovi va navbat talab qiladi, havolangiz esa bot egasiga yuboriladi. V-Port bularning hammasini bitta ilovada hal qiladi: havolani ulashasiz, video yoki MP3 telefoningizga tushadi. Reklamasiz, hisobsiz va ma'lumotingizni hech kimga bermasdan.
 
 > Talablar: Android 10 va undan yuqori, arm64 qurilma (deyarli barcha zamonaviy telefonlar).
 
