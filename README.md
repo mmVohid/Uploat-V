@@ -352,11 +352,34 @@ Actions → Build APK → Run workflow, versiyani yozing (masalan `1.2.1`). Imzo
 
 ## <img src="docs/icons/file-text.svg" width="26" height="26" alt=""> Litsenziya
 
-[GPL-3.0](LICENSE). V-Port faqat shaxsiy foydalanish uchun. Videolarni yuklashda kontent egalarining huquqlari va saytlarning foydalanish qoidalariga rioya qiling: mas'uliyat foydalanuvchida.
+Kod [GPL-3.0](LICENSE) ostida ochiq: ko'rish, o'zgartirish va tarqatish mumkin.
+
+V-Port shaxsiy foydalanish uchun. Videolarni yuklaganda muallifning huquqlariga va saytning qoidalariga rioya qiling, javobgarlik foydalanuvchida.
 
 ## <img src="docs/icons/heart.svg" width="26" height="26" alt=""> Minnatdorchilik
 
-[yt-dlp](https://github.com/yt-dlp/yt-dlp), [youtubedl-android](https://github.com/JunkFood02/youtubedl-android), [Haze](https://github.com/chrisbanes/haze), [Coil](https://github.com/coil-kt/coil), [Seal](https://github.com/JunkFood02/Seal) (ilhom manbai).
+<table width="100%">
+  <tr>
+    <td width="220" valign="middle"><b><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a></b></td>
+    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Yuklashni aynan shu dastur bajaradi</td>
+  </tr>
+  <tr>
+    <td width="220" valign="middle"><b><a href="https://github.com/JunkFood02/youtubedl-android">youtubedl-android</a></b></td>
+    <td valign="middle">yt-dlp ni Android ichida ishlatish imkonini beradi</td>
+  </tr>
+  <tr>
+    <td width="220" valign="middle"><b><a href="https://github.com/JunkFood02/Seal">Seal</a></b></td>
+    <td valign="middle">Ilhom manbai</td>
+  </tr>
+  <tr>
+    <td width="220" valign="middle"><b><a href="https://github.com/chrisbanes/haze">Haze</a></b></td>
+    <td valign="middle">Xira (blur) effektlari</td>
+  </tr>
+  <tr>
+    <td width="220" valign="middle"><b><a href="https://github.com/coil-kt/coil">Coil</a></b></td>
+    <td valign="middle">Rasmlarni ko'rsatish</td>
+  </tr>
+</table>
 
 <div align="center">
 
