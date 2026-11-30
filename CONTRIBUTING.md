@@ -13,7 +13,7 @@ cd V-Port
 ./gradlew testDebugUnitTest
 ./gradlew assembleDebug
 ```
-JDK 17 va Android SDK 35 kerak. Loyiha tuzilishi: [README](README.md#qanday-tuzilgan).
+JDK 17 va Android SDK 35 kerak. Loyiha tuzilishi: [README](README.md) («Dasturchilar uchun» bo'limi).
 
 ## Pull request
 1. `main` dan yangi tarmoq oching.
