@@ -31,7 +31,7 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 </details>
 
-> **Uploat-V dan o'tayotgan bo'lsangiz.** Ilova oldin Uploat-V deb atalgan. V-Port yangi paket nomi bilan chiqqani uchun alohida ilova bo'lib o'rnatiladi va eski ilovaning sozlamalari hamda yuklashlar ro'yxati ko'chmaydi. Yangisi ishlashini ko'rgach, eskisini o'chirib tashlashingiz mumkin.
+> **Qanday muammoni hal qiladi.** Ijtimoiy tarmoqdagi yoqqan videoni yoki musiqani telefonga saqlash odatda reklama, majburiy ro'yxatdan o'tish yoki shubhali saytlar bilan bog'liq. V-Port buni bitta ilovada hal qiladi: havolani ulashasiz, video yoki MP3 telefoningizga tushadi. Reklamasiz, hisobsiz va ma'lumotingizni hech kimga bermasdan.
 
 > Talablar: Android 10 va undan yuqori, arm64 qurilma (deyarli barcha zamonaviy telefonlar).
 
