@@ -22,13 +22,17 @@ Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 
 Yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama va ro'yxatdan o'tish bor. Telegram botlarda obuna, navbat va fayl hajmi cheklovi bor, havolangizni esa bot egasi ko'radi.
 
-<b>V-Port buni oddiy qiladi.</b> Havolani ulashasiz, video yoki MP3 telefoningizga tushadi. Reklama yo'q, ro'yxatdan o'tish yo'q, havolangiz hech kimga yuborilmaydi.
+<b>V-Port buni oddiy qiladi.</b> 
+> Havolani ulashasiz, video yoki MP3 telefoningizga tushadi. Reklama yo'q, ro'yxatdan o'tish yo'q, havolangiz hech kimga yuborilmaydi.
 
-<b>Nega bepul?</b> Muallif Muhammadamin (Vohid) bu muammodan zerikib, o'ziga kerakli imkoniyatlari bor ilovani o'zi yaratdi. Reklama ham, ma'lumot sotish ham yo'q, shuning uchun pul so'ralmaydi.
+<b>Nega bepul?</b> 
+> **Muallif:** Muhammadamin (Vohid) bu muammodan zerikib, o'ziga kerakli imkoniyatlari bor ilovani o'zi yaratdi. Reklama ham, ma'lumot sotish ham yo'q, shuning uchun pul so'ralmaydi.
 
-<b>Hammasi o'zingizniki.</b> Internet ham, xotira ham, fayllar ham sizniki. V-Port telefon zaryadkasining simiga o'xshaydi: tokni o'tkazadi, qolgani o'zingizniki.
+<b>Hammasi o'zingizniki.</b> 
+> Internet ham, xotira ham, fayllar ham sizniki. V-Port telefon zaryadkasining simiga o'xshaydi: tokni o'tkazadi, qolgani o'zingizniki.
 
-<b>Talab:</b> Android 10 yoki yangisi, arm64 telefon.
+<b>Talab:</b> 
+> Android 10 yoki yangisi, arm64 telefon.
 
 </details>
 
