@@ -1,33 +1,23 @@
 package uz.vohid.vport.ui
 
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.R
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import androidx.compose.ui.res.imageResource
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
-import uz.vohid.vport.data.PlaylistEntry
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,102 +27,108 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.ContentPaste
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material.icons.rounded.ThumbUp
+import androidx.compose.material.icons.rounded.VideoLibrary
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.VideoLibrary
-import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import uz.vohid.vport.download.formatBytes
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import uz.vohid.vport.data.MediaInfo
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Tag
-import androidx.compose.material.icons.rounded.ThumbUp
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
+import uz.vohid.vport.R
 import uz.vohid.vport.VPortApp
+import uz.vohid.vport.data.MediaInfo
+import uz.vohid.vport.data.PlaylistEntry
 import uz.vohid.vport.download.DownloadItem
-import uz.vohid.vport.download.ErrorAction
-import uz.vohid.vport.download.errorAction
 import uz.vohid.vport.download.DownloadManager
+import uz.vohid.vport.download.ErrorAction
 import uz.vohid.vport.download.TimeRange
+import uz.vohid.vport.download.errorAction
+import uz.vohid.vport.download.formatBytes
 import uz.vohid.vport.download.formatDuration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -142,7 +138,7 @@ fun HomeScreen(
     snackbar: SnackbarHostState,
     onOpenDownloads: (uz.vohid.vport.data.MediaFormat) -> Unit,
     onOpenSettings: () -> Unit,
-    onErrorAction: (ErrorAction) -> Unit = {},
+    onErrorAction: (ErrorAction) -> Unit = {}
 ) {
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val ui by vm.ui.collectAsStateWithLifecycle()
@@ -157,7 +153,7 @@ fun HomeScreen(
             title = { Text(stringResource(R.string.home_screen_bu_video_avval_yuklangan)) },
             text = { Text(stringResource(R.string.home_screen_shu_havola_ilgari_yuklab_olingan_yan)) },
             confirmButton = { TextButton(onClick = { vm.download(force = true) }) { Text(stringResource(R.string.home_screen_yana_yuklash)) } },
-            dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text(stringResource(R.string.common_bekor_qilish)) } },
+            dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text(stringResource(R.string.common_bekor_qilish)) } }
         )
     }
     // Faqat faol yuklashlar id ro'yxati kuzatiladi: progress o'zgarganda butun sahifa emas, faqat o'sha qator qayta chiziladi
@@ -215,7 +211,7 @@ fun HomeScreen(
                 vm.setSelectedEntries(it)
                 showPicker = false
             },
-            onDismiss = { showPicker = false },
+            onDismiss = { showPicker = false }
         )
     }
 
@@ -227,170 +223,176 @@ fun HomeScreen(
                 engineState = engineState,
                 hasNews = hasNews,
                 onNews = { showNews = true },
-                onSettings = onOpenSettings,
+                onSettings = onOpenSettings
             )
-        },
+        }
     ) { pad ->
-      val side = adaptiveSidePadding()
-      Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .imePadding(),
-            contentPadding = PaddingValues(
-                start = side,
-                end = side,
-                top = pad.calculateTopPadding() + 20.dp,
-                bottom = 104.dp + navBottom,
-            ),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            update?.let { u ->
-                item(key = "update") {
-                    UpdateBanner(
-                        version = u.version,
-                        onDownload = { openExternalUrl(context, u.url) },
-                        onDismiss = vm::dismissUpdate,
-                        modifier = Modifier.animateItem(),
+        val side = adaptiveSidePadding()
+        Box(Modifier.fillMaxSize()) {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .imePadding(),
+                contentPadding = PaddingValues(
+                    start = side,
+                    end = side,
+                    top = pad.calculateTopPadding() + 20.dp,
+                    bottom = 104.dp + navBottom
+                ),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                update?.let { u ->
+                    item(key = "update") {
+                        UpdateBanner(
+                            version = u.version,
+                            onDownload = { openExternalUrl(context, u.url) },
+                            onDismiss = vm::dismissUpdate,
+                            modifier = Modifier.animateItem()
+                        )
+                    }
+                }
+                if (banner.phase != BannerPhase.HIDDEN) {
+                    item(key = "engine") {
+                        EngineBanner(
+                            state = banner,
+                            onUpdate = vm::updateEngineNow,
+                            onDismiss = vm::dismissBanner,
+                            modifier = Modifier.animateItem()
+                        )
+                    }
+                }
+                item(key = "url") {
+                    OutlinedTextField(
+                        value = ui.url,
+                        onValueChange = { vm.onUrlChange(it) },
+                        modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
+                        singleLine = true,
+                        shape = RoundedCornerShape(20.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Color.Transparent,
+                            unfocusedBorderColor = Color.Transparent
+                        ),
+                        label = { Text(stringResource(R.string.home_screen_video_havolasi)) },
+                        placeholder = { Text(stringResource(R.string.home_screen_https)) },
+                        leadingIcon = { PlatformBadge(ui.url) },
+                        trailingIcon = if (ui.url.isNotEmpty()) {
+                            {
+                                IconButton(onClick = { vm.onUrlChange("") }) {
+                                    Icon(Icons.Rounded.Close, contentDescription = "Tozalash")
+                                }
+                            }
+                        } else {
+                            null
+                        },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = {
+                            focus.clearFocus()
+                            vm.onUrlChange(ui.url, immediate = true)
+                        })
                     )
                 }
-            }
-            if (banner.phase != BannerPhase.HIDDEN) {
-                item(key = "engine") {
-                    EngineBanner(
-                        state = banner,
-                        onUpdate = vm::updateEngineNow,
-                        onDismiss = vm::dismissBanner,
-                        modifier = Modifier.animateItem(),
-                    )
+
+                item(key = "loading") {
+                    AnimatedVisibility(visible = ui.fetching) { SkeletonInfo() }
                 }
-            }
-            item(key = "url") {
-                OutlinedTextField(
-                    value = ui.url,
-                    onValueChange = { vm.onUrlChange(it) },
-                    modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
-                    singleLine = true,
-                    shape = RoundedCornerShape(20.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color.Transparent,
-                        unfocusedBorderColor = Color.Transparent,
-                    ),
-                    label = { Text(stringResource(R.string.home_screen_video_havolasi)) },
-                    placeholder = { Text(stringResource(R.string.home_screen_https)) },
-                    leadingIcon = { PlatformBadge(ui.url) },
-                    trailingIcon = if (ui.url.isNotEmpty()) {
-                        {
-                            IconButton(onClick = { vm.onUrlChange("") }) {
-                                Icon(Icons.Rounded.Close, contentDescription = "Tozalash")
+
+                item(key = "error") {
+                    AnimatedVisibility(visible = ui.error != null) {
+                        ErrorCard(
+                            message = ui.error.orEmpty(),
+                            detail = ui.errorDetail,
+                            url = ui.url,
+                            onRetry = vm::retryFetch,
+                            onAction = onErrorAction
+                        )
+                    }
+                }
+
+                ui.bulk?.let { bulk ->
+                    item(key = "bulk-header") {
+                        BulkHeader(
+                            bulk = bulk,
+                            onCancel = vm::cancelBulk,
+                            onAll = { vm.setAllBulk(true) },
+                            onNone = { vm.setAllBulk(false) }
+                        )
+                    }
+                    items(bulk.urls.size, key = { "bulk-$it" }, contentType = { "bulk-row" }) { i ->
+                        BulkRow(
+                            url = bulk.urls[i],
+                            checked = i in bulk.selected,
+                            selectable = bulk.selectable,
+                            onToggle = { vm.toggleBulk(i) },
+                            modifier = Modifier.animateItem()
+                        )
+                    }
+                }
+
+                item(key = "info") {
+                    AnimatedVisibility(visible = ui.info != null) {
+                        ui.info?.let { info ->
+                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                InfoCard(info)
+                                OptionsCard(ui = ui, vm = vm, onPickEntries = { showPicker = true })
                             }
                         }
-                    } else {
-                        null
+                    }
+                }
+
+                if (activeIds.isNotEmpty()) {
+                    item(key = "active-header") {
+                        Text(
+                            text = stringResource(R.string.home_screen_faol_yuklashlar),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(start = 4.dp, top = 12.dp)
+                        )
+                    }
+                    items(activeIds, key = { it }, contentType = { "download" }) { id ->
+                        ActiveDownloadRow(id = id, modifier = Modifier.animateItem())
+                    }
+                } else if (ui.info == null && !ui.fetching && ui.error == null) {
+                    item(key = "empty") { EmptyState() }
+                }
+            }
+            AnimatedVisibility(
+                visible = !imeVisible,
+                modifier = Modifier.align(Alignment.BottomCenter),
+                enter = fadeIn() + slideInVertically { it },
+                exit = fadeOut() + slideOutVertically { it }
+            ) {
+                FloatingBar(
+                    onPaste = pasteFromClipboard,
+                    onVideos = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP4) },
+                    onMusic = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP3) },
+                    videoActive = activeByType.first,
+                    musicActive = activeByType.second,
+                    downloadLabel = run {
+                        val bulk = ui.bulk
+                        val info = ui.info
+                        when {
+                            bulk != null ->
+                                if (bulk.selectable) "Tanlanganlarni yuklash (${bulk.selected.size})" else "${bulk.urls.size} ta havolani yuklash"
+                            info != null ->
+                                if (info.isPlaylist) {
+                                    "Playlistni yuklash (${ui.selectedEntries?.size ?: info.entryCount})"
+                                } else if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) {
+                                    "MP3 yuklash"
+                                } else {
+                                    "Videoni yuklash"
+                                }
+                            else -> null
+                        }
                     },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = {
+                    downloadEnabled = (ui.bulk?.selected?.isNotEmpty() ?: true) && ui.selectedEntries?.isEmpty() != true,
+                    onDownload = {
                         focus.clearFocus()
-                        vm.onUrlChange(ui.url, immediate = true)
-                    }),
+                        keyboard?.hide()
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        if (ui.bulk != null) vm.downloadBulk() else vm.download()
+                    }
                 )
             }
-
-            item(key = "loading") {
-                AnimatedVisibility(visible = ui.fetching) { SkeletonInfo() }
-            }
-
-            item(key = "error") {
-                AnimatedVisibility(visible = ui.error != null) {
-                    ErrorCard(
-                        message = ui.error.orEmpty(),
-                        detail = ui.errorDetail,
-                        url = ui.url,
-                        onRetry = vm::retryFetch,
-                        onAction = onErrorAction,
-                    )
-                }
-            }
-
-            ui.bulk?.let { bulk ->
-                item(key = "bulk-header") {
-                    BulkHeader(
-                        bulk = bulk,
-                        onCancel = vm::cancelBulk,
-                        onAll = { vm.setAllBulk(true) },
-                        onNone = { vm.setAllBulk(false) },
-                    )
-                }
-                items(bulk.urls.size, key = { "bulk-$it" }, contentType = { "bulk-row" }) { i ->
-                    BulkRow(
-                        url = bulk.urls[i],
-                        checked = i in bulk.selected,
-                        selectable = bulk.selectable,
-                        onToggle = { vm.toggleBulk(i) },
-                        modifier = Modifier.animateItem(),
-                    )
-                }
-            }
-
-            item(key = "info") {
-                AnimatedVisibility(visible = ui.info != null) {
-                    ui.info?.let { info ->
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            InfoCard(info)
-                            OptionsCard(ui = ui, vm = vm, onPickEntries = { showPicker = true })
-                        }
-                    }
-                }
-            }
-
-            if (activeIds.isNotEmpty()) {
-                item(key = "active-header") {
-                    Text(
-                        text = stringResource(R.string.home_screen_faol_yuklashlar),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(start = 4.dp, top = 12.dp),
-                    )
-                }
-                items(activeIds, key = { it }, contentType = { "download" }) { id ->
-                    ActiveDownloadRow(id = id, modifier = Modifier.animateItem())
-                }
-            } else if (ui.info == null && !ui.fetching && ui.error == null) {
-                item(key = "empty") { EmptyState() }
-            }
         }
-        AnimatedVisibility(
-            visible = !imeVisible,
-            modifier = Modifier.align(Alignment.BottomCenter),
-            enter = fadeIn() + slideInVertically { it },
-            exit = fadeOut() + slideOutVertically { it },
-        ) {
-            FloatingBar(
-                onPaste = pasteFromClipboard,
-                onVideos = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP4) },
-                onMusic = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP3) },
-                videoActive = activeByType.first,
-                musicActive = activeByType.second,
-                downloadLabel = run {
-                    val bulk = ui.bulk
-                    val info = ui.info
-                    when {
-                        bulk != null ->
-                            if (bulk.selectable) "Tanlanganlarni yuklash (${bulk.selected.size})" else "${bulk.urls.size} ta havolani yuklash"
-                        info != null ->
-                            if (info.isPlaylist) "Playlistni yuklash (${ui.selectedEntries?.size ?: info.entryCount})" else if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) "MP3 yuklash" else "Videoni yuklash"
-                        else -> null
-                    }
-                },
-                downloadEnabled = (ui.bulk?.selected?.isNotEmpty() ?: true) && ui.selectedEntries?.isEmpty() != true,
-                onDownload = {
-                    focus.clearFocus()
-                    keyboard?.hide()
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    if (ui.bulk != null) vm.downloadBulk() else vm.download()
-                },
-            )
-        }
-      }
     }
 }
 
@@ -402,7 +404,7 @@ private fun SkeletonInfo() {
         initialValue = 0.45f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-        label = "pulse",
+        label = "pulse"
     )
     val block = MaterialTheme.colorScheme.surfaceContainerHighest
     Column(
@@ -410,12 +412,12 @@ private fun SkeletonInfo() {
             .fillMaxWidth()
             .graphicsLayer { alpha = pulse }
             .semantics { contentDescription = "Ma'lumot olinmoqda" },
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Card(
             modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
             shape = RoundedCornerShape(20.dp),
-            colors = glassCardColors(),
+            colors = glassCardColors()
         ) {
             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(width = 128.dp, height = 72.dp).clip(RoundedCornerShape(12.dp)).background(block))
@@ -430,7 +432,7 @@ private fun SkeletonInfo() {
         Card(
             modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
             shape = RoundedCornerShape(20.dp),
-            colors = glassCardColors(),
+            colors = glassCardColors()
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 SkeletonLine(0.3f, 12.dp)
@@ -451,7 +453,7 @@ private fun SkeletonLine(fraction: Float, height: androidx.compose.ui.unit.Dp = 
             .fillMaxWidth(fraction)
             .height(height)
             .clip(RoundedCornerShape(6.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
     )
 }
 
@@ -469,7 +471,7 @@ private fun ActiveDownloadRow(id: String, modifier: Modifier = Modifier) {
         onRetry = { DownloadManager.retry(id) },
         onOpen = { openFile(context, current) },
         onRemove = { DownloadManager.remove(id) },
-        modifier = modifier,
+        modifier = modifier
     )
 }
 
@@ -483,14 +485,14 @@ private fun ErrorCard(message: String, detail: String?, url: String, onRetry: ()
         modifier = Modifier.fillMaxWidth().glass(
             RoundedCornerShape(20.dp),
             tint = MaterialTheme.colorScheme.errorContainer,
-            tintAlpha = 0.65f,
+            tintAlpha = 0.65f
         ),
         shape = RoundedCornerShape(20.dp),
-        colors = glassCardColors(MaterialTheme.colorScheme.onErrorContainer),
+        colors = glassCardColors(MaterialTheme.colorScheme.onErrorContainer)
     ) {
         Row(
             modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(Icons.Rounded.ErrorOutline, contentDescription = null)
             Spacer(Modifier.width(12.dp))
@@ -516,11 +518,11 @@ private fun InfoCard(info: MediaInfo) {
     Card(
         modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
-        colors = glassCardColors(),
+        colors = glassCardColors()
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Thumbnail(info.thumbnail, modifier = Modifier.size(width = 128.dp, height = 72.dp))
             Spacer(Modifier.width(14.dp))
@@ -529,7 +531,7 @@ private fun InfoCard(info: MediaInfo) {
                     text = info.title,
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = TextOverflow.Ellipsis
                 )
                 info.uploader?.let {
                     Text(
@@ -537,7 +539,7 @@ private fun InfoCard(info: MediaInfo) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
                 val meta = if (info.isPlaylist) {
@@ -549,7 +551,7 @@ private fun InfoCard(info: MediaInfo) {
                     Text(
                         text = it,
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -563,7 +565,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
     Card(
         modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
-        colors = glassCardColors(),
+        colors = glassCardColors()
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             // Tur: video (MP4) yoki faqat ovoz (MP3). Tanlov faqat shu yuklash uchun
@@ -573,14 +575,14 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                         selected = ui.format == f,
                         onClick = { vm.setFormat(f) },
                         shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, 2),
-                        icon = {},
+                        icon = {}
                     ) {
                         // Ikona va yozuv bitta qatorda: aks holda ustma-ust tushadi
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 if (f == uz.vohid.vport.data.MediaFormat.MP3) Icons.Rounded.MusicNote else Icons.Rounded.Movie,
                                 contentDescription = null,
-                                modifier = Modifier.size(18.dp),
+                                modifier = Modifier.size(18.dp)
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(label, maxLines = 1)
@@ -592,24 +594,24 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                 Text(
                     text = stringResource(R.string.home_screen_faqat_ovoz_mp3_eng_yaxshi_sifat),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else {
                 Text(
                     text = stringResource(R.string.home_screen_video_sifati),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     ui.availableQualities.forEach { q ->
                         val size = ui.info?.sizes?.get(q)
                         FilterChip(
                             selected = ui.quality == q,
                             onClick = { vm.setQuality(q) },
-                            label = { Text(if (size != null) "${q.label} · ~${formatBytes(size)}" else q.label) },
+                            label = { Text(if (size != null) "${q.label} · ~${formatBytes(size)}" else q.label) }
                         )
                     }
                 }
@@ -620,14 +622,14 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
             if (info != null && !info.isPlaylist && (info.durationSec ?: 0L) > 1L) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.home_screen_faqat_bir_qismini_yuklash), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             stringResource(R.string.home_screen_boshlanish_va_tugash_vaqtini_ozingiz),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Switch(checked = ui.sectionOn, onCheckedChange = vm::setSectionOn)
@@ -640,7 +642,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                             label = { Text(stringResource(R.string.home_screen_boshlanish)) },
                             placeholder = { Text("0:00") },
                             singleLine = true,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f)
                         )
                         OutlinedTextField(
                             value = ui.sectionEnd,
@@ -648,13 +650,13 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                             label = { Text(stringResource(R.string.home_screen_tugash)) },
                             placeholder = { Text(TimeRange.format(info.durationSec ?: 0L)) },
                             singleLine = true,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f)
                         )
                     }
                     Text(
                         "Video uzunligi ${TimeRange.format(info.durationSec ?: 0L)}. Vaqt 1:20 yoki 1:02:03 ko'rinishida yoziladi",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -667,14 +669,14 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                         .clip(RoundedCornerShape(12.dp))
                         .clickable(role = Role.Button, onClick = onPickEntries)
                         .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.home_screen_videolarni_tanlash), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             text = if (picked == null) "Hammasi (${info.entryCount})" else "${picked.size} / ${info.entryCount} tanlangan",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                     Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.outline)
@@ -684,14 +686,14 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
             if (info != null && info.isPlaylist) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.home_screen_yuklanganlarini_otkazib_yuborish), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             stringResource(R.string.home_screen_avval_yuklangan_videolar_qayta_tushm),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Switch(checked = ui.skipDownloaded, onCheckedChange = vm::setSkipDownloaded)
@@ -701,14 +703,14 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
             if (ui.hasVideoAndList) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.home_screen_butun_playlistni_yuklash), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             stringResource(R.string.home_screen_havola_playlist_ichidagi_videoga_teg),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Switch(checked = ui.wholePlaylist, onCheckedChange = vm::setWholePlaylist)
@@ -728,15 +730,15 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
             .fillMaxWidth()
             .statusBarsPadding()
             .padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = stringResource(R.string.common_v_port),
             style = MaterialTheme.typography.headlineLarge.copy(
                 color = scheme.onSurface,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.ExtraBold
             ),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f)
         )
         // Holat faqat muammo bo'lganda ko'rsatiladi
         AnimatedVisibility(visible = engineState == 2, enter = fadeIn(), exit = fadeOut()) {
@@ -745,7 +747,7 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
                     modifier = Modifier
                         .glass(RoundedCornerShape(50), tintAlpha = 0.45f)
                         .padding(horizontal = 12.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(scheme.error))
                     Spacer(Modifier.width(8.dp))
@@ -761,7 +763,7 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
             modifier = Modifier
                 .size(44.dp)
                 .glass(CircleShape, tint = scheme.primaryContainer, tintAlpha = 0.4f),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.Center
         ) {
             IconButton(onClick = onSettings, modifier = Modifier.size(44.dp)) {
                 Icon(Icons.Rounded.Settings, contentDescription = "Sozlamalar", tint = scheme.primary, modifier = Modifier.size(22.dp))
@@ -780,7 +782,7 @@ private fun FloatingBar(
     /** null bo'lsa — oddiy panel; bo'lmasa asosiy tugma "yuklash" ga aylanadi. */
     downloadLabel: String?,
     downloadEnabled: Boolean,
-    onDownload: () -> Unit,
+    onDownload: () -> Unit
 ) {
     val pasteSource = remember { MutableInteractionSource() }
     val downloadSource = remember { MutableInteractionSource() }
@@ -795,7 +797,7 @@ private fun FloatingBar(
             .glass(RoundedCornerShape(32.dp), tintAlpha = 0.88f)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Crossfade(targetState = downloadLabel, modifier = Modifier.weight(1f), label = "mainAction") { label ->
             if (label == null) {
@@ -805,7 +807,7 @@ private fun FloatingBar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp)
-                        .pressScale(pasteSource),
+                        .pressScale(pasteSource)
                 ) {
                     Icon(Icons.Rounded.ContentPaste, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
@@ -819,7 +821,7 @@ private fun FloatingBar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp)
-                        .pressScale(downloadSource),
+                        .pressScale(downloadSource)
                 ) {
                     Icon(Icons.Rounded.Download, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
@@ -833,7 +835,7 @@ private fun FloatingBar(
                 interactionSource = dlSource,
                 modifier = Modifier
                     .size(52.dp)
-                    .pressScale(dlSource),
+                    .pressScale(dlSource)
             ) {
                 BadgedBox(badge = { if (musicActive > 0) Badge { Text("$musicActive") } }) {
                     Icon(Icons.Rounded.LibraryMusic, contentDescription = "Musiqa yuklashlari")
@@ -844,7 +846,7 @@ private fun FloatingBar(
                 interactionSource = setSource,
                 modifier = Modifier
                     .size(52.dp)
-                    .pressScale(setSource),
+                    .pressScale(setSource)
             ) {
                 BadgedBox(badge = { if (videoActive > 0) Badge { Text("$videoActive") } }) {
                     Icon(Icons.Rounded.VideoLibrary, contentDescription = "Video yuklashlari")
@@ -873,7 +875,7 @@ private fun PlatformBadge(url: String) {
     } else {
         Box(
             Modifier.size(28.dp).clip(CircleShape).background(color),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.Center
         ) {
             Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
         }
@@ -886,14 +888,14 @@ private fun UpdateBanner(version: String, onDownload: () -> Unit, onDismiss: () 
         modifier = modifier.fillMaxWidth().glass(
             RoundedCornerShape(20.dp),
             tint = MaterialTheme.colorScheme.primaryContainer,
-            tintAlpha = 0.85f,
+            tintAlpha = 0.85f
         ),
         shape = RoundedCornerShape(20.dp),
-        colors = glassCardColors(MaterialTheme.colorScheme.onPrimaryContainer),
+        colors = glassCardColors(MaterialTheme.colorScheme.onPrimaryContainer)
     ) {
         Row(
             modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(Icons.Rounded.SystemUpdate, contentDescription = null)
             Spacer(Modifier.width(12.dp))
@@ -920,7 +922,7 @@ private fun BulkHeader(bulk: BulkUi, onCancel: () -> Unit, onAll: () -> Unit, on
     Card(
         modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
-        colors = glassCardColors(),
+        colors = glassCardColors()
     ) {
         Column(Modifier.padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -929,7 +931,7 @@ private fun BulkHeader(bulk: BulkUi, onCancel: () -> Unit, onAll: () -> Unit, on
                     Text(
                         text = if (bulk.selectable) "Kerakli havolalarni belgilang" else "Hammasi navbatga qo'shiladi",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 TextButton(onClick = onCancel) { Text(stringResource(R.string.common_bekor_qilish)) }
@@ -953,7 +955,7 @@ private fun BulkRow(url: String, checked: Boolean, selectable: Boolean, onToggle
             .glass(RoundedCornerShape(16.dp))
             .let { if (selectable) it.toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() }) else it }
             .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         if (selectable) {
             Checkbox(checked = checked, onCheckedChange = null)
@@ -968,7 +970,7 @@ private fun BulkRow(url: String, checked: Boolean, selectable: Boolean, onToggle
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -981,23 +983,23 @@ private fun PlaylistPickerSheet(
     entries: List<PlaylistEntry>,
     initial: Set<Int>?,
     onDone: (Set<Int>?) -> Unit,
-    onDismiss: () -> Unit,
+    onDismiss: () -> Unit
 ) {
     var selected by remember { mutableStateOf(initial ?: entries.map { it.index }.toSet()) }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ) {
         Column(Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier.padding(horizontal = 20.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(stringResource(R.string.home_screen_videolarni_tanlang), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 Text(
                     "${selected.size} / ${entries.size}",
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
             Row(Modifier.padding(horizontal = 12.dp)) {
@@ -1012,10 +1014,10 @@ private fun PlaylistPickerSheet(
                             .toggleable(
                                 value = e.index in selected,
                                 role = Role.Checkbox,
-                                onValueChange = { on -> selected = if (on) selected + e.index else selected - e.index },
+                                onValueChange = { on -> selected = if (on) selected + e.index else selected - e.index }
                             )
                             .padding(horizontal = 20.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Checkbox(checked = e.index in selected, onCheckedChange = null)
                         Spacer(Modifier.width(12.dp))
@@ -1023,7 +1025,7 @@ private fun PlaylistPickerSheet(
                             "${e.index}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.width(28.dp),
+                            modifier = Modifier.width(28.dp)
                         )
                         Column(Modifier.weight(1f)) {
                             Text(e.title, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -1031,7 +1033,7 @@ private fun PlaylistPickerSheet(
                                 Text(
                                     formatDuration(it),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -1045,7 +1047,7 @@ private fun PlaylistPickerSheet(
                     .fillMaxWidth()
                     .navigationBarsPadding()
                     .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .height(52.dp),
+                    .height(52.dp)
             ) {
                 Text("Tayyor (${selected.size})", style = MaterialTheme.typography.titleMedium)
             }
@@ -1060,14 +1062,14 @@ private fun EmptyState() {
             .fillMaxWidth()
             .padding(vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         androidx.compose.foundation.Image(
             bitmap = androidx.compose.ui.graphics.ImageBitmap.imageResource(uz.vohid.vport.R.drawable.vohid_logo),
             contentDescription = null,
             modifier = Modifier.size(132.dp),
             // Piksel uslubi tiniq qolishi uchun yumshatilmaydi
-            filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
+            filterQuality = androidx.compose.ui.graphics.FilterQuality.None
         )
         Spacer(Modifier.height(4.dp))
         Text(stringResource(R.string.home_screen_havola_qoshing), style = MaterialTheme.typography.titleMedium)
@@ -1076,7 +1078,7 @@ private fun EmptyState() {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp),
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center
         )
     }
 }

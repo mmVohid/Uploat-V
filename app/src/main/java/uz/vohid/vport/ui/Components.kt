@@ -1,79 +1,79 @@
 package uz.vohid.vport.ui
 
-import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.R
+import android.widget.Toast
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DeleteForever
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import kotlinx.coroutines.launch
-import uz.vohid.vport.download.DownloadManager
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Videocam
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import android.widget.Toast
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import kotlinx.coroutines.launch
+import uz.vohid.vport.R
 import uz.vohid.vport.download.DEFAULT_FOLDER
 import uz.vohid.vport.download.DownloadItem
+import uz.vohid.vport.download.DownloadManager
 import uz.vohid.vport.download.ErrorAction
-import uz.vohid.vport.download.errorAction
 import uz.vohid.vport.download.Status
+import uz.vohid.vport.download.errorAction
 
 /** 16:9 rasm; rasm bo'lmasa tur ikonkasi ko'rsatiladi. */
 @Composable
@@ -82,20 +82,20 @@ fun Thumbnail(url: String?, modifier: Modifier = Modifier) {
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.Center
     ) {
         if (url != null) {
             AsyncImage(
                 model = url,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
+                modifier = Modifier.matchParentSize()
             )
         } else {
             Icon(
                 imageVector = Icons.Rounded.Videocam,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -115,14 +115,14 @@ fun DownloadRow(
     /** Berilsa, "Ko'rish" ilova ichida ijro etadi; "Ochish" esa menyuga o'tadi. */
     onPlay: (() -> Unit)? = null,
     onMoveToFront: (() -> Unit)? = null,
-    dragHandle: (@Composable () -> Unit)? = null,
+    dragHandle: (@Composable () -> Unit)? = null
 ) {
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     Card(
         modifier = modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
-        colors = glassCardColors(),
+        colors = glassCardColors()
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -133,7 +133,7 @@ fun DownloadRow(
                         text = item.title,
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
+                        overflow = TextOverflow.Ellipsis
                     )
                     StatusLine(item, queuePos)
                     if (item.status == Status.QUEUED || item.status == Status.RUNNING) {
@@ -144,13 +144,13 @@ fun DownloadRow(
                                 progress = { bar },
                                 modifier = barModifier,
                                 color = MaterialTheme.colorScheme.primary,
-                                trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                             )
                         } else {
                             LinearProgressIndicator(
                                 modifier = barModifier,
                                 color = MaterialTheme.colorScheme.primary,
-                                trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                             )
                         }
                     }
@@ -162,13 +162,13 @@ fun DownloadRow(
             if (action != ErrorAction.NONE) {
                 FilledTonalButton(
                     onClick = { onErrorAction(action) },
-                    modifier = Modifier.align(Alignment.End).padding(top = 8.dp),
+                    modifier = Modifier.align(Alignment.End).padding(top = 8.dp)
                 ) { Text(action.label) }
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 when (item.status) {
                     Status.QUEUED, Status.RUNNING -> {
@@ -205,7 +205,15 @@ fun DownloadRow(
                         FilledTonalButton(onClick = onPlay ?: onOpen) {
                             Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(if (onPlay == null) "Ochish" else if (item.format == uz.vohid.vport.data.MediaFormat.MP3) "Tinglash" else "Ko'rish")
+                            Text(
+                                if (onPlay == null) {
+                                    "Ochish"
+                                } else if (item.format == uz.vohid.vport.data.MediaFormat.MP3) {
+                                    "Tinglash"
+                                } else {
+                                    "Ko'rish"
+                                }
+                            )
                         }
                         IconButton(onClick = { shareFile(context, item) }) {
                             Icon(Icons.Rounded.Share, contentDescription = "Ulashish")
@@ -222,7 +230,7 @@ fun DownloadRow(
                                         onClick = {
                                             menuOpen = false
                                             onOpen()
-                                        },
+                                        }
                                     )
                                 }
                                 DropdownMenuItem(
@@ -231,7 +239,7 @@ fun DownloadRow(
                                     onClick = {
                                         menuOpen = false
                                         onRemove()
-                                    },
+                                    }
                                 )
                                 if (!item.playlist) {
                                     DropdownMenuItem(
@@ -240,7 +248,7 @@ fun DownloadRow(
                                         onClick = {
                                             menuOpen = false
                                             confirmDelete = true
-                                        },
+                                        }
                                     )
                                 }
                             }
@@ -258,7 +266,7 @@ fun DownloadRow(
                                             Toast.makeText(
                                                 context,
                                                 if (ok) "Fayl o'chirildi" else "Faylni o'chirib bo'lmadi",
-                                                Toast.LENGTH_SHORT,
+                                                Toast.LENGTH_SHORT
                                             ).show()
                                             if (ok) onRemove()
                                         }
@@ -266,7 +274,7 @@ fun DownloadRow(
                                 },
                                 dismissButton = {
                                     TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_bekor_qilish)) }
-                                },
+                                }
                             )
                         }
                     }
@@ -313,14 +321,14 @@ private fun ProgressThumb(item: DownloadItem) {
             .aspectRatio(16f / 9f)
             .clip(RoundedCornerShape(12.dp))
             .background(scheme.surfaceContainerHighest),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.Center
     ) {
         if (item.thumbnail != null) {
             AsyncImage(
                 model = item.thumbnail,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
+                modifier = Modifier.matchParentSize()
             )
         } else {
             Icon(Icons.Rounded.Videocam, null, tint = scheme.onSurfaceVariant)
@@ -328,13 +336,13 @@ private fun ProgressThumb(item: DownloadItem) {
         when (item.status) {
             Status.QUEUED, Status.RUNNING -> Box(
                 Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.45f)),
-                contentAlignment = Alignment.Center,
+                contentAlignment = Alignment.Center
             ) {
                 if (item.status == Status.RUNNING && item.progress > 0f) {
                     Text(
                         "${(item.progress * 100).toInt()}%",
                         style = MaterialTheme.typography.labelLarge,
-                        color = Color.White,
+                        color = Color.White
                     )
                 } else {
                     CircularProgressIndicator(
@@ -342,7 +350,7 @@ private fun ProgressThumb(item: DownloadItem) {
                         strokeWidth = 2.5.dp,
                         color = Color.White,
                         trackColor = Color.White.copy(alpha = 0.25f),
-                        strokeCap = StrokeCap.Round,
+                        strokeCap = StrokeCap.Round
                     )
                 }
             }
@@ -350,13 +358,13 @@ private fun ProgressThumb(item: DownloadItem) {
                 icon = Icons.Rounded.Check,
                 container = scheme.tertiary,
                 content = scheme.onTertiary,
-                modifier = Modifier.align(Alignment.BottomEnd),
+                modifier = Modifier.align(Alignment.BottomEnd)
             )
             Status.FAILED -> StatusBadge(
                 icon = Icons.Rounded.Close,
                 container = scheme.error,
                 content = scheme.onError,
-                modifier = Modifier.align(Alignment.BottomEnd),
+                modifier = Modifier.align(Alignment.BottomEnd)
             )
             Status.CANCELED -> {}
         }
@@ -367,7 +375,7 @@ private fun ProgressThumb(item: DownloadItem) {
 private fun StatusBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, container: Color, content: Color, modifier: Modifier) {
     Box(
         modifier = modifier.padding(4.dp).size(20.dp).clip(CircleShape).background(container),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(14.dp), tint = content)
     }
@@ -392,7 +400,7 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
             val base = listOfNotNull(
                 if (item.format == uz.vohid.vport.data.MediaFormat.MP3) "MP3" else item.quality.label,
                 item.sectionLabel,
-                item.savedTo ?: DEFAULT_FOLDER,
+                item.savedTo ?: DEFAULT_FOLDER
             ).joinToString(" · ")
             (if (item.detail.isBlank()) base else "$base · ${item.detail}") to scheme.onSurfaceVariant
         }
@@ -406,12 +414,16 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         when (item.status) {
             Status.DONE -> Icon(
-                Icons.Rounded.CheckCircle, null,
-                Modifier.size(14.dp), tint = scheme.tertiary,
+                Icons.Rounded.CheckCircle,
+                null,
+                Modifier.size(14.dp),
+                tint = scheme.tertiary
             )
             Status.FAILED -> Icon(
-                Icons.Rounded.ErrorOutline, null,
-                Modifier.size(14.dp), tint = scheme.error,
+                Icons.Rounded.ErrorOutline,
+                null,
+                Modifier.size(14.dp),
+                tint = scheme.error
             )
             else -> {}
         }
@@ -421,11 +433,10 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
             style = MaterialTheme.typography.bodySmall,
             color = color,
             maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
-
 
 /** Kontent eng ko'pi bilan shu kenglikda markazda turadi (planshet, katlanuvchi va gorizontal ekranlar uchun). */
 private val MAX_CONTENT_WIDTH = 680.dp

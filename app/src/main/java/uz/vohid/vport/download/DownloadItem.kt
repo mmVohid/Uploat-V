@@ -37,7 +37,7 @@ data class DownloadItem(
     val savedTo: String? = null,
     val createdAt: Long = System.currentTimeMillis(),
     /** Inkognito rejimida yuklangan: tarixga saqlanmaydi. */
-    val incognito: Boolean = false,
+    val incognito: Boolean = false
 ) {
     val isActive get() = status == Status.QUEUED || status == Status.RUNNING
 
@@ -94,7 +94,7 @@ data class DownloadItem(
                 savedUri = s("savedUri"),
                 mime = s("mime"),
                 savedTo = s("savedTo"),
-                createdAt = o.optLong("createdAt"),
+                createdAt = o.optLong("createdAt")
             )
         }
     }

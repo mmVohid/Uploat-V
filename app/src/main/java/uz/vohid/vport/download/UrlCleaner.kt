@@ -9,7 +9,7 @@ object UrlCleaner {
     /** Barcha saytlarda ma'nosiz kuzatuv parametrlari. */
     private val TRACKING = setOf(
         "fbclid", "gclid", "dclid", "msclkid", "yclid", "igshid", "igsh",
-        "mc_cid", "mc_eid", "ref_src", "ref_url", "_ga",
+        "mc_cid", "mc_eid", "ref_src", "ref_url", "_ga"
     )
 
     /** YouTube'da faqat shu parametrlar qoladi. */
@@ -17,18 +17,19 @@ object UrlCleaner {
 
     private val YT_PATH_ID = Regex("""^/(?:shorts|embed|live|v)/([\w-]{6,})""")
 
-    internal fun hostOf(url: String): String =
-        url.substringAfter("://", url).substringBefore('/').substringBefore('?').substringBefore('#')
-            .substringAfterLast('@').substringBefore(':').lowercase()
-            .removePrefix("www.").removePrefix("m.")
+    internal fun hostOf(url: String): String = url.substringAfter("://", url).substringBefore('/').substringBefore('?').substringBefore('#')
+        .substringAfterLast('@').substringBefore(':').lowercase()
+        .removePrefix("www.").removePrefix("m.")
 
     private fun isYoutube(host: String) = host == "youtu.be" || host == "youtube.com" || host.endsWith(".youtube.com")
 
     /** Instagram, TikTok, X: video havolada (yo'lda) bo'ladi, so'rov qismi faqat kuzatuv uchun. */
-    private fun dropsAllParams(host: String) =
-        host == "instagram.com" || host.endsWith(".instagram.com") ||
-            host == "tiktok.com" || host.endsWith(".tiktok.com") ||
-            host == "x.com" || host == "twitter.com"
+    private fun dropsAllParams(host: String) = host == "instagram.com" ||
+        host.endsWith(".instagram.com") ||
+        host == "tiktok.com" ||
+        host.endsWith(".tiktok.com") ||
+        host == "x.com" ||
+        host == "twitter.com"
 
     fun clean(url: String): String {
         val u = url.trim()
@@ -52,10 +53,9 @@ object UrlCleaner {
         return base + (if (kept.isEmpty()) "" else "?" + kept.joinToString("&")) + fragment
     }
 
-    private fun queryParam(url: String, name: String): String? =
-        url.substringAfter('?', "").substringBefore('#').split('&')
-            .firstOrNull { it.substringBefore('=') == name }
-            ?.substringAfter('=', "")?.takeIf { it.isNotEmpty() }
+    private fun queryParam(url: String, name: String): String? = url.substringAfter('?', "").substringBefore('#').split('&')
+        .firstOrNull { it.substringBefore('=') == name }
+        ?.substringAfter('=', "")?.takeIf { it.isNotEmpty() }
 
     /**
      * Bir xil video/sahifa uchun bir xil kalit: youtu.be/ID va youtube.com/watch?v=ID bir xil hisoblanadi.

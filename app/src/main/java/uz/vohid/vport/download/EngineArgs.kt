@@ -41,9 +41,8 @@ object EngineArgs {
     private val BLOCKED = setOf(
         "--exec", "--exec-before-download", "-o", "--output", "-P", "--paths",
         "--config-locations", "--config-location", "--plugin-dirs", "--batch-file", "-a",
-        "--download-archive", "--cookies", "--no-playlist", "--yes-playlist",
+        "--download-archive", "--cookies", "--no-playlist", "--yes-playlist"
     )
 
-    fun blocked(args: List<String>): List<String> =
-        args.filter { it.startsWith("-") }.map { it.substringBefore('=') }.filter { it in BLOCKED }.distinct()
+    fun blocked(args: List<String>): List<String> = args.filter { it.startsWith("-") }.map { it.substringBefore('=') }.filter { it in BLOCKED }.distinct()
 }

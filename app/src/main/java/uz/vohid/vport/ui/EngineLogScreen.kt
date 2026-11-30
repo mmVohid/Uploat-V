@@ -1,7 +1,5 @@
 package uz.vohid.vport.ui
 
-import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.R
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -31,10 +29,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import uz.vohid.vport.R
 import uz.vohid.vport.download.EngineLog
 
 /** yt-dlp chiqargan qatorlarning jonli ko'rinishi (faqat o'qish). */
@@ -60,7 +60,7 @@ fun EngineLogScreen(onBack: () -> Unit) {
                 stringResource(R.string.engine_log_screen_hozircha_log_yoq_yuklashni_boshlang),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.padding(24.dp)
             )
         } else {
             SelectionContainer(Modifier.weight(1f)) {
@@ -72,7 +72,7 @@ fun EngineLogScreen(onBack: () -> Unit) {
                             fontSize = 12.sp,
                             lineHeight = 16.sp,
                             color = if (l.startsWith("ERROR")) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(vertical = 2.dp),
+                            modifier = Modifier.padding(vertical = 2.dp)
                         )
                     }
                 }

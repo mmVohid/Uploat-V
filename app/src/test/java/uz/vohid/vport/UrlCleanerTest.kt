@@ -10,7 +10,7 @@ class UrlCleanerTest {
     @Test fun youtubeKeepsOnlyVideoParams() {
         assertEquals(
             "https://www.youtube.com/watch?v=abc123DEF45&t=30",
-            UrlCleaner.clean("https://www.youtube.com/watch?v=abc123DEF45&si=XYZ&t=30&utm_source=x"),
+            UrlCleaner.clean("https://www.youtube.com/watch?v=abc123DEF45&si=XYZ&t=30&utm_source=x")
         )
     }
 
@@ -39,7 +39,7 @@ class UrlCleanerTest {
     @Test fun differentVideosGiveDifferentKeys() {
         assertNotEquals(
             UrlCleaner.key("https://www.youtube.com/watch?v=aaaaaaaaaaa"),
-            UrlCleaner.key("https://www.youtube.com/watch?v=bbbbbbbbbbb"),
+            UrlCleaner.key("https://www.youtube.com/watch?v=bbbbbbbbbbb")
         )
     }
 }

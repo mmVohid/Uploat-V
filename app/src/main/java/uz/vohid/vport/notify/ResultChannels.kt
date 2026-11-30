@@ -51,7 +51,7 @@ object ResultChannels {
                         AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .build(),
+                            .build()
                     )
                 }
             }
@@ -72,7 +72,7 @@ object ResultChannels {
                 NotificationChannel(QUIET, "Jim soatlardagi xabarlar", NotificationManager.IMPORTANCE_LOW).apply {
                     setSound(null, null)
                     enableVibration(false)
-                },
+                }
             )
         }
         return QUIET

@@ -9,8 +9,8 @@ on:
 permissions:
   contents: read
 
-# Hozircha hisobot rejimi (continue-on-error): birinchi natijalarni ko'rib, muammolarni tuzatgach,
-# `continue-on-error: true` qatorini olib tashlang, shunda lint build'ni to'xtatadigan bo'ladi.
+# ktlint majburiy: format buzilsa PR qizil bo'ladi. Lokal tuzatish: `ktlint --format "app/src/**/*.kt"`.
+# Android Lint va detekt hozircha hisobot rejimida (continue-on-error): muammolarni tuzatgach, bu qatorni olib tashlang.
 jobs:
   android-lint:
     runs-on: ubuntu-latest
@@ -32,7 +32,6 @@ jobs:
 
   ktlint:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

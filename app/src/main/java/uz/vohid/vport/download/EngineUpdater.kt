@@ -1,6 +1,12 @@
 package uz.vohid.vport.download
 
 import android.content.Context
+import com.yausername.youtubedl_android.YoutubeDL
+import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.UnknownHostException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -12,14 +18,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import uz.vohid.vport.VPortApp
-import com.yausername.youtubedl_android.YoutubeDL
 import uz.vohid.vport.data.EngineChannel
 import uz.vohid.vport.data.SettingsRepository
-import java.io.File
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
-import java.net.UnknownHostException
 
 data class UpdateResult(val message: String, val ok: Boolean, val updated: Boolean)
 
@@ -131,8 +131,11 @@ object EngineUpdater {
 
     private fun isNetworkError(e: Throwable): Boolean {
         val msg = e.message.orEmpty()
-        return "Unable to resolve host" in msg || "Network is unreachable" in msg ||
-            "timed out" in msg || "No address associated" in msg || "Connection reset" in msg
+        return "Unable to resolve host" in msg ||
+            "Network is unreachable" in msg ||
+            "timed out" in msg ||
+            "No address associated" in msg ||
+            "Connection reset" in msg
     }
 
     // ---------- To'g'ridan-to'g'ri yangilash ----------
@@ -160,7 +163,12 @@ object EngineUpdater {
                 val backupTmp = File(dir, "yt-dlp.prev.new")
                 val prevLabel = current ?: runCatching { YoutubeDL.getInstance().version(context) }.getOrNull() ?: "noma'lum"
                 val hadBackup = runCatching {
-                    if (target.exists()) { target.copyTo(backupTmp, overwrite = true); true } else false
+                    if (target.exists()) {
+                        target.copyTo(backupTmp, overwrite = true)
+                        true
+                    } else {
+                        false
+                    }
                 }.getOrDefault(false)
                 if (!tmp.renameTo(target)) {
                     tmp.copyTo(target, overwrite = true)

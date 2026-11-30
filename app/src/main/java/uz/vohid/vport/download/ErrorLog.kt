@@ -26,5 +26,8 @@ object ErrorLog {
 
     fun read(): String = synchronized(lock) { runCatching { file.readText() }.getOrDefault("") }
 
-    fun clear() = synchronized(lock) { runCatching { file.delete() }; Unit }
+    fun clear() = synchronized(lock) {
+        runCatching { file.delete() }
+        Unit
+    }
 }

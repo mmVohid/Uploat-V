@@ -1,45 +1,43 @@
 package uz.vohid.vport.ui
 
 import android.app.Application
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import uz.vohid.vport.BuildConfig
 import uz.vohid.vport.data.BulkMode
-import uz.vohid.vport.download.compressIndices
-import uz.vohid.vport.update.UpdateChecker
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.update
-import uz.vohid.vport.download.EngineUpdater
-import kotlinx.coroutines.launch
 import uz.vohid.vport.data.MediaInfo
 import uz.vohid.vport.data.Quality
 import uz.vohid.vport.data.SettingsRepository
 import uz.vohid.vport.download.DownloadItem
 import uz.vohid.vport.download.DownloadManager
-import uz.vohid.vport.download.Status
 import uz.vohid.vport.download.InfoFetcher
-import uz.vohid.vport.download.errorReport
-import uz.vohid.vport.download.friendlyError
-import androidx.compose.runtime.Immutable
+import uz.vohid.vport.download.Status
 import uz.vohid.vport.download.TimeRange
 import uz.vohid.vport.download.UrlCleaner
-import uz.vohid.vport.download.rawError
-import java.util.UUID
+import uz.vohid.vport.download.compressIndices
+import uz.vohid.vport.download.errorReport
+import uz.vohid.vport.download.friendlyError
+import uz.vohid.vport.update.UpdateChecker
 
 /** Bir nechta havola joylanganda ro'yxat holati. [selectable] bo'lsa, foydalanuvchi belgilaydi. */
 @Immutable
@@ -51,13 +49,12 @@ data class UpdateUi(val version: String, val url: String)
 private val URL_FIND = Regex("""https?://[^\s]+""")
 
 /** Matndagi barcha havolalar (takrorlarsiz, oxiridagi tinish belgilarsiz). */
-internal fun extractUrls(text: String): List<String> =
-    URL_FIND.findAll(text)
-        .map { it.value.trimEnd('.', ',', ';', '"', '\'') }
-        .filter { it.length > 10 }
-        .map { UrlCleaner.clean(it) }
-        .distinctBy { UrlCleaner.key(it) }
-        .toList()
+internal fun extractUrls(text: String): List<String> = URL_FIND.findAll(text)
+    .map { it.value.trimEnd('.', ',', ';', '"', '\'') }
+    .filter { it.length > 10 }
+    .map { UrlCleaner.clean(it) }
+    .distinctBy { UrlCleaner.key(it) }
+    .toList()
 
 @Immutable
 data class HomeUi(
@@ -80,7 +77,7 @@ data class HomeUi(
     /** Faqat bir qismini yuklash: yoqilgan bo'lsa, boshlanish va tugash vaqti matn ko'rinishida (masalan "1:20"). */
     val sectionOn: Boolean = false,
     val sectionStart: String = "",
-    val sectionEnd: String = "",
+    val sectionEnd: String = ""
 ) {
     /** Havolada ham video, ham playlist bo'lsa (watch?v=…&list=…) foydalanuvchi tanlaydi. */
     val hasVideoAndList: Boolean
@@ -108,6 +105,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private var bulkMode = BulkMode.MANUAL
 
     private val _events = Channel<String>(Channel.BUFFERED)
+
     /** Qisqa xabarlar (snackbar uchun). */
     val events = _events.receiveAsFlow()
 
@@ -116,9 +114,16 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         .map { s ->
             val v = s.latestVersion
             val u = s.latestUrl
-            if (s.updateCheck && v != null && u != null && v != s.dismissedVersion &&
+            if (s.updateCheck &&
+                v != null &&
+                u != null &&
+                v != s.dismissedVersion &&
                 UpdateChecker.isNewer(v, BuildConfig.VERSION_NAME)
-            ) UpdateUi(v, u) else null
+            ) {
+                UpdateUi(v, u)
+            } else {
+                null
+            }
         }
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -251,7 +256,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         fresh.forEach { DownloadManager.quickDownload(it, format) }
         _ui.update { it.copy(format = settingsFormat) }
         _events.trySend(
-            if (fresh.isEmpty()) "Bu havolalar allaqachon yuklanmoqda" else "${fresh.size} ta havola navbatga qo'shildi",
+            if (fresh.isEmpty()) "Bu havolalar allaqachon yuklanmoqda" else "${fresh.size} ta havola navbatga qo'shildi"
         )
     }
 
@@ -274,7 +279,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 url = text, info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null,
                 // Maydon tozalansa, tur sozlamadagi standartga qaytadi
                 format = if (text.isBlank()) settingsFormat else it.format,
-                sectionOn = false, sectionStart = "", sectionEnd = "",
+                sectionOn = false, sectionStart = "", sectionEnd = ""
             )
         }
         if (!looksLikeUrl(text.trim())) return
@@ -345,7 +350,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 playlist = info.isPlaylist,
                 playlistItems = if (partial) compressIndices(picked.orEmpty()) else null,
                 skipDownloaded = info.isPlaylist && s.skipDownloaded,
-                incognito = incognito,
+                incognito = incognito
             )
         )
         _ui.update { it.copy(url = "", info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, format = settingsFormat, sectionOn = false, sectionStart = "", sectionEnd = "") }
@@ -397,6 +402,5 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         const val UPDATE_INTERVAL_MS = 6 * 60 * 60 * 1000L
     }
 
-    private fun looksLikeUrl(text: String) =
-        (text.startsWith("http://") || text.startsWith("https://")) && !text.contains(' ') && text.length > 10
+    private fun looksLikeUrl(text: String) = (text.startsWith("http://") || text.startsWith("https://")) && !text.contains(' ') && text.length > 10
 }

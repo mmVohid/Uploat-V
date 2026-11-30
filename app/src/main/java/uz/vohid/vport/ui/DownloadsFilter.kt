@@ -6,7 +6,7 @@ import uz.vohid.vport.download.DownloadItem
 enum class SortMode(val label: String) {
     NEW("Yangilari avval"),
     OLD("Eskilari avval"),
-    NAME("Nomi bo'yicha"),
+    NAME("Nomi bo'yicha")
 }
 
 private fun norm(s: String) = s.lowercase().replace(Regex("[\\u0027\\u2019\\u02BB\\u02BC\\u2018`]"), "")

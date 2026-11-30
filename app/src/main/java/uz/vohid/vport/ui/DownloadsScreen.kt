@@ -1,39 +1,18 @@
 package uz.vohid.vport.ui
 
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.R
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.FilterList
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.SelectAll
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.runtime.remember
-import uz.vohid.vport.download.Status
-import androidx.compose.ui.zIndex
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.material.icons.rounded.DragHandle
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -42,16 +21,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material.icons.rounded.FilterList
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -68,26 +57,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import uz.vohid.vport.R
 import uz.vohid.vport.download.DownloadItem
 import uz.vohid.vport.download.DownloadManager
 import uz.vohid.vport.download.ErrorAction
+import uz.vohid.vport.download.Status
 
 /** Barcha yuklashlar: faol va tugaganlar. Tugaganlarni chapga surib o'chirish mumkin. */
 @Composable
@@ -96,7 +96,7 @@ fun DownloadsScreen(
     snackbar: SnackbarHostState,
     onErrorAction: (ErrorAction, String) -> Unit,
     onPlay: (String) -> Unit,
-    onBack: () -> Unit,
+    onBack: () -> Unit
 ) {
     val allItems by DownloadManager.items.collectAsStateWithLifecycle()
     val isMusic = format == uz.vohid.vport.data.MediaFormat.MP3
@@ -162,7 +162,7 @@ fun DownloadsScreen(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
                         .toggleable(value = deleteFiles, role = Role.Checkbox, onValueChange = { deleteFiles = it }),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     androidx.compose.material3.Checkbox(checked = deleteFiles, onCheckedChange = null)
                     Text(stringResource(R.string.downloads_screen_telefondagi_fayllar_ham_ochirilsin))
@@ -180,7 +180,7 @@ fun DownloadsScreen(
                     }
                 }) { Text(stringResource(R.string.common_ochirish)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_bekor_qilish)) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_bekor_qilish)) } }
         )
     }
     Scaffold(
@@ -191,7 +191,7 @@ fun DownloadsScreen(
                 if (selectionMode) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = { selected = emptySet() }) {
                             Icon(Icons.Rounded.Close, contentDescription = "Tanlovni bekor qilish")
@@ -200,7 +200,7 @@ fun DownloadsScreen(
                             text = "${selected.size} ta tanlandi",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.weight(1f).padding(start = 4.dp),
+                            modifier = Modifier.weight(1f).padding(start = 4.dp)
                         )
                         IconButton(onClick = { selected = ordered.filter { !it.isActive }.map { it.id }.toSet() }) {
                             Icon(Icons.Rounded.SelectAll, contentDescription = "Hammasini tanlash")
@@ -218,7 +218,7 @@ fun DownloadsScreen(
                 } else {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = onBack) {
                             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
@@ -228,7 +228,7 @@ fun DownloadsScreen(
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
-                            modifier = Modifier.weight(1f).padding(start = 4.dp),
+                            modifier = Modifier.weight(1f).padding(start = 4.dp)
                         )
                         if (items.isNotEmpty()) {
                             IconButton(onClick = {
@@ -248,7 +248,7 @@ fun DownloadsScreen(
                                             text = {
                                                 Text(
                                                     m.label,
-                                                    color = if (m == sort) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                                    color = if (m == sort) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                                                 )
                                             },
                                             trailingIcon = {
@@ -257,7 +257,7 @@ fun DownloadsScreen(
                                             onClick = {
                                                 sort = m
                                                 sortMenu = false
-                                            },
+                                            }
                                         )
                                     }
                                 }
@@ -286,27 +286,27 @@ fun DownloadsScreen(
                             }
                         },
                         singleLine = true,
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(20.dp)
                     )
                 }
             }
-        },
+        }
     ) { pad ->
         if (items.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(pad), contentAlignment = Alignment.Center) {
                 androidx.compose.foundation.layout.Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Box(
                         Modifier.size(88.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
-                        contentAlignment = Alignment.Center,
+                        contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             Icons.Rounded.CloudDownload,
                             contentDescription = null,
                             modifier = Modifier.size(44.dp),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     }
                     Text(if (isMusic) "Hozircha musiqa yo'q" else "Hozircha video yo'q", style = MaterialTheme.typography.titleMedium)
@@ -314,7 +314,7 @@ fun DownloadsScreen(
                         if (isMusic) "Yuklangan musiqalar shu yerda chiqadi" else "Yuklangan videolar shu yerda chiqadi",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
@@ -327,9 +327,9 @@ fun DownloadsScreen(
                     start = side,
                     end = side,
                     top = pad.calculateTopPadding() + 8.dp,
-                    bottom = 24.dp + navBottom + if (hasMini) 80.dp else 0.dp,
+                    bottom = 24.dp + navBottom + if (hasMini) 80.dp else 0.dp
                 ),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (ordered.isEmpty()) {
                     item(key = "empty") {
@@ -338,7 +338,7 @@ fun DownloadsScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(top = 32.dp),
+                            modifier = Modifier.fillMaxWidth().padding(top = 32.dp)
                         )
                     }
                 }
@@ -356,7 +356,7 @@ fun DownloadsScreen(
                                 onEnd = {
                                     draggedId = null
                                     dragOffset = 0f
-                                },
+                                }
                             )
                         }
                     } else {
@@ -384,7 +384,7 @@ fun DownloadsScreen(
                             }
                         } else {
                             Modifier.animateItem()
-                        },
+                        }
                     )
                 }
             }
@@ -406,7 +406,7 @@ private fun SwipeDownloadRow(
     selectionMode: Boolean,
     selected: Boolean,
     onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -420,7 +420,7 @@ private fun SwipeDownloadRow(
                     val result = snackbar.showSnackbar(
                         message = "O'chirildi",
                         actionLabel = "Qaytarish",
-                        duration = SnackbarDuration.Short,
+                        duration = SnackbarDuration.Short
                     )
                     if (result == SnackbarResult.ActionPerformed) DownloadManager.restore(item)
                 }
@@ -428,7 +428,7 @@ private fun SwipeDownloadRow(
             } else {
                 false
             }
-        },
+        }
     )
     SwipeToDismissBox(
         state = dismissState,
@@ -444,16 +444,16 @@ private fun SwipeDownloadRow(
                         .clip(RoundedCornerShape(20.dp))
                         .background(MaterialTheme.colorScheme.errorContainer)
                         .padding(end = 24.dp),
-                    contentAlignment = Alignment.CenterEnd,
+                    contentAlignment = Alignment.CenterEnd
                 ) {
                     Icon(
                         Icons.Rounded.Delete,
                         contentDescription = "O'chirish",
-                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                        tint = MaterialTheme.colorScheme.onErrorContainer
                     )
                 }
             }
-        },
+        }
     ) {
         var shown by rememberSaveable(item.id) { mutableStateOf(index > 6) }
         LaunchedEffect(item.id) {
@@ -464,7 +464,7 @@ private fun SwipeDownloadRow(
         }
         AnimatedVisibility(
             visible = shown,
-            enter = fadeIn(tween(350)) + slideInVertically(tween(350)) { it / 4 },
+            enter = fadeIn(tween(350)) + slideInVertically(tween(350)) { it / 4 }
         ) {
             Box(
                 Modifier.combinedClickable(
@@ -478,48 +478,48 @@ private fun SwipeDownloadRow(
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             onToggle()
                         }
-                    },
-                ),
+                    }
+                )
             ) {
-            DownloadRow(
-                item = item,
-                onCancel = { DownloadManager.cancel(item.id) },
-                onRetry = { DownloadManager.retry(item.id) },
-                onOpen = { openFile(context, item) },
-                onRemove = { DownloadManager.remove(item.id) },
-                onErrorAction = onErrorAction,
-                // Bitta video fayli ilova ichida ijro etiladi; playlist yoki boshqa turdagi fayllar tashqi ilovada
-                onPlay = if (!item.playlist && (item.mime?.startsWith("video") == true || item.mime?.startsWith("audio") == true)) onPlay else null,
-                queuePos = queuePos,
-                onMoveToFront = onMoveToFront,
-                dragHandle = dragHandle,
-            )
-            if (selectionMode) {
-                // Tanlash rejimida ichki tugmalar bosilmaydi: butun karta tanlash uchun
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .clip(RoundedCornerShape(20.dp))
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Checkbox) { onToggle() },
+                DownloadRow(
+                    item = item,
+                    onCancel = { DownloadManager.cancel(item.id) },
+                    onRetry = { DownloadManager.retry(item.id) },
+                    onOpen = { openFile(context, item) },
+                    onRemove = { DownloadManager.remove(item.id) },
+                    onErrorAction = onErrorAction,
+                    // Bitta video fayli ilova ichida ijro etiladi; playlist yoki boshqa turdagi fayllar tashqi ilovada
+                    onPlay = if (!item.playlist && (item.mime?.startsWith("video") == true || item.mime?.startsWith("audio") == true)) onPlay else null,
+                    queuePos = queuePos,
+                    onMoveToFront = onMoveToFront,
+                    dragHandle = dragHandle
                 )
-            }
-            if (selected) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(20.dp)),
-                )
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(10.dp)
-                        .size(24.dp)
-                        .background(MaterialTheme.colorScheme.primary, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Rounded.Check, contentDescription = "Tanlangan", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                if (selectionMode) {
+                    // Tanlash rejimida ichki tugmalar bosilmaydi: butun karta tanlash uchun
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .clip(RoundedCornerShape(20.dp))
+                            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Checkbox) { onToggle() }
+                    )
                 }
-            }
+                if (selected) {
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(20.dp))
+                    )
+                    Box(
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(10.dp)
+                            .size(24.dp)
+                            .background(MaterialTheme.colorScheme.primary, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(Icons.Rounded.Check, contentDescription = "Tanlangan", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                    }
+                }
             }
         }
     }
@@ -554,15 +554,15 @@ private fun DragHandleBox(onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: (
                         drag(amount.y)
                     },
                     onDragEnd = { end() },
-                    onDragCancel = { end() },
+                    onDragCancel = { end() }
                 )
             },
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.Center
     ) {
         Icon(
             Icons.Rounded.DragHandle,
             contentDescription = "Tartibni o'zgartirish (sudrang)",
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

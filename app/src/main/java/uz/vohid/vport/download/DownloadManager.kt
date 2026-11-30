@@ -12,32 +12,32 @@ import android.webkit.MimeTypeMap
 import androidx.core.content.ContextCompat
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
+import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import uz.vohid.vport.data.MediaFormat
-import uz.vohid.vport.data.AppSettings
-import kotlinx.coroutines.flow.first
 import uz.vohid.vport.VPortApp
-import kotlinx.coroutines.delay
+import uz.vohid.vport.data.AppSettings
+import uz.vohid.vport.data.MediaFormat
 import uz.vohid.vport.data.SettingsRepository
-import java.io.File
-import java.io.FileOutputStream
-import java.io.FileInputStream
-import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Yuklashlar navbati. Bir vaqtda nechta yuklash ishlashi sozlamalardan olinadi (1–3, standart 2).
@@ -141,7 +141,7 @@ object DownloadManager {
             File(app.getExternalFilesDir(null) ?: app.filesDir, "tmp").listFiles()?.forEach { dir ->
                 val item = live[dir.name]
                 val stale = when {
-                    item == null -> dir.lastModified() < now - day              // egasiz
+                    item == null -> dir.lastModified() < now - day // egasiz
                     item.status == Status.FAILED -> dir.lastModified() < now - 7 * day // uzoq yotgan xatolik
                     else -> false
                 }
@@ -178,7 +178,7 @@ object DownloadManager {
                 format = format ?: s.format,
                 playlist = false,
                 incognito = s.incognito,
-                detail = "Ma'lumot olinmoqda…",
+                detail = "Ma'lumot olinmoqda…"
             )
             _items.update { listOf(item) + it }
             persist()
@@ -189,8 +189,10 @@ object DownloadManager {
                 val info = infoGate.withPermit {
                     if (get(id)?.status == Status.CANCELED) return@launch
                     InfoFetcher.fetch(
-                        url, noPlaylist, processId = id,
-                        cancelled = { get(id)?.status == Status.CANCELED },
+                        url,
+                        noPlaylist,
+                        processId = id,
+                        cancelled = { get(id)?.status == Status.CANCELED }
                     )
                 }
                 if (get(id)?.status == Status.CANCELED) return@launch
@@ -200,7 +202,7 @@ object DownloadManager {
                         thumbnail = info.thumbnail,
                         uploader = info.uploader,
                         playlist = info.isPlaylist,
-                        detail = "",
+                        detail = ""
                     )
                 }
             } catch (e: CancellationException) {
@@ -248,8 +250,12 @@ object DownloadManager {
         loginRetried.remove(id)
         mutate(id) {
             it.copy(
-                status = Status.QUEUED, progress = 0f, detail = "", error = null, paused = false,
-                quality = quality ?: it.quality,
+                status = Status.QUEUED,
+                progress = 0f,
+                detail = "",
+                error = null,
+                paused = false,
+                quality = quality ?: it.quality
             )
         }
         startService()
@@ -279,7 +285,10 @@ object DownloadManager {
     /** Tugagan yuklashlarni tozalaydi; [format] berilsa, faqat shu turdagilarni (video yoki musiqa). */
     fun clearFinished(format: MediaFormat? = null) {
         fun removable(it: DownloadItem) = !it.isActive && (format == null || it.format == format)
-        _items.value.filter(::removable).forEach { netWaiting.remove(it.id); attempts.remove(it.id) }
+        _items.value.filter(::removable).forEach {
+            netWaiting.remove(it.id)
+            attempts.remove(it.id)
+        }
         _items.value.filter(::removable).forEach { item -> scope.launch { tmpDir(item.id).deleteRecursively() } }
         _items.update { list -> list.filterNot(::removable) }
         persist()
@@ -437,7 +446,7 @@ object DownloadManager {
                         mutate(id) {
                             it.copy(
                                 progress = maxOf(it.progress, overall.coerceIn(0f, 1f)),
-                                detail = parts.joinToString(" · "),
+                                detail = parts.joinToString(" · ")
                             )
                         }
                     }
@@ -461,7 +470,9 @@ object DownloadManager {
                             status = Status.DONE,
                             progress = 1f,
                             detail = "Yangi video yo'q: $skipped ta video avval yuklangan",
-                            savedUri = null, mime = null, savedTo = null,
+                            savedUri = null,
+                            mime = null,
+                            savedTo = null
                         )
                     }
                     return
@@ -476,11 +487,11 @@ object DownloadManager {
                     progress = 1f,
                     detail = listOfNotNull(
                         if (saved.size > 1) "${saved.size} ta fayl" else null,
-                        if (skipped > 0) "$skipped ta o'tkazildi" else null,
+                        if (skipped > 0) "$skipped ta o'tkazildi" else null
                     ).joinToString(" · "),
                     savedUri = saved.first().first,
                     mime = saved.first().second,
-                    savedTo = if (treeUri != null) describeTree(Uri.parse(treeUri)) else defaultFolder,
+                    savedTo = if (treeUri != null) describeTree(Uri.parse(treeUri)) else defaultFolder
                 )
             }
         } catch (e: CancellationException) {
@@ -506,62 +517,61 @@ object DownloadManager {
         }
     }
 
-    private fun buildRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
-        YoutubeDLRequest(item.url).apply {
-            // Playlistda bir xil sarlavhalar bir-birini bosib ketmasligi uchun shablonda [id] bo'lmasa, qo'shiladi
-            val base = FileNameBuilder.patternFor(s.fileNameTemplate, s.customFileName)
-            val name = if (item.playlist && "%(id)s" !in base) "$base [%(id)s]" else base
-            addOption("-o", "${dir.absolutePath}/$name.%(ext)s")
-            s.speedLimit.arg?.let { addOption("--limit-rate", it) }
-            addOption("--no-mtime")
-            addOption("--no-warnings")
-            addOption("--concurrent-fragments", s.fragmentThreads.toString())
-            addOption("--retries", "5")
-            addOption("--fragment-retries", "5")
-            addOption("--socket-timeout", "20")
-            CookieStore.fileFor(item.url)?.let { addOption("--cookies", it.absolutePath) }
-            if (item.playlist) {
-                addOption("--yes-playlist")
-                item.playlistItems?.let { addOption("--playlist-items", it) }
-                // Yodlangan videolar o'tkazib yuboriladi; inkognitoda yodlash ham, o'qish ham yo'q
-                if (item.skipDownloaded && !item.incognito) {
-                    addOption("--download-archive", PlaylistArchive.file(app).absolutePath)
-                }
-            } else {
-                addOption("--no-playlist")
+    private fun buildRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest = YoutubeDLRequest(item.url).apply {
+        // Playlistda bir xil sarlavhalar bir-birini bosib ketmasligi uchun shablonda [id] bo'lmasa, qo'shiladi
+        val base = FileNameBuilder.patternFor(s.fileNameTemplate, s.customFileName)
+        val name = if (item.playlist && "%(id)s" !in base) "$base [%(id)s]" else base
+        addOption("-o", "${dir.absolutePath}/$name.%(ext)s")
+        s.speedLimit.arg?.let { addOption("--limit-rate", it) }
+        addOption("--no-mtime")
+        addOption("--no-warnings")
+        addOption("--concurrent-fragments", s.fragmentThreads.toString())
+        addOption("--retries", "5")
+        addOption("--fragment-retries", "5")
+        addOption("--socket-timeout", "20")
+        CookieStore.fileFor(item.url)?.let { addOption("--cookies", it.absolutePath) }
+        if (item.playlist) {
+            addOption("--yes-playlist")
+            item.playlistItems?.let { addOption("--playlist-items", it) }
+            // Yodlangan videolar o'tkazib yuboriladi; inkognitoda yodlash ham, o'qish ham yo'q
+            if (item.skipDownloaded && !item.incognito) {
+                addOption("--download-archive", PlaylistArchive.file(app).absolutePath)
             }
-
-            if (item.sectionStart != null && item.sectionEnd != null) {
-                // Faqat tanlangan qism: qayta kodlanmaydi (tez); kesish joyi eng yaqin kalit kadrga tushadi
-                addOption("--download-sections", "*${item.sectionStart}-${item.sectionEnd}")
-                if (s.preciseCut && item.format != MediaFormat.MP3) addOption("--force-keyframes-at-cuts")
-            }
-            if (item.format == MediaFormat.MP3) {
-                // Faqat ovoz: eng yaxshi audio olinib, ffmpeg bilan MP3 ga o'giriladi (sifat: eng yuqori VBR)
-                addOption("-f", "ba/b")
-                addOption("-x")
-                addOption("--audio-format", "mp3")
-                addOption("--audio-quality", s.musicQuality.arg)
-                addOption("--embed-metadata")
-                if (s.musicCover) {
-                    addOption("--embed-thumbnail")
-                    addOption("--convert-thumbnails", "jpg")
-                }
-            } else {
-                val h = item.quality.height
-                val selector = if (h == null) "bv*+ba/b" else "bv*[height<=$h]+ba/b[height<=$h]/b"
-                addOption("-f", selector)
-                // Telefonlarda keng qo'llab-quvvatlanadigan h264/aac afzal ko'riladi
-                addOption("-S", "res,vcodec:h264,acodec:m4a")
-                addOption("--merge-output-format", "mp4")
-            }
-            // Foydalanuvchining qo'shimcha argumentlari oxirida: ular oldingilarni bekor qila oladi
-            if (s.extraArgs.isNotBlank()) {
-                val extra = EngineArgs.split(s.extraArgs)
-                val bad = EngineArgs.blocked(extra)
-                if (bad.isEmpty()) extra.forEach { addOption(it) }
-            }
+        } else {
+            addOption("--no-playlist")
         }
+
+        if (item.sectionStart != null && item.sectionEnd != null) {
+            // Faqat tanlangan qism: qayta kodlanmaydi (tez); kesish joyi eng yaqin kalit kadrga tushadi
+            addOption("--download-sections", "*${item.sectionStart}-${item.sectionEnd}")
+            if (s.preciseCut && item.format != MediaFormat.MP3) addOption("--force-keyframes-at-cuts")
+        }
+        if (item.format == MediaFormat.MP3) {
+            // Faqat ovoz: eng yaxshi audio olinib, ffmpeg bilan MP3 ga o'giriladi (sifat: eng yuqori VBR)
+            addOption("-f", "ba/b")
+            addOption("-x")
+            addOption("--audio-format", "mp3")
+            addOption("--audio-quality", s.musicQuality.arg)
+            addOption("--embed-metadata")
+            if (s.musicCover) {
+                addOption("--embed-thumbnail")
+                addOption("--convert-thumbnails", "jpg")
+            }
+        } else {
+            val h = item.quality.height
+            val selector = if (h == null) "bv*+ba/b" else "bv*[height<=$h]+ba/b[height<=$h]/b"
+            addOption("-f", selector)
+            // Telefonlarda keng qo'llab-quvvatlanadigan h264/aac afzal ko'riladi
+            addOption("-S", "res,vcodec:h264,acodec:m4a")
+            addOption("--merge-output-format", "mp4")
+        }
+        // Foydalanuvchining qo'shimcha argumentlari oxirida: ular oldingilarni bekor qila oladi
+        if (s.extraArgs.isNotBlank()) {
+            val extra = EngineArgs.split(s.extraArgs)
+            val bad = EngineArgs.blocked(extra)
+            if (bad.isEmpty()) extra.forEach { addOption(it) }
+        }
+    }
 
     private fun listResultFiles(dir: File): List<File> {
         val skip = setOf("part", "ytdl", "temp", "tmp", "json", "jpg", "jpeg", "png", "webp", "vtt", "srt")
@@ -570,9 +580,8 @@ object DownloadManager {
             .orEmpty()
     }
 
-    private fun mimeOf(file: File): String =
-        MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase())
-            ?: "application/octet-stream"
+    private fun mimeOf(file: File): String = MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase())
+        ?: "application/octet-stream"
 
     /** Foydalanuvchi tanlagan papkaga (SAF) ko'chiradi. */
     private fun saveToTree(dir: File, tree: Uri): List<Pair<String, String>> {

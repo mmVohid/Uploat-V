@@ -1,10 +1,8 @@
 package uz.vohid.vport.ui
 
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.R
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,19 +17,34 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.QueueMusic
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.RepeatOne
+import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,6 +59,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,36 +70,19 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import coil.compose.AsyncImage
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.rounded.Bedtime
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Repeat
-import androidx.compose.material.icons.rounded.RepeatOne
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Surface
-import uz.vohid.vport.media.PlayerConnection
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import uz.vohid.vport.R
 import uz.vohid.vport.data.MediaFormat
 import uz.vohid.vport.download.DownloadItem
 import uz.vohid.vport.download.DownloadManager
 import uz.vohid.vport.download.Status
 import uz.vohid.vport.download.TimeRange
-import uz.vohid.vport.media.PlaybackService
+import uz.vohid.vport.media.PlayerConnection
 
 /** Musiqa navbati: tugagan MP3 yuklashlar, yangilari avval. */
-fun musicQueue(items: List<DownloadItem>): List<DownloadItem> =
-    items.filter { it.format == MediaFormat.MP3 && it.status == Status.DONE && it.savedUri != null && !it.playlist }
-        .sortedByDescending { it.createdAt }
+fun musicQueue(items: List<DownloadItem>): List<DownloadItem> = items.filter { it.format == MediaFormat.MP3 && it.status == Status.DONE && it.savedUri != null && !it.playlist }
+    .sortedByDescending { it.createdAt }
 
 private fun DownloadItem.toMediaItem(): MediaItem = MediaItem.Builder()
     .setMediaId(id)
@@ -94,7 +92,7 @@ private fun DownloadItem.toMediaItem(): MediaItem = MediaItem.Builder()
             .setTitle(title)
             .setArtist(uploader)
             .setArtworkUri(thumbnail?.let(Uri::parse))
-            .build(),
+            .build()
     )
     .build()
 
@@ -157,7 +155,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
-            .navigationBarsPadding(),
+            .navigationBarsPadding()
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga") }
@@ -167,7 +165,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+            verticalArrangement = Arrangement.Center
         ) {
             Box(
                 modifier = Modifier
@@ -176,7 +174,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                     .aspectRatio(1f)
                     .clip(RoundedCornerShape(28.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
-                contentAlignment = Alignment.Center,
+                contentAlignment = Alignment.Center
             ) {
                 if (art != null) {
                     AsyncImage(model = art, contentDescription = title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
@@ -205,7 +203,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                     dragging = false
                 },
                 valueRange = 0f..(if (duration > 0) duration.toFloat() else 1f),
-                enabled = duration > 0,
+                enabled = duration > 0
             )
             Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(TimeRange.format((shown / 1000).toLong()), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -215,7 +213,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = { PlayerConnection.controller?.seekToPreviousMediaItem() }, enabled = st.hasPrev, modifier = Modifier.size(64.dp)) {
                 Icon(Icons.Rounded.SkipPrevious, contentDescription = "Oldingisi", modifier = Modifier.size(36.dp))
@@ -223,17 +221,17 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             Spacer(Modifier.size(16.dp))
             Box(
                 modifier = Modifier.size(76.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
-                contentAlignment = Alignment.Center,
+                contentAlignment = Alignment.Center
             ) {
                 IconButton(
                     onClick = { PlayerConnection.controller?.let { if (it.isPlaying) it.pause() else it.play() } },
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     Icon(
                         if (st.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                         contentDescription = if (st.playing) "To'xtatish" else "Ijro etish",
                         tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(42.dp),
+                        modifier = Modifier.size(42.dp)
                     )
                 }
             }
@@ -246,7 +244,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp, top = 4.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             val on = MaterialTheme.colorScheme.primary
             val off = MaterialTheme.colorScheme.onSurfaceVariant
@@ -265,7 +263,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                 Icon(
                     if (st.repeat == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
                     contentDescription = "Takrorlash",
-                    tint = if (st.repeat == Player.REPEAT_MODE_OFF) off else on,
+                    tint = if (st.repeat == Player.REPEAT_MODE_OFF) off else on
                 )
             }
             Box {
@@ -279,7 +277,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                             onClick = {
                                 PlayerConnection.controller?.setPlaybackSpeed(sp)
                                 speedMenu = false
-                            },
+                            }
                         )
                     }
                 }
@@ -323,12 +321,12 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                                 }
                             }
                             .padding(horizontal = 24.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             if (active) Icons.Rounded.PlayArrow else Icons.Rounded.MusicNote,
                             contentDescription = null,
-                            tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
                             e.title,
@@ -336,7 +334,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Normal
                         )
                     }
                 }
@@ -359,12 +357,12 @@ fun MiniPlayer(onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
             .clickable(role = Role.Button) { st.mediaId?.let(onOpen) },
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         tonalElevation = 6.dp,
-        shadowElevation = 8.dp,
+        shadowElevation = 8.dp
     ) {
         Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
-                contentAlignment = Alignment.Center,
+                contentAlignment = Alignment.Center
             ) {
                 if (st.artwork != null) {
                     AsyncImage(model = st.artwork, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

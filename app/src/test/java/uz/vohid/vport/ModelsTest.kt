@@ -24,7 +24,7 @@ class ModelsTest {
         val item = DownloadItem(
             id = "1", url = "https://a.b/c", title = "Sarlavha", thumbnail = null, uploader = "U",
             quality = Quality.P720, playlist = false, status = Status.FAILED,
-            error = "xato", errorDetail = "texnik", createdAt = 123L,
+            error = "xato", errorDetail = "texnik", createdAt = 123L
         )
         val back = DownloadItem.fromJson(JSONObject(item.toJson().toString()))
         assertEquals(item.id, back.id)

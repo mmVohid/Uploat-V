@@ -4,17 +4,17 @@ import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
-import uz.vohid.vport.data.AccentColor
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import uz.vohid.vport.data.AccentColor
 import uz.vohid.vport.data.ThemeMode
 
 private val LightColors = lightColorScheme(
@@ -46,7 +46,7 @@ private val LightColors = lightColorScheme(
     surfaceContainerLow = Color(0xFFF8F8FA),
     surfaceContainer = Color(0xFFF3F3F6),
     surfaceContainerHigh = Color(0xFFEDEDF0),
-    surfaceContainerHighest = Color(0xFFE7E7EB),
+    surfaceContainerHighest = Color(0xFFE7E7EB)
 )
 
 private val DarkColors = darkColorScheme(
@@ -78,7 +78,7 @@ private val DarkColors = darkColorScheme(
     surfaceContainerLow = Color(0xFF0D0E10),
     surfaceContainer = Color(0xFF131417),
     surfaceContainerHigh = Color(0xFF1A1B1F),
-    surfaceContainerHighest = Color(0xFF222327),
+    surfaceContainerHighest = Color(0xFF222327)
 )
 
 /** Aksent rangidan asosiy (primary) ranglar to'plamini hosil qiladi; qolgan ranglar neytral qoladi. */
@@ -91,7 +91,7 @@ private fun withAccent(base: ColorScheme, accent: Color, dark: Boolean): ColorSc
         primary = primary,
         onPrimary = onPrimary,
         primaryContainer = container,
-        onPrimaryContainer = onContainer,
+        onPrimaryContainer = onContainer
     )
 }
 
@@ -103,7 +103,7 @@ private fun pureBlack(base: ColorScheme) = base.copy(
     surfaceContainerLow = Color(0xFF08090A),
     surfaceContainer = Color(0xFF0E0F11),
     surfaceContainerHigh = Color(0xFF151618),
-    surfaceContainerHighest = Color(0xFF1C1D20),
+    surfaceContainerHighest = Color(0xFF1C1D20)
 )
 
 @Composable
@@ -111,7 +111,7 @@ fun VPortTheme(
     themeMode: ThemeMode,
     accent: AccentColor = AccentColor.MONO,
     amoled: Boolean = false,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     val dark = when (themeMode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()

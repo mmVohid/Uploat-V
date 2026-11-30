@@ -4,31 +4,29 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.yausername.youtubedl_android.YoutubeDL
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import uz.vohid.vport.VPortApp
-import uz.vohid.vport.download.DownloadManager
-import uz.vohid.vport.download.EngineUpdater
-import uz.vohid.vport.download.formatBytes
-import java.io.File
 import uz.vohid.vport.data.AppSettings
 import uz.vohid.vport.data.Quality
 import uz.vohid.vport.data.SettingsRepository
 import uz.vohid.vport.data.ThemeMode
+import uz.vohid.vport.download.DownloadManager
+import uz.vohid.vport.download.EngineUpdater
+import uz.vohid.vport.download.formatBytes
 
 data class EngineUi(
     val version: String? = null,
     val updating: Boolean = false,
     val message: String? = null,
-    val messageOk: Boolean = true,
+    val messageOk: Boolean = true
 )
 
 /** "Yangilanishni tekshirish" holati (Ilova haqida sahifasi). */
@@ -37,7 +35,7 @@ data class UpdateCheckUi(val checking: Boolean = false, val message: String? = n
 data class CacheUi(
     val bytes: Long? = null,
     val busy: Boolean = false,
-    val message: String? = null,
+    val message: String? = null
 )
 
 class SettingsViewModel(app: Application) : AndroidViewModel(app) {

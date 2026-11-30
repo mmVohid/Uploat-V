@@ -30,7 +30,7 @@ class CookieParserTest {
             ".a.com\tTRUE\t/\tFALSE\t${now - 10}\told\t1",
             "buzilgan qator",
             ".b.com\tMAYBE\t/\tFALSE\t0\tx\t1",
-            ".c.com\tTRUE\t/\tFALSE\t0\tok\t1",
+            ".c.com\tTRUE\t/\tFALSE\t0\tok\t1"
         ).joinToString("\n")
         val r = CookieParser.parse(text, now)
         assertEquals(1, r.expired)

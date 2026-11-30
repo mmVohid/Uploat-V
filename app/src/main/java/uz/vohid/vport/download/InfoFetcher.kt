@@ -21,7 +21,7 @@ object InfoFetcher {
         url: String,
         noPlaylist: Boolean,
         processId: String = PROCESS_ID,
-        cancelled: () -> Boolean = { false },
+        cancelled: () -> Boolean = { false }
     ): MediaInfo = withContext(Dispatchers.IO) {
         Preflight.requireOnline()
         VPortApp.awaitEngine()
@@ -64,7 +64,7 @@ object InfoFetcher {
                 PlaylistEntry(
                     index = i + 1,
                     title = e?.str("title") ?: e?.str("id") ?: "Video ${i + 1}",
-                    durationSec = e?.takeIf { !it.isNull("duration") }?.optDouble("duration")?.toLong(),
+                    durationSec = e?.takeIf { !it.isNull("duration") }?.optDouble("duration")?.toLong()
                 )
             }
         } else {
@@ -80,7 +80,7 @@ object InfoFetcher {
             entryCount = if (isPlaylist) (entries?.length() ?: o.optInt("playlist_count")) else 1,
             maxHeight = maxHeight,
             sizes = if (isPlaylist) emptyMap() else estimateSizes(o.optJSONArray("formats")),
-            entries = entryList,
+            entries = entryList
         )
     }
 
@@ -117,11 +117,9 @@ object InfoFetcher {
         }
     }
 
-    private fun JSONObject.str(key: String): String? =
-        if (isNull(key)) null else optString(key).takeIf { it.isNotBlank() }
+    private fun JSONObject.str(key: String): String? = if (isNull(key)) null else optString(key).takeIf { it.isNotBlank() }
 
-    private fun JSONObject.thumbnail(): String? =
-        str("thumbnail") ?: optJSONArray("thumbnails")?.let { arr ->
-            (arr.length() - 1 downTo 0).firstNotNullOfOrNull { arr.optJSONObject(it)?.str("url") }
-        }
+    private fun JSONObject.thumbnail(): String? = str("thumbnail") ?: optJSONArray("thumbnails")?.let { arr ->
+        (arr.length() - 1 downTo 0).firstNotNullOfOrNull { arr.optJSONObject(it)?.str("url") }
+    }
 }

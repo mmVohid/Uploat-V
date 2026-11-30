@@ -19,7 +19,7 @@ class PlaybackService : MediaSessionService() {
                     .setUsage(C.USAGE_MEDIA)
                     .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
                     .build(),
-                true, // boshqa ilova ovozi chiqsa pauza, naushnik uzilsa to'xtash
+                true // boshqa ilova ovozi chiqsa pauza, naushnik uzilsa to'xtash
             )
             .setHandleAudioBecomingNoisy(true)
             // Ekran o'chganda ham CPU uxlab qolmasin, aks holda musiqa uziladi

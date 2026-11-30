@@ -9,8 +9,7 @@ object ClipLink {
 
     private val URL_REGEX = Regex("""https?://\S+""")
 
-    fun find(text: CharSequence?): String? =
-        text?.let { URL_REGEX.find(it)?.value?.trimEnd('.', ',', ';', ')') }
+    fun find(text: CharSequence?): String? = text?.let { URL_REGEX.find(it)?.value?.trimEnd('.', ',', ';', ')') }
 
     /**
      * Bufer matnidagi birinchi havola. Android 10+ da bufer faqat oldingi planda turgan ilova
@@ -31,6 +30,5 @@ object ClipLink {
         return "$url|$ts"
     }
 
-    fun host(url: String): String =
-        runCatching { Uri.parse(url).host?.removePrefix("www.") }.getOrNull() ?: url
+    fun host(url: String): String = runCatching { Uri.parse(url).host?.removePrefix("www.") }.getOrNull() ?: url
 }

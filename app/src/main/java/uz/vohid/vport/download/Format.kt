@@ -38,7 +38,7 @@ enum class ErrorAction(val label: String) {
     NONE(""),
     OPEN_COOKIES("Cookies'ni ochish"),
     UPDATE_ENGINE("Yuklovchini yangilash"),
-    BEST_QUALITY("Eng yaxshi sifatda urinish"),
+    BEST_QUALITY("Eng yaxshi sifatda urinish")
 }
 
 private class ErrorKind(val text: String, val action: ErrorAction = ErrorAction.NONE)
@@ -98,22 +98,27 @@ fun friendlyError(e: Throwable): String {
 }
 
 /** Saqlangan texnik xato matniga qarab, xato yonida ko'rsatiladigan harakat. */
-fun errorAction(rawDetail: String?): ErrorAction =
-    rawDetail?.let { classify(it)?.action } ?: ErrorAction.NONE
+fun errorAction(rawDetail: String?): ErrorAction = rawDetail?.let { classify(it)?.action } ?: ErrorAction.NONE
 
-private fun isNetworkText(low: String) =
-    "unable to resolve host" in low || "network is unreachable" in low || "temporary failure" in low ||
-        "timed out" in low || "no address associated" in low || "connection reset" in low
+private fun isNetworkText(low: String) = "unable to resolve host" in low ||
+    "network is unreachable" in low ||
+    "temporary failure" in low ||
+    "timed out" in low ||
+    "no address associated" in low ||
+    "connection reset" in low
 
 /** Xato internet bilan bog'liqmi (shunda internet qaytganda yuklash o'zi davom etadi). */
-fun isNetworkFailure(e: Throwable): Boolean =
-    e is OfflineException || e is NetworkModeException || isNetworkText(e.message.orEmpty().lowercase())
+fun isNetworkFailure(e: Throwable): Boolean = e is OfflineException || e is NetworkModeException || isNetworkText(e.message.orEmpty().lowercase())
 
 /** Sayt akkaunt/cookie talab qilgan xato belgilari. */
 fun isLoginError(msg: String): Boolean {
     val low = msg.lowercase()
-    return "empty media response" in low || "login required" in low || "log in" in low ||
-        "logged-in" in low || "rate-limit reached" in low || "--cookies" in low
+    return "empty media response" in low ||
+        "login required" in low ||
+        "log in" in low ||
+        "logged-in" in low ||
+        "rate-limit reached" in low ||
+        "--cookies" in low
 }
 
 /** Texnik xato matni (nusxalash uchun): oxirgi qismi, qisqartirilgan. */

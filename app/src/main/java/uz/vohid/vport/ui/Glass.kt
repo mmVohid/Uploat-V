@@ -3,27 +3,26 @@ package uz.vohid.vport.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
@@ -48,9 +47,12 @@ fun Modifier.pressScale(source: InteractionSource, pressedScale: Float = 0.95f):
     val scale by animateFloatAsState(
         if (pressed) pressedScale else 1f,
         spring(dampingRatio = 0.55f, stiffness = 600f),
-        label = "press",
+        label = "press"
     )
-    return this.graphicsLayer { scaleX = scale; scaleY = scale }
+    return this.graphicsLayer {
+        scaleX = scale
+        scaleY = scale
+    }
 }
 
 /** Shisha ko'rinish: yarim shaffof rang + yorug' chegara. Xiralashtirish (blur) yo'q: GPU'ni yuklamaydi. */
@@ -58,7 +60,7 @@ fun Modifier.pressScale(source: InteractionSource, pressedScale: Float = 0.95f):
 fun Modifier.glass(
     shape: Shape = RoundedCornerShape(20.dp),
     tint: Color = MaterialTheme.colorScheme.surfaceContainer,
-    tintAlpha: Float = 0.9f,
+    tintAlpha: Float = 0.9f
 ): Modifier {
     val scheme = MaterialTheme.colorScheme
     val dark = scheme.surface.luminance() < 0.5f
@@ -75,5 +77,4 @@ fun Modifier.glass(
 
 /** Shisha kartochka ichidagi Card: o'zi shaffof, effekt modifier orqali beriladi. */
 @Composable
-fun glassCardColors(content: Color = Color.Unspecified) =
-    CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = content)
+fun glassCardColors(content: Color = Color.Unspecified) = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = content)

@@ -1,7 +1,5 @@
 package uz.vohid.vport.quick
 
-import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.R
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -14,6 +12,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import uz.vohid.vport.R
 import uz.vohid.vport.data.AppSettings
 import uz.vohid.vport.data.SettingsRepository
 import uz.vohid.vport.download.DownloadManager
@@ -48,7 +48,7 @@ class ClipboardDownloadActivity : ComponentActivity() {
                         },
                         dismissButton = {
                             TextButton(onClick = { finish() }) { Text(stringResource(R.string.clipboard_download_activity_yoq_hozir_emas)) }
-                        },
+                        }
                     )
                 }
             }

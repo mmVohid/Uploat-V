@@ -84,13 +84,14 @@ private val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
 /** Ekran ustida ijro (Picture-in-Picture) uchun umumiy holat: MainActivity ham shundan foydalanadi. */
 object PlayerPip {
     @Volatile var active = false
+
     @Volatile var playing = false
+
     @Volatile var aspect: Rational = Rational(16, 9)
 
-    fun params(autoEnter: Boolean = false): PictureInPictureParams =
-        PictureInPictureParams.Builder().setAspectRatio(aspect).apply {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setAutoEnterEnabled(autoEnter)
-        }.build()
+    fun params(autoEnter: Boolean = false): PictureInPictureParams = PictureInPictureParams.Builder().setAspectRatio(aspect).apply {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setAutoEnterEnabled(autoEnter)
+    }.build()
 
     fun enter(activity: Activity) {
         runCatching { activity.enterPictureInPictureMode(params()) }
@@ -275,7 +276,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                                         onDoubleTapSeek(e.x >= view.width / 2f)
                                         return true
                                     }
-                                },
+                                }
                             )
                             @Suppress("ClickableViewAccessibility")
                             setOnTouchListener { _, event -> detector.onTouchEvent(event) }
@@ -284,7 +285,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                     update = {
                         it.player = player
                         it.useController = !inPip
-                    },
+                    }
                 )
             }
 
@@ -293,7 +294,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                 visible = seekFlash != 0 && !inPip,
                 enter = fadeIn(),
                 exit = fadeOut(),
-                modifier = Modifier.align(if (seekFlash < 0) Alignment.CenterStart else Alignment.CenterEnd),
+                modifier = Modifier.align(if (seekFlash < 0) Alignment.CenterStart else Alignment.CenterEnd)
             ) {
                 Text(
                     text = if (seekFlash < 0) "−10 s" else "+10 s",
@@ -303,7 +304,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                         .padding(horizontal = 32.dp)
                         .clip(RoundedCornerShape(50))
                         .background(Color(0x99000000))
-                        .padding(horizontal = 18.dp, vertical = 10.dp),
+                        .padding(horizontal = 18.dp, vertical = 10.dp)
                 )
             }
 
@@ -315,7 +316,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                         .background(Brush.verticalGradient(listOf(Color(0xB3000000), Color.Transparent)))
                         .statusBarsPadding()
                         .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga", tint = Color.White)
@@ -326,7 +327,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f)
                     )
                     Box {
                         TextButton(onClick = { speedMenu = true }) {
@@ -338,13 +339,13 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                                     text = {
                                         Text(
                                             speedLabel(s),
-                                            color = if (s == speed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                            color = if (s == speed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                                         )
                                     },
                                     onClick = {
                                         speed = s
                                         speedMenu = false
-                                    },
+                                    }
                                 )
                             }
                         }
@@ -356,7 +357,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                         Icon(
                             Icons.Rounded.ScreenRotation,
                             contentDescription = "To'liq ekran (gorizontal)",
-                            tint = if (forceLandscape) MaterialTheme.colorScheme.primary else Color.White,
+                            tint = if (forceLandscape) MaterialTheme.colorScheme.primary else Color.White
                         )
                     }
                 }
@@ -370,7 +371,7 @@ private fun PlayerMessage(text: String, actionLabel: String?, onAction: () -> Un
     Column(
         modifier = Modifier.fillMaxSize().statusBarsPadding().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Center
     ) {
         Text(text, color = Color.White, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(16.dp))

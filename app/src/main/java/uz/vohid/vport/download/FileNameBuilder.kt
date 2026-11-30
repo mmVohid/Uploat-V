@@ -19,7 +19,7 @@ object FileNameBuilder {
         Token("date", "%(upload_date>%Y-%m-%d|Sanasiz)s", "2026-11-27", "Sana"),
         Token("year", "%(upload_date>%Y|)s", "2026", "Yil"),
         Token("site", "%(extractor_key|Sayt)s", "Youtube", "Sayt"),
-        Token("height", "%(height|)s", "1080", "Balandlik"),
+        Token("height", "%(height|)s", "1080", "Balandlik")
     )
 
     private val FORBIDDEN = charArrayOf('/', '\\', ':', '*', '?', '"', '<', '>', '|', '\n', '\r', '\t')
@@ -56,12 +56,11 @@ object FileNameBuilder {
     private fun literal(s: String) = s.replace("%", "%%")
 
     /** Tanlangan shablon uchun haqiqiy yt-dlp ifodasi; maxsus shablon xato bo'lsa standartga qaytadi. */
-    fun patternFor(template: FileNameTemplate, custom: String): String =
-        if (template == FileNameTemplate.CUSTOM) {
-            (check(custom) as? Check.Ok)?.pattern ?: FileNameTemplate.TITLE_ID.pattern
-        } else {
-            template.pattern
-        }
+    fun patternFor(template: FileNameTemplate, custom: String): String = if (template == FileNameTemplate.CUSTOM) {
+        (check(custom) as? Check.Ok)?.pattern ?: FileNameTemplate.TITLE_ID.pattern
+    } else {
+        template.pattern
+    }
 
     /** «Video nomi - Kanal nomi.mp4» ko'rinishidagi namuna. */
     fun preview(input: String): String? {

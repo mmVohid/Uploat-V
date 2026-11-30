@@ -29,7 +29,7 @@ data class PlayerState(
     val repeat: Int = Player.REPEAT_MODE_OFF,
     val speed: Float = 1f,
     val index: Int = 0,
-    val queue: List<QueueEntry> = emptyList(),
+    val queue: List<QueueEntry> = emptyList()
 ) {
     val hasMedia get() = mediaId != null
 }
@@ -48,7 +48,10 @@ object PlayerConnection {
 
     /** Ulanadi (bir marta) va tayyor bo'lgach [block] ni bajaradi. */
     fun connect(context: Context, block: ((MediaController) -> Unit)? = null) {
-        controller?.let { c -> block?.invoke(c); return }
+        controller?.let { c ->
+            block?.invoke(c)
+            return
+        }
         if (block != null) pending += block
         if (connecting) return
         connecting = true
@@ -88,7 +91,7 @@ object PlayerConnection {
                 repeat = c.repeatMode,
                 speed = c.playbackParameters.speed,
                 index = c.currentMediaItemIndex,
-                queue = queue,
+                queue = queue
             )
         }
     }

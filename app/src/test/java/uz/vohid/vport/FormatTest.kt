@@ -4,9 +4,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import uz.vohid.vport.download.OfflineException
 import uz.vohid.vport.data.NetworkMode
 import uz.vohid.vport.download.NetworkModeException
+import uz.vohid.vport.download.OfflineException
 import uz.vohid.vport.download.formatBytes
 import uz.vohid.vport.download.formatEta
 import uz.vohid.vport.download.friendlyError

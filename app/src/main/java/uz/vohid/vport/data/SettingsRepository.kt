@@ -23,6 +23,7 @@ class SettingsRepository(private val context: Context) {
 
     companion object {
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
         @Volatile
         private var hot: StateFlow<AppSettings>? = null
 
@@ -114,7 +115,7 @@ class SettingsRepository(private val context: Context) {
             ytdlpPrevVersion = p[Keys.YTDLP_PREV],
             customFileName = p[Keys.CUSTOM_NAME] ?: "{title} [{id}]",
             networkMode = p[Keys.NETWORK_MODE].toEnum(
-                if (p[Keys.WIFI_ONLY] == true) NetworkMode.WIFI else NetworkMode.ANY,
+                if (p[Keys.WIFI_ONLY] == true) NetworkMode.WIFI else NetworkMode.ANY
             ),
             engineBannerDismissed = p[Keys.ENGINE_BANNER_DISMISSED] ?: "",
             historyRetention = p[Keys.RETENTION].toEnum(Retention.FOREVER),
@@ -157,7 +158,7 @@ class SettingsRepository(private val context: Context) {
             playerShuffle = p[Keys.PLAYER_SHUFFLE] ?: false,
             extraArgs = p[Keys.EXTRA_ARGS] ?: "",
             lockDownloads = p[Keys.LOCK_DOWNLOADS] ?: false,
-            settingsGuideSeen = p[Keys.GUIDE_SEEN] ?: false,
+            settingsGuideSeen = p[Keys.GUIDE_SEEN] ?: false
         )
     }
 
@@ -219,6 +220,7 @@ class SettingsRepository(private val context: Context) {
     suspend fun setPlayerSpeed(v: Float) = context.dataStore.edit { it[Keys.PLAYER_SPEED] = v.takeIf { s -> s in PLAYER_SPEEDS } ?: 1f }
     suspend fun setPlayerRepeat(v: Int) = context.dataStore.edit { it[Keys.PLAYER_REPEAT] = v.coerceIn(0, 2) }
     suspend fun setPlayerShuffle(on: Boolean) = context.dataStore.edit { it[Keys.PLAYER_SHUFFLE] = on }
+
     /** Barcha sahifalarni standart holatga qaytaradi (papkalar, akkauntlar va maxfiylikka tegilmaydi). */
     suspend fun resetAll() {
         listOf("video", "network", "links", "comfort", "music", "player", "appearance", "engine").forEach { resetPage(it) }
@@ -233,7 +235,7 @@ class SettingsRepository(private val context: Context) {
             "comfort" -> listOf(
                 Keys.NOTIFY_DONE, Keys.NOTIFY_ERROR, Keys.CLIP_SHORTCUT, Keys.DONE_VIBRATION,
                 Keys.QUIET_ON, Keys.QUIET_START, Keys.QUIET_END, Keys.DONE_SOUND, Keys.ERROR_SOUND,
-                Keys.NOTIFY_SUMMARY, Keys.NOTIFY_PROGRESS_ACTIONS, Keys.NOTIFY_RESULT_ACTIONS, Keys.NOTIFY_DETAIL,
+                Keys.NOTIFY_SUMMARY, Keys.NOTIFY_PROGRESS_ACTIONS, Keys.NOTIFY_RESULT_ACTIONS, Keys.NOTIFY_DETAIL
             )
             "music" -> listOf(Keys.MUSIC_QUALITY, Keys.MUSIC_COVER)
             "player" -> listOf(Keys.PLAYER_SPEED, Keys.PLAYER_REPEAT, Keys.PLAYER_SHUFFLE)
@@ -264,8 +266,7 @@ class SettingsRepository(private val context: Context) {
     }
 }
 
-private inline fun <reified T : Enum<T>> String?.toEnum(default: T): T =
-    this?.let { name -> enumValues<T>().firstOrNull { it.name == name } } ?: default
+private inline fun <reified T : Enum<T>> String?.toEnum(default: T): T = this?.let { name -> enumValues<T>().firstOrNull { it.name == name } } ?: default
 
 /** Pleer tezligi variantlari. */
 val PLAYER_SPEEDS = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)

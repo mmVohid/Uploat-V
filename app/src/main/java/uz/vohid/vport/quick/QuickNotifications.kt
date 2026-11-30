@@ -26,9 +26,10 @@ object QuickNotifications {
     /** Bildirishnoma panelidagi doimiy "Buferdan yuklash" tugmasi. */
     fun postShortcut(context: Context) {
         val go = PendingIntent.getActivity(
-            context, 4,
+            context,
+            4,
             Intent(context, ClipboardDownloadActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val n = NotificationCompat.Builder(context, CHANNEL_SHORTCUT)
             .setSmallIcon(R.drawable.ic_stat_penguin)
@@ -45,7 +46,10 @@ object QuickNotifications {
     }
 
     fun syncShortcut(context: Context, enabled: Boolean) {
-        if (enabled) postShortcut(context)
-        else context.getSystemService(NotificationManager::class.java).cancel(ID_SHORTCUT)
+        if (enabled) {
+            postShortcut(context)
+        } else {
+            context.getSystemService(NotificationManager::class.java).cancel(ID_SHORTCUT)
+        }
     }
 }

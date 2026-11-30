@@ -7,14 +7,14 @@ import android.os.Looper
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import java.io.File
+import kotlin.coroutines.resume
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import uz.vohid.vport.data.SettingsRepository
-import kotlin.coroutines.resume
-import java.io.File
 
 /** Tez kirish uchun tayyor saytlar (foydalanuvchi istalgan boshqa manzilni ham kiritishi mumkin). */
 data class QuickSite(val name: String, val url: String)
@@ -28,7 +28,7 @@ object CookieStore {
         QuickSite("Instagram", "https://www.instagram.com/accounts/login/"),
         QuickSite("Facebook", "https://m.facebook.com/login"),
         QuickSite("TikTok", "https://www.tiktok.com/login"),
-        QuickSite("X (Twitter)", "https://x.com/i/flow/login"),
+        QuickSite("X (Twitter)", "https://x.com/i/flow/login")
     )
 
     private lateinit var app: Context
@@ -127,7 +127,10 @@ object CookieStore {
                     fun finish() {
                         if (finished) return
                         finished = true
-                        runCatching { web.stopLoading(); web.destroy() }
+                        runCatching {
+                            web.stopLoading()
+                            web.destroy()
+                        }
                         if (cont.isActive) cont.resume(Unit)
                     }
                     web.settings.javaScriptEnabled = true
@@ -154,34 +157,34 @@ object CookieStore {
 
     /** cookies.txt faylini o'qib, mavjud cookie'larga qo'shadi. Foydalanuvchiga ko'rsatiladigan xabarni qaytaradi. */
     fun importFrom(context: Context, uri: Uri): String {
-    return try {
-        val buf = java.io.ByteArrayOutputStream()
-        context.contentResolver.openInputStream(uri)?.use { input ->
-            val chunk = ByteArray(16 * 1024)
-            while (true) {
-                val n = input.read(chunk)
-                if (n < 0) break
-                buf.write(chunk, 0, n)
-                if (buf.size() > CookieParser.MAX_BYTES) return "Fayl juda katta (2 MB dan oshmasin)"
+        return try {
+            val buf = java.io.ByteArrayOutputStream()
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                val chunk = ByteArray(16 * 1024)
+                while (true) {
+                    val n = input.read(chunk)
+                    if (n < 0) break
+                    buf.write(chunk, 0, n)
+                    if (buf.size() > CookieParser.MAX_BYTES) return "Fayl juda katta (2 MB dan oshmasin)"
+                }
+            } ?: return "Faylni ochib bo'lmadi"
+            val parsed = CookieParser.parse(String(buf.toByteArray(), Charsets.UTF_8))
+            if (parsed.cookies.isEmpty()) {
+                "Faylda cookie topilmadi. Netscape formatidagi cookies.txt kerak"
+            } else {
+                val all = read()
+                all.putAll(parsed.cookies)
+                file().writeText("# Netscape HTTP Cookie File\n" + all.values.joinToString("\n") + "\n")
+                val sites = parsed.cookies.keys.map { it.substringBefore('|') }.distinct().size
+                buildString {
+                    append("${parsed.cookies.size} ta cookie qo'shildi ($sites ta sayt)")
+                    if (parsed.expired > 0) append(" · ${parsed.expired} tasi muddati o'tgan")
+                    if (parsed.skipped > 0) append(" · ${parsed.skipped} qator o'qilmadi")
+                }
             }
-        } ?: return "Faylni ochib bo'lmadi"
-        val parsed = CookieParser.parse(String(buf.toByteArray(), Charsets.UTF_8))
-        if (parsed.cookies.isEmpty()) {
-            "Faylda cookie topilmadi. Netscape formatidagi cookies.txt kerak"
-        } else {
-            val all = read()
-            all.putAll(parsed.cookies)
-            file().writeText("# Netscape HTTP Cookie File\n" + all.values.joinToString("\n") + "\n")
-            val sites = parsed.cookies.keys.map { it.substringBefore('|') }.distinct().size
-            buildString {
-                append("${parsed.cookies.size} ta cookie qo'shildi ($sites ta sayt)")
-                if (parsed.expired > 0) append(" · ${parsed.expired} tasi muddati o'tgan")
-                if (parsed.skipped > 0) append(" · ${parsed.skipped} qator o'qilmadi")
-            }
+        } catch (e: Exception) {
+            "O'qishda xato: ${e.message.orEmpty().take(80)}"
         }
-    } catch (e: Exception) {
-        "O'qishda xato: ${e.message.orEmpty().take(80)}"
-    }
     }
 
     fun clear() {

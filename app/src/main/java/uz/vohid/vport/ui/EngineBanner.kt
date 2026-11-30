@@ -37,7 +37,7 @@ fun EngineBanner(
     state: EngineBannerUi,
     onUpdate: () -> Unit,
     onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val container = if (dark) Color(0xFF2E2500) else Color(0xFFFFF4CC)
@@ -51,12 +51,12 @@ fun EngineBanner(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         color = container,
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.6f)),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.6f))
     ) {
         Row(
             modifier = Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             when {
                 busy -> CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.5.dp, color = accent)
@@ -73,7 +73,7 @@ fun EngineBanner(
                     },
                     style = MaterialTheme.typography.titleSmall,
                     color = onContainer,
-                    maxLines = 1,
+                    maxLines = 1
                 )
                 Text(
                     when (state.phase) {
@@ -85,14 +85,14 @@ fun EngineBanner(
                     style = MaterialTheme.typography.bodySmall,
                     color = onContainer.copy(alpha = 0.85f),
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
             if (state.phase == BannerPhase.AVAILABLE || state.phase == BannerPhase.FAILED) {
                 Button(
                     onClick = onUpdate,
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = onAccent),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp)
                 ) {
                     Text(if (state.phase == BannerPhase.FAILED) "Qayta" else "Yangilash", maxLines = 1)
                 }

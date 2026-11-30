@@ -7,11 +7,11 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import uz.vohid.vport.data.MediaFormat
+import uz.vohid.vport.data.NetworkMode
 import uz.vohid.vport.data.Quality
 import uz.vohid.vport.download.DownloadItem
 import uz.vohid.vport.download.NetworkModeException
 import uz.vohid.vport.download.Status
-import uz.vohid.vport.data.NetworkMode
 
 class DownloadItemTest {
 
@@ -36,7 +36,7 @@ class DownloadItemTest {
         savedUri = "content://media/1",
         mime = "audio/mpeg",
         savedTo = "Download/V-Port",
-        createdAt = 1_700_000_000_000L,
+        createdAt = 1_700_000_000_000L
     )
 
     @Test fun jsonRoundTripKeepsPersistedFields() {

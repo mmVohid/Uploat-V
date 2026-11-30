@@ -1,136 +1,48 @@
 package uz.vohid.vport.ui
 
-import androidx.compose.ui.res.stringResource
-import uz.vohid.vport.R
 import android.content.Intent
-import androidx.compose.ui.res.imageResource
-import androidx.core.app.ActivityCompat
-import android.os.Build
-import android.app.Activity
-import android.Manifest
 import android.net.Uri
-import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import android.os.Build
 import androidx.compose.foundation.background
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.border
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Autorenew
-import androidx.compose.material.icons.rounded.BatteryChargingFull
-import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.PlaylistAddCheck
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.ContentCut
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.Layers
-import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Bedtime
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.Science
-import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.StarBorder
-import androidx.compose.material.icons.rounded.RateReview
-import androidx.compose.material.icons.rounded.Help
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Campaign
-import androidx.compose.material.icons.rounded.Send
-import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Build
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Campaign
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Memory
-import androidx.compose.material3.Card
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material3.TopAppBar
-import uz.vohid.vport.download.CookieStore
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
-import uz.vohid.vport.data.changedPages
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -140,22 +52,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import androidx.core.app.NotificationManagerCompat
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.vohid.vport.BuildConfig
-import uz.vohid.vport.data.Quality
-import uz.vohid.vport.data.ThemeMode
-import uz.vohid.vport.download.DEFAULT_FOLDER
-import uz.vohid.vport.download.describeTree
-import uz.vohid.vport.download.formatBytes
+import uz.vohid.vport.R
 
 /** Xato yuborishda va "Versiya haqida" oynasida ko'rinadigan qurilma ma'lumoti. */
 internal fun deviceInfo(engineVersion: String?): String = buildString {
@@ -209,7 +113,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                     showVersion = false
                 }) { Text(stringResource(R.string.common_nusxalash)) }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text(stringResource(R.string.common_yopish)) } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text(stringResource(R.string.common_yopish)) } }
         )
     }
     SettingsPage(title = "Ilova haqida", onBack = onBack) {
@@ -222,19 +126,19 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 .clickable(role = Role.Button) { showVersion = true }
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             androidx.compose.foundation.Image(
                 bitmap = androidx.compose.ui.graphics.ImageBitmap.imageResource(uz.vohid.vport.R.drawable.vohid_logo),
                 contentDescription = "Vohid logosi",
                 modifier = Modifier.size(96.dp),
-                filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
+                filterQuality = androidx.compose.ui.graphics.FilterQuality.None
             )
             Text(stringResource(R.string.common_v_port), style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
             Text(
                 stringResource(R.string.settings_about_video_va_musiqa_yuklovchi),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 "Versiya ${BuildConfig.VERSION_NAME} · tafsilot",
@@ -244,7 +148,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                     .padding(top = 8.dp)
                     .clip(RoundedCornerShape(50))
                     .background(MaterialTheme.colorScheme.primaryContainer)
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                    .padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
 
@@ -259,7 +163,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                     uz.vohid.vport.update.ApkInstaller.reset()
                     uz.vohid.vport.update.ApkInstaller.start(context)
                 },
-                onOpenPage = { openUrl(context, "$REPO_URL/releases/latest") },
+                onOpenPage = { openUrl(context, "$REPO_URL/releases/latest") }
             )
         }
 
@@ -281,7 +185,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 icon = Icons.Rounded.Notifications,
                 title = "Yangiliklar",
                 subtitle = if (hasNews) "Yangi xabar bor" else "Ilovada nimalar o'zgardi",
-                onClick = { showNews = true },
+                onClick = { showNews = true }
             )
             RowDivider()
             ActionRow(
@@ -297,7 +201,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                     { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) }
                 } else {
                     null
-                },
+                }
             )
             RowDivider()
             SwitchRow(
@@ -305,7 +209,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 title = "Yangi versiya haqida xabar",
                 subtitle = "Reliz chiqqanda bosh sahifada bildiriladi",
                 checked = settings.updateCheck,
-                onChange = vm::setUpdateCheck,
+                onChange = vm::setUpdateCheck
             )
             RowDivider()
             ActionRow(
@@ -313,7 +217,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 title = "Eng so'nggi versiya",
                 subtitle = "Yangi APK'ni yuklab olish sahifasi",
                 onClick = { openUrl(context, "$REPO_URL/releases/latest") },
-                trailing = { OpenInNewIcon() },
+                trailing = { OpenInNewIcon() }
             )
             RowDivider()
             ActionRow(
@@ -321,7 +225,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 title = "O'zgarishlar va versiyalar",
                 subtitle = "Har bir versiyada nima yangilangani",
                 onClick = { openUrl(context, "$REPO_URL/releases") },
-                trailing = { OpenInNewIcon() },
+                trailing = { OpenInNewIcon() }
             )
             RowDivider()
             ActionRow(
@@ -329,7 +233,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 title = "Telegram kanal",
                 subtitle = "Yangiliklar va yangilanishlar e'loni",
                 onClick = { openExternal(context, "https://t.me/Vohidbrend") },
-                trailing = null,
+                trailing = null
             )
         }
 
@@ -340,7 +244,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 title = "GitHub'da yulduzcha qo'yish",
                 subtitle = "Loyiha ko'proq odamga ko'rinishiga yordam beradi",
                 onClick = { openExternal(context, REPO_URL) },
-                trailing = null,
+                trailing = null
             )
             RowDivider()
             ActionRow(
@@ -353,7 +257,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                         .putExtra(android.content.Intent.EXTRA_TEXT, "V-Port: video va musiqa yuklovchi\n$REPO_URL/releases/latest")
                     runCatching { context.startActivity(android.content.Intent.createChooser(send, "Ulashish")) }
                 },
-                trailing = null,
+                trailing = null
             )
             if (SPONSORS_URL.isNotBlank()) {
                 RowDivider()
@@ -362,7 +266,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                     title = "Moliyaviy yordam",
                     subtitle = "GitHub Sponsors orqali (ixtiyoriy)",
                     onClick = { openExternal(context, SPONSORS_URL) },
-                    trailing = null,
+                    trailing = null
                 )
             }
         }
@@ -375,14 +279,14 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 title = "Vohid",
                 subtitle = "Backend va Android dasturchi · GitHub",
                 onClick = { openExternal(context, "https://github.com/mmVohid") },
-                trailing = { OpenInNewIcon() },
+                trailing = { OpenInNewIcon() }
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Code,
                 title = "Ochiq manba litsenziyalari",
                 subtitle = "yt-dlp, FFmpeg, Media3 va boshqa kutubxonalar",
-                onClick = onOpenLicenses,
+                onClick = onOpenLicenses
             )
         }
     }
@@ -399,7 +303,7 @@ internal val OSS_ITEMS = listOf(
     OssItem("Media3 (ExoPlayer)", "Apache-2.0", "https://github.com/androidx/media"),
     OssItem("Android Jetpack (Compose, Navigation, DataStore, Biometric)", "Apache-2.0", "https://developer.android.com/jetpack"),
     OssItem("Coil", "Apache-2.0", "https://github.com/coil-kt/coil"),
-    OssItem("Kotlin va Coroutines", "Apache-2.0", "https://kotlinlang.org"),
+    OssItem("Kotlin va Coroutines", "Apache-2.0", "https://kotlinlang.org")
 )
 
 @Composable
@@ -414,7 +318,7 @@ fun LicensesScreen(onBack: () -> Unit) {
                     title = item.name,
                     subtitle = item.license,
                     onClick = { openUrl(context, item.url) },
-                    trailing = { OpenInNewIcon() },
+                    trailing = { OpenInNewIcon() }
                 )
             }
         }
@@ -428,7 +332,7 @@ internal fun OpenInNewIcon() {
         Icons.AutoMirrored.Rounded.OpenInNew,
         contentDescription = null,
         modifier = Modifier.size(20.dp),
-        tint = MaterialTheme.colorScheme.outline,
+        tint = MaterialTheme.colorScheme.outline
     )
 }
 
@@ -451,7 +355,7 @@ internal val GUIDE = listOf(
     "3. Yuklashlar" to "Pastdagi yuklashlar ikonkasi ro'yxatni ochadi. Bir vaqtda 2 ta video yuklanadi, qolganlari " +
         "navbatda kutadi. Tugaganini chapga surib o'chirasiz.",
     "4. Video ochilmasa" to "Instagram kabi saytlar uchun Maxfiylik → Cookies bo'limida saytga kiring.",
-    "5. Xato chiqsa" to "Yuklovchi bo'limida yt-dlp'ni yangilang. Hal bo'lmasa, xatodagi «Nusxalash» ni bosib yuboring.",
+    "5. Xato chiqsa" to "Yuklovchi bo'limida yt-dlp'ni yangilang. Hal bo'lmasa, xatodagi «Nusxalash» ni bosib yuboring."
 )
 
 @Composable
@@ -461,7 +365,7 @@ fun GuideScreen(onBack: () -> Unit) {
         SettingsCard {
             Row(
                 Modifier.fillMaxWidth().padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 QuickStep(1, Icons.Rounded.ContentCopy, "Havolani nusxalang")
                 QuickStep(2, Icons.Rounded.Link, "«Havolani joylash» ni bosing")
@@ -476,7 +380,7 @@ fun GuideScreen(onBack: () -> Unit) {
                     Text(
                         text,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -499,7 +403,7 @@ internal fun QuickStep(number: Int, icon: ImageVector, text: String) {
     Column(Modifier.width(96.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(
             Modifier.size(56.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.Center
         ) {
             Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(28.dp))
         }
@@ -508,7 +412,7 @@ internal fun QuickStep(number: Int, icon: ImageVector, text: String) {
             text,
             style = MaterialTheme.typography.bodySmall,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -520,7 +424,7 @@ internal fun UpdateCard(
     onStart: () -> Unit,
     onInstall: (java.io.File) -> Unit,
     onRetry: () -> Unit,
-    onOpenPage: () -> Unit,
+    onOpenPage: () -> Unit
 ) {
     Column(
         Modifier
@@ -528,7 +432,7 @@ internal fun UpdateCard(
             .clip(RoundedCornerShape(24.dp))
             .background(MaterialTheme.colorScheme.primaryContainer)
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
@@ -538,7 +442,7 @@ internal fun UpdateCard(
                 Text(
                     "$version · hozir ${BuildConfig.VERSION_NAME}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                 )
             }
         }
@@ -552,7 +456,7 @@ internal fun UpdateCard(
                 Text(
                     stringResource(R.string.settings_about_agar_soralsa_nomalum_manbalardan_orn),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                 )
             }
             is uz.vohid.vport.update.ApkInstaller.State.Failed -> {
@@ -578,7 +482,7 @@ internal val FAQ_ITEMS = listOf(
     "Playlistni qayta yuklasam nima bo'ladi?" to "«Yuklanganlarini o'tkazib yuborish» yoqilgan bo'lsa (odatda yoqiq), faqat yangi videolar yuklanadi. Bu inkognito rejimida ishlamaydi.",
     "Videoning faqat bir qismini qanday yuklayman?" to "Havolani tekshirgach, «Faqat bir qismini yuklash» ni yoqing va boshlanish hamda tugash vaqtini 1:20 ko'rinishida yozing. Kesish joyi bir necha soniyaga farq qilishi mumkin; aniqroq kesish Sozlamalar › Yuklash › Video bo'limida yoqiladi (sekinroq).",
     "Yuklash fonda to'xtab qoladi" to "Telefon ilovani fonda cheklashi mumkin. Sozlamalar › Muammolarni tekshirish bo'limida «Batareya cheklovisiz ishlash» ni ruxsat bering va bildirishnomalarni yoqing.",
-    "Yuklashlarimni qanday yashiraman?" to "Maxfiylik bo'limida «Inkognito» tarix saqlamaydi, «Yuklashlarni qulflash» esa Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopadi.",
+    "Yuklashlarimni qanday yashiraman?" to "Maxfiylik bo'limida «Inkognito» tarix saqlamaydi, «Yuklashlarni qulflash» esa Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopadi."
 )
 
 @Composable
@@ -592,14 +496,14 @@ fun FaqScreen(onBack: () -> Unit) {
                         .fillMaxWidth()
                         .clickable(role = Role.Button) { open = !open }
                         .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(q, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                         Icon(
                             if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                             contentDescription = if (open) "Yopish" else "Ochish",
-                            tint = MaterialTheme.colorScheme.outline,
+                            tint = MaterialTheme.colorScheme.outline
                         )
                     }
                     if (open) {

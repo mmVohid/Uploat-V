@@ -39,7 +39,7 @@ private fun ComponentActivity.handleQuickShare(format: MediaFormat) {
         Toast.makeText(
             this,
             if (format == MediaFormat.MP3) "Musiqa yuklash boshlandi" else "Video yuklash boshlandi",
-            Toast.LENGTH_SHORT,
+            Toast.LENGTH_SHORT
         ).show()
     }
     finish()

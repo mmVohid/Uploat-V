@@ -6,23 +6,23 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import uz.vohid.vport.download.ErrorAction
-import uz.vohid.vport.download.EngineArgs
-import uz.vohid.vport.download.TimeRange
 import uz.vohid.vport.data.AppSettings
+import uz.vohid.vport.data.Quality
 import uz.vohid.vport.data.changedPages
+import uz.vohid.vport.download.DownloadItem
+import uz.vohid.vport.download.EngineArgs
+import uz.vohid.vport.download.ErrorAction
+import uz.vohid.vport.download.TimeRange
 import uz.vohid.vport.download.UrlCleaner
 import uz.vohid.vport.download.compressIndices
 import uz.vohid.vport.download.errorAction
 import uz.vohid.vport.download.friendlyError
-import uz.vohid.vport.download.DownloadItem
-import uz.vohid.vport.data.Quality
 import uz.vohid.vport.ui.SettingsIndex
+import uz.vohid.vport.ui.SettingsRoutes
 import uz.vohid.vport.ui.SortMode
+import uz.vohid.vport.ui.extractUrls
 import uz.vohid.vport.ui.matchesQuery
 import uz.vohid.vport.ui.sortFinished
-import uz.vohid.vport.ui.SettingsRoutes
-import uz.vohid.vport.ui.extractUrls
 import uz.vohid.vport.update.UpdateChecker
 
 class FeaturesTest {
@@ -41,7 +41,7 @@ class FeaturesTest {
         val text = "Mana: https://youtu.be/abc123xyz, va https://www.instagram.com/reel/XYZ/ \nhttps://youtu.be/abc123xyz"
         assertEquals(
             listOf("https://youtu.be/abc123xyz", "https://www.instagram.com/reel/XYZ/"),
-            extractUrls(text),
+            extractUrls(text)
         )
         assertTrue(extractUrls("havola yo'q").isEmpty())
     }
@@ -72,7 +72,7 @@ class FeaturesTest {
         assertEquals("https://youtu.be/abc12345678?t=30", UrlCleaner.clean("https://youtu.be/abc12345678?si=XYZ&t=30"))
         assertEquals(
             "https://www.youtube.com/watch?v=abc12345678&list=PL1",
-            UrlCleaner.clean("https://www.youtube.com/watch?v=abc12345678&list=PL1&feature=share&pp=ygU"),
+            UrlCleaner.clean("https://www.youtube.com/watch?v=abc12345678&list=PL1&feature=share&pp=ygU")
         )
         assertEquals("https://www.instagram.com/reel/AbC/", UrlCleaner.clean("https://www.instagram.com/reel/AbC/?igsh=abc&utm_source=x"))
         assertEquals("https://vm.tiktok.com/ZM123/", UrlCleaner.clean("https://vm.tiktok.com/ZM123/?_r=1&_t=abc"))
@@ -150,8 +150,7 @@ class FeaturesTest {
 
     @Test
     fun downloadsFilter_searchAndSort() {
-        fun item(id: String, title: String, at: Long, by: String? = null) =
-            DownloadItem(id, "https://x/$id", title, null, by, Quality.BEST, false, createdAt = at)
+        fun item(id: String, title: String, at: Long, by: String? = null) = DownloadItem(id, "https://x/$id", title, null, by, Quality.BEST, false, createdAt = at)
         val a = item("a", "Xoh inon, xoh inonma", 10, "SadoLyrics")
         val b = item("b", "Abdulla Shomag'rupov", 30)
         val c = item("c", "Kichkina tabib", 20)

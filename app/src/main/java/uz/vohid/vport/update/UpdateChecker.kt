@@ -1,10 +1,10 @@
 package uz.vohid.vport.update
 
+import java.net.HttpURLConnection
+import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 /** GitHub Releases'dagi oxirgi barqaror versiyani tekshiradi. */
 object UpdateChecker {
@@ -16,6 +16,7 @@ object UpdateChecker {
     sealed interface Result {
         /** Yangi javob. [release] null bo'lishi mumkin (reliz yo'q yoki barqaror emas). */
         data class Fresh(val release: Release?, val etag: String?) : Result
+
         /** Oxirgi tekshiruvdan beri o'zgarish yo'q (304): trafik va GitHub limiti sarflanmaydi. */
         data object NotModified : Result
         data object Failed : Result
@@ -34,7 +35,7 @@ object UpdateChecker {
                 when (conn.responseCode) {
                     200 -> Result.Fresh(
                         release = parseRelease(conn.inputStream.bufferedReader().use { it.readText() }),
-                        etag = conn.getHeaderField("ETag"),
+                        etag = conn.getHeaderField("ETag")
                     )
                     304 -> Result.NotModified
                     else -> Result.Failed

@@ -6,6 +6,10 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.core.content.FileProvider
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -14,10 +18,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
-import java.security.MessageDigest
 
 /** Yangi versiya APK'sini GitHub Releases'dan yuklab, imzosini tekshiradi va o'rnatishni boshlaydi. */
 object ApkInstaller {
@@ -44,7 +44,7 @@ object ApkInstaller {
         job = scope.launch {
             _state.value = runCatching { download(app) }.fold(
                 onSuccess = { State.Ready(it) },
-                onFailure = { State.Failed(it.message ?: "Yuklab bo'lmadi") },
+                onFailure = { State.Failed(it.message ?: "Yuklab bo'lmadi") }
             )
         }
     }
@@ -122,7 +122,7 @@ object ApkInstaller {
         if (!context.packageManager.canRequestPackageInstalls()) {
             context.startActivity(
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
             return false
         }
@@ -130,7 +130,7 @@ object ApkInstaller {
         context.startActivity(
             Intent(Intent.ACTION_VIEW)
                 .setDataAndType(uri, "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         )
         return true
     }

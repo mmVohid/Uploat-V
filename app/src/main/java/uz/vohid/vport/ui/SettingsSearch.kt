@@ -10,7 +10,7 @@ data class SettingsEntry(
     val route: String,
     val keywords: String = "",
     /** Sahifa ichidagi bo'lim sarlavhasi: qidiruvdan ochilganda shu joyga o'tkazilib, ajratib ko'rsatiladi. */
-    val section: String = "",
+    val section: String = ""
 )
 
 /** Qidiruvdan ochilgan sahifada qaysi bo'lim ajratib ko'rsatilishi (bir martalik). */
@@ -77,12 +77,11 @@ object SettingsIndex {
         SettingsEntry("Ilova yangilanishini tekshirish", "Ilova haqida", SettingsRoutes.ABOUT, "yangilanish versiya reliz", section = "Yangilanishlar"),
         SettingsEntry("Yordam va qo'llanma", "Muammolarni tekshirish › Yordam", SettingsRoutes.GUIDE, "yordam qo'llanma yo'riqnoma", section = "Yordam va aloqa"),
         SettingsEntry("Xato jurnali", "Muammolarni tekshirish", SettingsRoutes.DIAG, "xato jurnal log", section = "Yordam va aloqa"),
-        SettingsEntry("Muammo haqida xabar berish (Issues)", "Muammolarni tekshirish › Yordam", SettingsRoutes.DIAG, "issues github xabar taklif muammo", section = "Yordam va aloqa"),
+        SettingsEntry("Muammo haqida xabar berish (Issues)", "Muammolarni tekshirish › Yordam", SettingsRoutes.DIAG, "issues github xabar taklif muammo", section = "Yordam va aloqa")
     )
 
     /** Apostrof, tire va registr farqlarini yo'qotadi: "Ko'p" va "kop" bir xil topiladi. */
-    fun normalize(s: String): String =
-        s.lowercase().replace(Regex("[\\u0027\\u2019\\u02BB\\u02BC\\u2018`\\-\\u2011]"), "").replace("o\u02BB", "o")
+    fun normalize(s: String): String = s.lowercase().replace(Regex("[\\u0027\\u2019\\u02BB\\u02BC\\u2018`\\-\\u2011]"), "").replace("o\u02BB", "o")
 
     /** Har bir so'z sarlavha, yo'l yoki kalit so'zlar ichida bo'lsa, qator mos keladi. Sarlavhadan boshlanganlar oldinda. */
     fun search(query: String): List<SettingsEntry> {

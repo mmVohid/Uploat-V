@@ -1,11 +1,11 @@
 package uz.vohid.vport.download
 
 import android.content.Context
+import java.io.File
+import java.io.FileOutputStream
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
-import java.io.File
-import java.io.FileOutputStream
 
 /**
  * Tugagan va yarim qolgan yuklashlar tarixini JSON fayl sifatida saqlaydi.
