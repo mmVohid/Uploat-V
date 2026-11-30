@@ -15,8 +15,6 @@ Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 <a href="../../releases/latest"><img alt="Versiya" width="120" src="https://img.shields.io/github/v/release/mmVohid/V-Port?style=flat-square&label=versiya&color=3B82F6"></a>
 </div>
 
----
-
 ## <img src="docs/icons/rocket.svg" width="26" height="26" alt=""> Tez boshlash
 
 <table>
