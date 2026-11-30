@@ -62,7 +62,7 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/ban.svg" width="28" height="28" alt=""></td>
     <td width="190" valign="middle"><b>Reklamasiz</b></td>
-    <td valign="middle">Banner ham, obuna ham, majburiy hisob ham yo'q</td>
+    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Banner ham, obuna ham, majburiy hisob ham yo'q</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/code-xml.svg" width="28" height="28" alt=""></td>
