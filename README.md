@@ -32,11 +32,13 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 </details>
 
 > **Qanday muammoni hal qiladi?**
-> Ijtimoiy tarmoqdagi yoqqan video yoki musiqani telefonga saqlash ko‘pincha ortiqcha ovoragarchilik bilan kechadi: shubhali saytlarda reklama va ro‘yxatdan o‘tish talab qilinsa, Telegram botlar majburiy obuna, navbat, fayl hajmi cheklovi hamda havolangiz bot egasiga ketishi kabi noqulayliklarni keltirib chiqaradi. V-Port bularning hammasini bitta ilovada hal qiladi — shunchaki havolani ulashasiz, video yoki MP3 to‘g‘ridan-to‘g‘ri telefoningizga tushadi. Reklamasiz, hisob ochmasdan va ma’lumotlaringizni hech kimga bermasdan.
+> Ijtimoiy tarmoqdagi yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama ko'p va ro'yxatdan o'tish so'raladi. Telegram botlar esa obuna bo'lishni, navbat kutishni talab qiladi, katta faylni yuklamaydi va havolangizni bot egasi ko'radi.
 >
-> **Nega bepul?** V-Port ochiq kodli shaxsiy loyiha. Hamma ish telefoningizning o'zida bajariladi: muallifning serveri yo'q, shuning uchun saqlash va trafik uchun xarajat ham yo'q. Reklama yoki ma'lumot sotish orqali daromad olinmaydi, yuklash dvigateli esa ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+> **V-Port buni oddiy qiladi.** Havolani ulashasiz, video yoki musiqa (MP3) telefoningizga tushadi. Reklama yo'q, ro'yxatdan o'tish yo'q, havolangiz hech kimga yuborilmaydi.
 >
-> Talablar: Android 10 va undan yuqori versiya, arm64 qurilma (zamonaviy Android smartfonlarning deyarli barchasi).
+> **Nega bepul?** Bu ochiq kodli shaxsiy loyiha. Hamma ish telefoningizda bajariladi, muallifning serveri yo'q, shuning uchun pul sarflanmaydi. Reklama yoki ma'lumot sotib daromad olinmaydi.
+>
+> **Talab:** Android 10 yoki yangisi, arm64 telefon (deyarli hamma zamonaviy telefonlar).
 
 ## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port
 
@@ -103,7 +105,7 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 <br>
 
-Ilova ochiq kodli shaxsiy loyiha. Yuklash telefoningizning o'zida bajariladi, muallifning serveri yo'q, shuning uchun saqlash va trafik uchun xarajat yo'q. Reklama yoki ma'lumot sotish orqali daromad olinmaydi. Dvigatel: ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp). Loyiha yoqsa, repoga Star bosib yoki do'stlaringizga aytib qo'llab-quvvatlashingiz mumkin.
+Bu ochiq kodli shaxsiy loyiha. Hamma ish telefoningizda bajariladi, muallifning serveri yo'q, shuning uchun pul sarflanmaydi. Reklama yoki ma'lumot sotib daromad olinmaydi. Yuklashni ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi. Ilova yoqsa, repoga Star bosing yoki do'stlaringizga ayting.
 
 </details>
 
