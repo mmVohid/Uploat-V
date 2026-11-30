@@ -19,9 +19,25 @@ Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 
 ## <img src="docs/icons/rocket.svg" width="26" height="26" alt=""> Tez boshlash
 
-| <img src="docs/icons/download.svg" width="28" height="28" alt=""><br>**1. Yuklab oling** | <img src="docs/icons/smartphone.svg" width="28" height="28" alt=""><br>**2. O'rnating** | <img src="docs/icons/arrow-down-to-line.svg" width="28" height="28" alt=""><br>**3. Yuklang** |
-|:---:|:---:|:---:|
-| [**Releases**](../../releases/latest) dan `V-Port.apk` ni oling | APK'ni oching va «Noma'lum manbalardan o'rnatish» ruxsatini bering | Havolani nusxalab V-Port'ni oching, sifatni tanlang va «Yuklash» ni bosing |
+<table>
+  <tr>
+    <td align="center" width="33%" valign="top">
+      <img src="docs/icons/download.svg" width="32" height="32" alt=""><br><br>
+      <b>1. Yuklab oling</b><br>
+      <a href="../../releases/latest/download/V-Port.apk">APK faylni</a> yuklab oling yoki <a href="../../releases/latest">Releases</a> bo'limiga o'ting
+    </td>
+    <td align="center" width="33%" valign="top">
+      <img src="docs/icons/smartphone.svg" width="32" height="32" alt=""><br><br>
+      <b>2. O'rnating</b><br>
+      APK'ni oching va «Noma'lum manbalardan o'rnatish» ruxsatini bering
+    </td>
+    <td align="center" width="33%" valign="top">
+      <img src="docs/icons/link.svg" width="32" height="32" alt=""><br><br>
+      <b>3. Yuklang</b><br>
+      Videoning havolasini nusxalab V-Port'ni oching, sifatni tanlang va «Yuklash» ni bosing
+    </td>
+  </tr>
+</table>
 
 Talablar: Android 10 va undan yuqori, arm64 qurilma (deyarli barcha zamonaviy telefonlar).
 
