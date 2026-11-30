@@ -112,7 +112,7 @@ class FeaturesTest {
 
     @Test
     fun settingsSearch_findsPages() {
-        fun routes(q: String) = SettingsIndex.search(q).map { it.route }
+        fun routes(q: String) = SettingsIndex.search(q, TestStrings::get).map { it.route }
         assertTrue(SettingsRoutes.DL_MUSIC in routes("mp3"))
         assertTrue(SettingsRoutes.DL_NETWORK in routes("wifi"))
         assertTrue(SettingsRoutes.DL_NETWORK in routes("Wi-Fi"))
@@ -253,11 +253,11 @@ class QuietHoursTest {
 class SearchIndexTest {
     @org.junit.Test
     fun searchStillFindsAndRanks() {
-        val r = SettingsIndex.search("jim soat")
+        val r = SettingsIndex.search("jim soat", TestStrings::get)
         assertTrue(r.any { it.title == "Jim soatlar" })
-        assertTrue(SettingsIndex.search("   ").isEmpty())
+        assertTrue(SettingsIndex.search("   ", TestStrings::get).isEmpty())
         // sarlavhadan boshlanganlar oldinda
-        val q = SettingsIndex.search("yangilanish")
+        val q = SettingsIndex.search("yangilanish", TestStrings::get)
         assertTrue(q.isNotEmpty())
     }
 }

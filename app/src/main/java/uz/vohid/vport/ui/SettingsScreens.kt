@@ -141,7 +141,8 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             singleLine = true,
             shape = RoundedCornerShape(20.dp)
         )
-        val results = remember(query) { SettingsIndex.search(query) }
+        val searchContext = LocalContext.current
+        val results = remember(query) { SettingsIndex.search(query) { searchContext.getString(it) } }
         if (query.isNotBlank()) {
             if (results.isEmpty()) {
                 Text(

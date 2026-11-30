@@ -17,7 +17,7 @@ class ModelsTest {
         assertNull(Retention.FOREVER.millis)
         assertEquals(24L * 3600 * 1000, Retention.HOURS_24.millis)
         assertTrue(Retention.DAYS_7.millis!! < Retention.DAYS_30.millis!!)
-        assertEquals(listOf("Cheksiz", "30 kun", "7 kun", "24 soat"), Retention.entries.map { it.label })
+        assertEquals(listOf(Retention.FOREVER, Retention.DAYS_30, Retention.DAYS_7, Retention.HOURS_24), Retention.entries.toList())
     }
 
     @Test fun downloadItemJsonRoundTrip() {
