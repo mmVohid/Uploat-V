@@ -54,7 +54,7 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/vport.jks"
             echo "KEYSTORE_FILE=$RUNNER_TEMP/vport.jks" >> "$GITHUB_ENV"
-            echo "Doimiy kalit ishlatiladi (parol uzunligi: ${#KEYSTORE_PASSWORD}, kutilgan: 24)"
+            echo "Doimiy kalit ishlatiladi"
           else
             echo "::warning::KEYSTORE_BASE64 yo'q: debug kaliti ishlatiladi, yangilash o'rnatishda muammo bo'lishi mumkin"
           fi
