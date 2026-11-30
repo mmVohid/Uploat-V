@@ -99,7 +99,7 @@ dependencies {
     implementation("androidx.profileinstaller:profileinstaller:1.4.1")
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20260814")
 
     val ytdl = "0.17.3"
     implementation("io.github.junkfood02.youtubedl-android:library:$ytdl")
