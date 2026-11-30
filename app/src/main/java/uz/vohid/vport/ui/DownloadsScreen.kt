@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.res.stringResource
 import uz.vohid.vport.R
 import androidx.compose.animation.AnimatedVisibility
@@ -159,10 +161,10 @@ fun DownloadsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .clickable { deleteFiles = !deleteFiles },
+                        .toggleable(value = deleteFiles, role = Role.Checkbox, onValueChange = { deleteFiles = it }),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    androidx.compose.material3.Checkbox(checked = deleteFiles, onCheckedChange = { deleteFiles = it })
+                    androidx.compose.material3.Checkbox(checked = deleteFiles, onCheckedChange = null)
                     Text(stringResource(R.string.downloads_screen_telefondagi_fayllar_ham_ochirilsin))
                 }
             },
@@ -468,6 +470,7 @@ private fun SwipeDownloadRow(
                 Modifier.combinedClickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
+                    onLongClickLabel = stringResource(R.string.a11y_select_item),
                     onClick = { if (selectionMode) onToggle() },
                     // Uzoq bosilsa, tugagan yuklash tanlanadi va tanlash rejimi yoqiladi
                     onLongClick = {
@@ -497,7 +500,7 @@ private fun SwipeDownloadRow(
                     Modifier
                         .matchParentSize()
                         .clip(RoundedCornerShape(20.dp))
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onToggle() },
+                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Checkbox) { onToggle() },
                 )
             }
             if (selected) {

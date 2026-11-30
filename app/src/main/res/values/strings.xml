@@ -2,6 +2,15 @@
 <resources>
     <string name="app_name">V-Port</string>
 
+    <!-- accessibility -->
+    <string name="a11y_select_item">Tanlash</string>
+
+    <!-- manifest -->
+    <string name="label_share_open_app">Ilovani ochish</string>
+    <string name="label_clipboard_download">Buferdan yuklash</string>
+    <string name="label_quick_video">Tezkor video yuklash</string>
+    <string name="label_quick_music">Tezkor musiqa yuklash</string>
+
     <!-- common -->
     <string name="common_bekor_qilish">Bekor qilish</string>
     <string name="common_hech_narsa_topilmadi">Hech narsa topilmadi</string>

@@ -1,5 +1,7 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.res.stringResource
 import uz.vohid.vport.R
 import android.content.ActivityNotFoundException
@@ -663,7 +665,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .clickable(onClick = onPickEntries)
+                        .clickable(role = Role.Button, onClick = onPickEntries)
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -949,7 +951,7 @@ private fun BulkRow(url: String, checked: Boolean, selectable: Boolean, onToggle
         modifier = modifier
             .fillMaxWidth()
             .glass(RoundedCornerShape(16.dp))
-            .let { if (selectable) it.clickable(onClick = onToggle) else it }
+            .let { if (selectable) it.toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() }) else it }
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1007,9 +1009,11 @@ private fun PlaylistPickerSheet(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {
-                                selected = if (e.index in selected) selected - e.index else selected + e.index
-                            }
+                            .toggleable(
+                                value = e.index in selected,
+                                role = Role.Checkbox,
+                                onValueChange = { on -> selected = if (on) selected + e.index else selected - e.index },
+                            )
                             .padding(horizontal = 20.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import uz.vohid.vport.R
 import android.net.Uri
@@ -315,7 +316,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {
+                            .clickable(role = Role.Button) {
                                 PlayerConnection.controller?.run {
                                     seekToDefaultPosition(i)
                                     play()
@@ -355,7 +356,7 @@ fun MiniPlayer(onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
             .padding(horizontal = side, vertical = 8.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .clickable { st.mediaId?.let(onOpen) },
+            .clickable(role = Role.Button) { st.mediaId?.let(onOpen) },
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         tonalElevation = 6.dp,
         shadowElevation = 8.dp,

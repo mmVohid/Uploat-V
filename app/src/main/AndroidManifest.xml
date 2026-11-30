@@ -40,7 +40,7 @@
             android:name=".OpenShareAlias"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Ilovani ochish"
+            android:label="@string/label_share_open_app"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -53,7 +53,7 @@
             android:name=".quick.ClipboardDownloadActivity"
             android:exported="false"
             android:excludeFromRecents="true"
-            android:label="Buferdan yuklash"
+            android:label="@string/label_clipboard_download"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
@@ -68,7 +68,7 @@
             android:name=".quick.ClipboardTileService"
             android:exported="true"
             android:icon="@drawable/ic_stat_penguin"
-            android:label="Buferdan yuklash"
+            android:label="@string/label_clipboard_download"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
@@ -82,7 +82,7 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Tezkor video yuklash"
+            android:label="@string/label_quick_video"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
@@ -98,7 +98,7 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Tezkor musiqa yuklash"
+            android:label="@string/label_quick_music"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
