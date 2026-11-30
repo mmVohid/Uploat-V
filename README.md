@@ -9,7 +9,7 @@
 
 Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 
-<a href="https://t.me/Vohidbrend"><img alt="Telegram" height="60" src="https://img.shields.io/badge/Telegram_kanal-229ED9?style=flat-square&logo=telegram&logoColor=white"></a>
+<a href="https://t.me/Vohidbrend"><img alt="Telegram" height="60" src="https://img.shields.io/badge/Telegram-229ED9?style=flat-square&logo=telegram&logoColor=white"></a>
 <a href="../../releases/latest/download/V-Port.apk"><img alt="APK yuklab olish" height="60" src="docs/btn-apk.svg"></a>
 <a href="../../issues/new/choose"><img alt="Xato yoki g'oya yuborish" height="60" src="https://img.shields.io/badge/Xato_yuborish-3B3F47?style=flat-square&logo=github&logoColor=white"></a>
 <a href="../../releases/latest"><img alt="Versiya" height="60" src="https://img.shields.io/github/v/release/mmVohid/V-Port?style=flat-square&label=versiya&color=3B82F6"></a>
