@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "uz.vohid.uploatv.baselineprofile"
+    namespace = "uz.vohid.vport.baselineprofile"
     compileSdk = 35
 
     defaultConfig {

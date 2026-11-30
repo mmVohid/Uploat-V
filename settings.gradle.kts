@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Uploat-V"
+rootProject.name = "V-Port"
 include(":app")
 include(":baselineprofile")

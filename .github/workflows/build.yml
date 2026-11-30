@@ -52,8 +52,8 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/uploatv.jks"
-            echo "KEYSTORE_FILE=$RUNNER_TEMP/uploatv.jks" >> "$GITHUB_ENV"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/vport.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/vport.jks" >> "$GITHUB_ENV"
             echo "Doimiy kalit ishlatiladi (parol uzunligi: ${#KEYSTORE_PASSWORD}, kutilgan: 24)"
           else
             echo "::warning::KEYSTORE_BASE64 yo'q: debug kaliti ishlatiladi, yangilash o'rnatishda muammo bo'lishi mumkin"
@@ -70,12 +70,12 @@ jobs:
           "$BT/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk | grep "SHA-256"
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Uploat-V.apk
+        run: cp app/build/outputs/apk/release/app-release.apk V-Port.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Uploat-V-apk
-          path: Uploat-V.apk
+          name: V-Port-apk
+          path: V-Port.apk
 
       # Release faqat versiya berilganda chiqadi: v* tag push qilinganda yoki Actions -> Run workflow
       # orqali versiya kiritilganda. main'ga oddiy push faqat APK yig'adi (Actions -> Artifacts),
@@ -88,8 +88,8 @@ jobs:
           TAG="v$VERSION_NAME"
           # GitHub yuklashda vaqti-vaqti bilan xato beradi (APK katta): 3 marta urinadi
           for i in 1 2 3; do
-            if gh release create "$TAG" Uploat-V.apk --latest --target "$GITHUB_SHA" \
-                 --title "Uploat-V $VERSION_NAME" \
+            if gh release create "$TAG" V-Port.apk --latest --target "$GITHUB_SHA" \
+                 --title "V-Port $VERSION_NAME" \
                  --notes "Barqaror versiya $VERSION_NAME. Commit: ${GITHUB_SHA::7}"; then
               exit 0
             fi

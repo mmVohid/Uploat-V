@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "uz.vohid.uploatv"
+    namespace = "uz.vohid.vport"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "uz.vohid.uploatv"
+        applicationId = "uz.vohid.vport"
         minSdk = 29
         targetSdk = 35
         // versionCode: CI build raqami (har build'da oshadi, eski versiya ustiga o'rnatish mumkin).
@@ -32,7 +32,7 @@ android {
 
     signingConfigs {
         if (hasReleaseKey) {
-            create("uploatv") {
+            create("vport") {
                 storeFile = releaseKeystore
                 storePassword = releasePassword
                 keyAlias = "uploatv"
@@ -46,7 +46,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "uploatv" else "debug")
+            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "vport" else "debug")
         }
     }
 

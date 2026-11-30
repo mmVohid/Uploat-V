@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/logo.png" width="120" alt="Uploat-V logosi">
+  <img src="docs/logo.png" width="120" alt="V-Port logosi">
 </p>
 
-<h1 align="center">Uploat-V</h1>
+<h1 align="center">V-Port</h1>
 
 <p align="center">
   Android uchun yengil, ishonchli <b>video yuklovchi</b>.<br>
@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/Uploat-V.apk"><img alt="APK yuklab olish" src="https://img.shields.io/badge/APK_yuklab_olish-Uploat--V-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="../../releases/latest/download/V-Port.apk"><img alt="APK yuklab olish" src="https://img.shields.io/badge/APK_yuklab_olish-V--Port-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Versiya" src="https://img.shields.io/github/v/release/mmVohid/Uploat-V?label=versiya"></a>
+  <a href="../../releases/latest"><img alt="Versiya" src="https://img.shields.io/github/v/release/mmVohid/V-Port?label=versiya"></a>
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white">
-  <a href="LICENSE"><img alt="Litsenziya" src="https://img.shields.io/github/license/mmVohid/Uploat-V?label=litsenziya"></a>
-  <a href="../../actions/workflows/build.yml"><img alt="Build" src="https://github.com/mmVohid/Uploat-V/actions/workflows/build.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Litsenziya" src="https://img.shields.io/github/license/mmVohid/V-Port?label=litsenziya"></a>
+  <a href="../../actions/workflows/build.yml"><img alt="Build" src="https://github.com/mmVohid/V-Port/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
 <p align="center">
@@ -88,8 +88,8 @@
 ## Qanday ishlatiladi
 
 1. Videoning havolasini nusxalang (YouTube, Instagram va boshqa ilovada «Havolani nusxalash»).
-2. Uploat-V'ni oching: nusxalangan havolani ilova o'zi taklif qiladi, yoki o'zingiz joylang. Boshqa ilovadan «Ulashish» → «Tezkor yuklash» ni tanlasangiz, Uploat-V ochilmasdan fonda yuklaydi.
-3. Sifatni tanlab «Yuklash» ni bosing. Tugagach bildirishnoma keladi, video `Download/Uploat-V` papkasida bo'ladi.
+2. V-Port'ni oching: nusxalangan havolani ilova o'zi taklif qiladi, yoki o'zingiz joylang. Boshqa ilovadan «Ulashish» → «Tezkor yuklash» ni tanlasangiz, V-Port ochilmasdan fonda yuklaydi.
+3. Sifatni tanlab «Yuklash» ni bosing. Tugagach bildirishnoma keladi, video `Download/V-Port` papkasida bo'ladi.
 
 ### Buferdan yuklash (v1.1.0)
 
@@ -115,7 +115,7 @@ Bildirishnoma yuklash tugaganini bildirish uchun. Batareya cheklovisiz ishlash e
 Yuklash to'xtaydi va internet qaytganda o'zi davom etadi, boshidan boshlamaydi.
 
 **Videolar qayerda saqlanadi?**
-`Download/Uploat-V` papkasida. Sozlamalarda boshqa papkani tanlash mumkin.
+`Download/V-Port` papkasida. Sozlamalarda boshqa papkani tanlash mumkin.
 
 </details>
 
@@ -136,7 +136,7 @@ O'zbekcha (mavjud) · English (tez orada)
 
 ## O'rnatish
 
-1. [**Releases**](../../releases/latest) bo'limidan `Uploat-V.apk` ni yuklab oling.
+1. [**Releases**](../../releases/latest) bo'limidan `V-Port.apk` ni yuklab oling.
 2. APK'ni oching va «Noma'lum manbalardan o'rnatish» ruxsatini bering.
 3. Birinchi ochilganda ilova bildirishnoma va xotira ruxsatlarini so'raydi.
 
@@ -151,7 +151,7 @@ Rasmiy relizlar doimiy kalit bilan imzolangan. Imzo barmoq izi (SHA-256):
 CD:2D:5B:34:FD:78:C5:77:71:EC:37:63:94:63:0F:55:DC:0F:56:72:89:E3:90:57:CC:EC:89:A8:78:FD:BD:FD
 ```
 
-Tekshirish: `apksigner verify --print-certs Uploat-V.apk`. Boshqa barmoq izi chiqsa, bu rasmiy APK emas, o'rnatmang.
+Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqsa, bu rasmiy APK emas, o'rnatmang.
 
 </details>
 
@@ -173,7 +173,7 @@ JDK 17 kerak. Yangi versiya chiqarish: Actions → Build APK → Run workflow, v
 
 [GPL-3.0](LICENSE)
 
-Uploat-V faqat shaxsiy foydalanish uchun. Videolarni yuklashda kontent egalarining huquqlari va saytlarning foydalanish qoidalariga rioya qiling: mas'uliyat foydalanuvchida.
+V-Port faqat shaxsiy foydalanish uchun. Videolarni yuklashda kontent egalarining huquqlari va saytlarning foydalanish qoidalariga rioya qiling: mas'uliyat foydalanuvchida.
 
 ## Minnatdorchilik
 
