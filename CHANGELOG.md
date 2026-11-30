@@ -61,4 +61,4 @@ Birinchi rasmiy reliz. Ilova nomi **V-Port**.
 - **Play Protect bilan muammo yo'q.** Maxsus imkoniyatlar xizmati olib tashlandi: faqat plitka va doimiy tugma qoldi.
 - **Barqaror ishlash.** Tarix xavfsiz yoziladi, ro'yxatlar kamroq qayta chiziladi, surish foni faqat surish paytida ko'rinadi.
 
-> **Eslatma:** ilova nomi Uploat-V dan V-Port ga o'zgargani uchun paket nomi ham yangilangan. Eski Uploat-V ustiga o'rnatilmaydi, sozlamalar va yuklashlar ro'yxati ko'chmaydi.
+> **Muallif: Muhammadamin (Vohid)**
