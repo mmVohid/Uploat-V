@@ -34,6 +34,8 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 > **Qanday muammoni hal qiladi?**
 > Ijtimoiy tarmoqdagi yoqqan video yoki musiqani telefonga saqlash ko‘pincha ortiqcha ovoragarchilik bilan kechadi: shubhali saytlarda reklama va ro‘yxatdan o‘tish talab qilinsa, Telegram botlar majburiy obuna, navbat, fayl hajmi cheklovi hamda havolangiz bot egasiga ketishi kabi noqulayliklarni keltirib chiqaradi. V-Port bularning hammasini bitta ilovada hal qiladi — shunchaki havolani ulashasiz, video yoki MP3 to‘g‘ridan-to‘g‘ri telefoningizga tushadi. Reklamasiz, hisob ochmasdan va ma’lumotlaringizni hech kimga bermasdan.
 >
+> **Nega bepul?** V-Port ochiq kodli shaxsiy loyiha. Hamma ish telefoningizning o'zida bajariladi: muallifning serveri yo'q, shuning uchun saqlash va trafik uchun xarajat ham yo'q. Reklama yoki ma'lumot sotish orqali daromad olinmaydi, yuklash dvigateli esa ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+>
 > Talablar: Android 10 va undan yuqori versiya, arm64 qurilma (zamonaviy Android smartfonlarning deyarli barchasi).
 
 ## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port
@@ -95,6 +97,15 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 - Cookie, tarix va sozlamalar faqat telefoningizda saqlanadi. Xato jurnalini faqat o'zingiz xohlasangiz yuborasiz.
 
 ## <img src="docs/icons/circle-help.svg" width="26" height="26" alt=""> Tez-tez so'raladigan savollar
+
+<details>
+<summary><b>Nega V-Port bepul</b></summary>
+
+<br>
+
+Ilova ochiq kodli shaxsiy loyiha. Yuklash telefoningizning o'zida bajariladi, muallifning serveri yo'q, shuning uchun saqlash va trafik uchun xarajat yo'q. Reklama yoki ma'lumot sotish orqali daromad olinmaydi. Dvigatel: ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp). Loyiha yoqsa, repoga Star bosib yoki do'stlaringizga aytib qo'llab-quvvatlashingiz mumkin.
+
+</details>
 
 <details>
 <summary><b>Instagram yoki boshqa sayt «kirish kerak» deydi</b></summary>
