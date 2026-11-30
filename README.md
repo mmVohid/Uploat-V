@@ -85,21 +85,73 @@ Yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama va ro'yxatdan o'ti
 
 ## <img src="docs/icons/layers.svg" width="26" height="26" alt=""> Imkoniyatlar
 
-| | Imkoniyat | Tafsilot |
-|---|---|---|
-| <img src="docs/icons/clapperboard.svg" width="20" height="20" alt=""> | Video va audio | Havola orqali video yoki faqat ovoz (MP3). 360p dan 1080p gacha, fayl hajmi oldindan ko'rinadi |
-| <img src="docs/icons/download.svg" width="20" height="20" alt=""> | Qulay yuklash | Playlistlar, videoning bir qismini yuklash, fon rejimi (bir vaqtda 2 tagacha) |
-| <img src="docs/icons/circle-pause.svg" width="20" height="20" alt=""> | Pauza va davom | Uzilgan yuklash internet qaytganda o'zi davom etadi, boshidan boshlanmaydi |
-| <img src="docs/icons/clipboard-paste.svg" width="20" height="20" alt=""> | Buferdan yuklash | Tezkor sozlamalardagi plitka yoki bildirishnomadagi tugma |
-| <img src="docs/icons/music.svg" width="20" height="20" alt=""> | Ichki pleer | Video va musiqa alohida sahifalarda, navbat, tezlik va uyqu taymeri |
-| <img src="docs/icons/search.svg" width="20" height="20" alt=""> | Yuklashlar | Qidiruv, tartiblash, bir nechta faylni tanlab ulashish yoki o'chirish |
-| <img src="docs/icons/bell.svg" width="20" height="20" alt=""> | Bildirishnomalar | Jim soatlar, tovush tanlash, xabarda Pauza/Bekor qilish tugmalari |
-| <img src="docs/icons/file-pen.svg" width="20" height="20" alt=""> | Fayl nomi | O'z shabloningiz: `{uploader} - {title}` kabi |
-| <img src="docs/icons/refresh-cw.svg" width="20" height="20" alt=""> | yt-dlp yangilash | Barqaror, Nightly yoki Master kanali va oldingi versiyaga qaytish |
-| <img src="docs/icons/cookie.svg" width="20" height="20" alt=""> | Kirish talab qiladigan saytlar | Cookies orqali kirish yoki `cookies.txt` import |
-| <img src="docs/icons/lock-keyhole.svg" width="20" height="20" alt=""> | Qulflash | Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopish |
-| <img src="docs/icons/sun-moon.svg" width="20" height="20" alt=""> | Ko'rinish | Yorug' va qorong'i mavzu; sozlamalarda qidiruv va «?» qo'llanma |
-| <img src="docs/icons/circle-arrow-up.svg" width="20" height="20" alt=""> | Ilova ichida yangilash | Yangi versiya imzosi tekshirilib o'rnatiladi |
+<table width="100%">
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/clapperboard.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Video va audio</b></td>
+    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Video yoki faqat musiqa (MP3). Sifatni o'zingiz tanlaysiz, fayl hajmi oldindan ko'rinadi</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/download.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Qulay yuklash</b></td>
+    <td valign="middle">Playlist yoki videoning bir qismini yuklash. Fonda 2 tagacha yuklash</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/circle-pause.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Pauza va davom</b></td>
+    <td valign="middle">Internet uzilsa, yuklash qaytganda o'zi davom etadi</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/clipboard-paste.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Buferdan yuklash</b></td>
+    <td valign="middle">Nusxalangan havolani tezkor sozlamalar plitkasi yoki bildirishnoma orqali yuklang</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/music.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Ichki pleer</b></td>
+    <td valign="middle">Video va musiqani ilovaning o'zida ko'ring va tinglang, uyqu taymeri bor</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/search.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Yuklashlar</b></td>
+    <td valign="middle">Qidirish, tartiblash, bir nechta faylni ulashish yoki o'chirish</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/bell.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Bildirishnomalar</b></td>
+    <td valign="middle">Jim soatlar, tovush tanlash, xabarda Pauza va Bekor qilish tugmalari</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/file-pen.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Fayl nomi</b></td>
+    <td valign="middle">Nomini o'zingiz belgilaysiz, masalan: <code>{uploader} - {title}</code></td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/refresh-cw.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>yt-dlp yangilash</b></td>
+    <td valign="middle">Yangi yoki oldingi versiyani tanlaysiz</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/cookie.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Kirish talab qiladigan saytlar</b></td>
+    <td valign="middle">Hisobingiz bilan kirib yuklash (cookies)</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/lock-keyhole.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Qulflash</b></td>
+    <td valign="middle">Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yoping</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/sun-moon.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Ko'rinish</b></td>
+    <td valign="middle">Yorug' va qorong'i mavzu</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/circle-arrow-up.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Ilova ichida yangilash</b></td>
+    <td valign="middle">Yangi versiya imzosi tekshirilib o'rnatiladi</td>
+  </tr>
+</table>
 
 **Qaysi saytlar ishlaydi?** YouTube, Instagram, TikTok, Facebook, X (Twitter), Vimeo, Reddit va yt-dlp qo'llab-quvvatlaydigan boshqa ko'plab saytlar ([to'liq ro'yxat](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)). Saytlar o'zgarib turgani uchun ba'zan biri vaqtincha ishlamay qolishi mumkin: bunday paytda yt-dlp ni yangilang.
 
