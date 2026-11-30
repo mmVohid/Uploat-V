@@ -5,7 +5,7 @@
 <h1 align="center">V-Port</h1>
 
 <p align="center">
-  Istalgan platformangizdan Video, Audio xavfsiz ishonchli yuklovchi <b>Reklama va Obunalarsiz</b>.<br>
+  Istalgan saytdan video va audio yuklang: <b>bepul, reklamasiz, hisobsiz</b>.<br>
   Dvigatel: <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> · Kotlin · Jetpack Compose
 </p>
 
@@ -21,15 +21,37 @@
 </p>
 
 <p align="center">
+  <a href="../../releases"><img alt="Yuklab olishlar" src="https://img.shields.io/github/downloads/mmVohid/V-Port/total?label=yuklab%20olishlar"></a>
+  <a href="../../commits/main"><img alt="Oxirgi yangilanish" src="https://img.shields.io/github/last-commit/mmVohid/V-Port?label=oxirgi%20yangilanish"></a>
+  <a href="../../stargazers"><img alt="Yulduzchalar" src="https://img.shields.io/github/stars/mmVohid/V-Port?style=flat&label=yulduzcha"></a>
+</p>
+
+<p align="center">
+  <a href="https://t.me/Vohidbrend">📣 Telegram kanal</a> ·
+  <a href="../../issues/new/choose">🐞 Xato yoki g'oya yuborish</a> ·
+  <a href="CHANGELOG.md">📝 O'zgarishlar</a>
+</p>
+
+<p align="center">
   <a href="#imkoniyatlar">Imkoniyatlar</a> ·
+  <a href="#nega-v-port">Nega V-Port</a> ·
   <a href="#qanday-ishlatiladi">Qanday ishlatiladi</a> ·
   <a href="#qanday-tuzilgan">Tuzilishi</a> ·
   <a href="#ornatish">O'rnatish</a> ·
+  <a href="#maxfiylik-va-xavfsizlik">Maxfiylik</a> ·
   <a href="#tez-tez-soraladigan-savollar">Savollar</a> ·
   <a href="#litsenziya">Litsenziya</a>
 </p>
 
 ---
+
+## Nega V-Port?
+
+- **Reklama yo'q.** Banner ham, obuna ham, majburiy hisob ham yo'q.
+- **Ochiq kod.** Butun kod shu repoda: o'qib tekshirish mumkin (GPL-3.0).
+- **Ma'lumotingiz sizda.** Hech narsa muallif serveriga yuborilmaydi.
+- **Doim ishlaydi.** Sayt o'zgarib yuklash buzilsa, yt-dlp ni ilovaning o'zida yangilaysiz.
+- **Tez va qulay.** Boshqa ilovadan «Ulashish» orqali bir bosishda yuklanadi.
 
 ## Imkoniyatlar
 
@@ -58,10 +80,6 @@
 2. V-Port'ni oching: nusxalangan havolani ilova o'zi taklif qiladi, yoki o'zingiz joylang. Boshqa ilovadan «Ulashish» → «Tezkor yuklash» ni tanlasangiz, V-Port ochilmasdan fonda yuklaydi.
 3. Sifatni tanlab «Yuklash» ni bosing. Tugagach bildirishnoma keladi, video `Download/V-Port` papkasida bo'ladi.
 
-### Buferdan yuklash (v1.1.0)
-
-Android 10+ orqa fondagi ilovaga buferni o'qishga ruxsat bermaydi va Play Protect maxsus ruxsatli ilovalarni to'sadi, shu sabab xavfsiz yo'l tanlandi: Sozlamalar → Maxfiylik → «Bildirishnomada tugma» ni yoqing yoki Tezkor sozlamalarga «Buferdan yuklash» plitkasini qo'shing. Havolani nusxalab, shuni bosasiz va «Yuklaymi?» savoliga «Ha» deysiz.
-
 ## Qaysi saytlar ishlaydi
 
 YouTube, Instagram, TikTok, Facebook, X (Twitter), Vimeo, Reddit va yt-dlp qo'llab-quvvatlaydigan boshqa ko'plab saytlar ([to'liq ro'yxat](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)). Saytlar o'zgarib turgani uchun ba'zan biror sayt vaqtincha ishlamay qolishi mumkin: bunday paytda yt-dlp ni yangilash yordam beradi.
@@ -81,21 +99,28 @@ Bildirishnoma yuklash tugaganini bildirish uchun. Batareya cheklovisiz ishlash e
 **Internet uzilib qolsa nima bo'ladi?**
 Yuklash to'xtaydi va internet qaytganda o'zi davom etadi, boshidan boshlamaydi.
 
+**Buferdan yuklash qanday ishlaydi?**
+Android 10+ orqa fondagi ilovaga buferni o'qishga ruxsat bermaydi, shu sabab xavfsiz yo'l tanlandi: Sozlamalar → Maxfiylik → «Bildirishnomada tugma» ni yoqing yoki Tezkor sozlamalarga «Buferdan yuklash» plitkasini qo'shing. Havolani nusxalab shuni bosasiz va «Yuklaymi?» savoliga «Ha» deysiz.
+
+**Cheklovlar bormi?**
+- APK hajmi taxminan 80 MB: ichida yt-dlp va ffmpeg bor.
+- Faqat arm64 qurilmalar (deyarli barcha zamonaviy telefonlar) va Android 10 yoki yangisi.
+- Instagram kabi saytlar ba'zan kirishni talab qiladi (Sozlamalar → Cookies). Saytlar o'zgarib turgani uchun ba'zan yt-dlp yangilanishini kutish kerak.
+- Audio faqat MP3 ko'rinishida yuklanadi.
+- Play Market'da yo'q: yangi versiya chiqsa «Ilova haqida» da yangilash kartasi chiqadi yoki APK'ni Releases'dan yuklaysiz.
+
 **Videolar qayerda saqlanadi?**
 `Download/V-Port` papkasida. Sozlamalarda boshqa papkani tanlash mumkin.
 
 </details>
 
-<details>
-<summary><h2>Cheklovlar</h2></summary>
+## Maxfiylik va xavfsizlik
 
-- **APK hajmi taxminan 80 MB:** ichida yt-dlp va ffmpeg bor.
-- **Faqat arm64 qurilmalar** (deyarli barcha zamonaviy telefonlar) va Android 10 yoki yangisi.
-- **Instagram kabi saytlar** ba'zan kirishni talab qiladi: Sozlamalar → Cookies orqali kirsangiz ishlaydi. Saytlar o'zgarib turgani uchun ba'zan yt-dlp yangilanishini kutish kerak bo'ladi.
-- **Audio MP3 ko'rinishida** yuklanadi; boshqa audio formatlar tanlanmaydi.
-- **Play Market'da yo'q:** yangi versiya chiqsa, «Ilova haqida» da yangilash kartasi chiqadi yoki APK'ni Releases'dan yuklaysiz.
-
-</details>
+- Ilovada reklama, statistika yoki xatolarni yig'uvchi kutubxona yo'q. Muallif serveri ham yo'q.
+- Internet faqat videoni yuklash uchun (siz bergan havola va uning sayti) hamda yt-dlp va ilova yangilanishini GitHub'dan tekshirish uchun ishlatiladi.
+- Cookie, tarix va sozlamalar faqat telefoningizda saqlanadi. Xato jurnalini siz o'zingiz xohlasangiz yuborasiz.
+- Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopib qo'yish mumkin.
+- Rasmiy APK imzosi quyida «APK haqiqiyligini tekshirish» bo'limida.
 
 ## Tillar
 
