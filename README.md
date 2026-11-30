@@ -31,50 +31,6 @@
 
 ---
 
-## Ilova ko'rinishi
-
-<table>
-  <tr>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-1-bosh-sahifa.jpg"><img src="docs/screenshots/1-bosh-sahifa.jpg" width="190" alt="Bosh sahifa"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-2-sifat.jpg"><img src="docs/screenshots/2-sifat.jpg" width="190" alt="Sifat tanlash"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-3-yuklash.jpg"><img src="docs/screenshots/3-yuklash.jpg" width="190" alt="Yuklash jarayoni"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-4-yuklashlar.jpg"><img src="docs/screenshots/4-yuklashlar.jpg" width="190" alt="Yuklashlar"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-5-sozlamalar.jpg"><img src="docs/screenshots/5-sozlamalar.jpg" width="190" alt="Sozlamalar"></picture></td>
-  </tr>
-  <tr>
-    <td align="center">Bosh sahifa</td>
-    <td align="center">Sifat tanlash</td>
-    <td align="center">Yuklash jarayoni</td>
-    <td align="center">Yuklashlar</td>
-    <td align="center">Sozlamalar</td>
-  </tr>
-</table>
-
-<sub>Rasmlar GitHub mavzusiga qarab yorug' yoki qorong'i ko'rinadi. Namuna video: Blender Foundation kanalidan.</sub>
-
-<details>
-<summary><b>Sozlamalar skrinshotlari</b></summary>
-<br>
-
-<table>
-  <tr>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-6-maxfiylik.jpg"><img src="docs/screenshots/6-maxfiylik.jpg" width="190" alt="Maxfiylik va xavfsizlik"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-7-dvigatel.jpg"><img src="docs/screenshots/7-dvigatel.jpg" width="190" alt="Dvigatel"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-8a-malumotlar-1.jpg"><img src="docs/screenshots/8a-malumotlar-1.jpg" width="190" alt="Ma'lumotlar va xotira (1)"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-8b-malumotlar-2.jpg"><img src="docs/screenshots/8b-malumotlar-2.jpg" width="190" alt="Ma'lumotlar va xotira (2)"></picture></td>
-    <td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-9-ilova-haqida.jpg"><img src="docs/screenshots/9-ilova-haqida.jpg" width="190" alt="Ilova haqida"></picture></td>
-  </tr>
-  <tr>
-    <td align="center">Maxfiylik va xavfsizlik</td>
-    <td align="center">Dvigatel</td>
-    <td align="center">Ma'lumotlar va xotira (1)</td>
-    <td align="center">Ma'lumotlar va xotira (2)</td>
-    <td align="center">Ilova haqida</td>
-  </tr>
-</table>
-
-</details>
-
 ## Imkoniyatlar
 
 **Yuklash**
