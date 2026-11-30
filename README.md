@@ -159,9 +159,35 @@ Yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama va ro'yxatdan o'ti
 
 ## <img src="docs/icons/shield-check.svg" width="26" height="26" alt=""> Maxfiylik va xavfsizlik
 
-- Ilovada reklama, statistika yoki xatolarni yig'uvchi kutubxona yo'q. Muallif serveri ham yo'q.
-- Internet faqat videoni yuklash uchun (siz bergan havola va uning sayti) hamda yt-dlp va ilova yangilanishini GitHub'dan tekshirish uchun ishlatiladi.
-- Cookie, tarix va sozlamalar faqat telefoningizda saqlanadi. Xato jurnalini faqat o'zingiz xohlasangiz yuborasiz.
+<table width="100%">
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/eye-off.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Kuzatuv yo'q</b></td>
+    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Reklama ham, statistika ham, xatolarni yig'uvchi kutubxona ham yo'q</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/lock.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Serverimiz yo'q</b></td>
+    <td valign="middle">Muallifning serveri yo'q, shuning uchun ma'lumotingiz hech kimga yuborilmaydi</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/smartphone.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Hammasi telefoningizda</b></td>
+    <td valign="middle">Cookie, tarix va sozlamalar faqat telefoningizda saqlanadi</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/globe.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Internet kam ishlatiladi</b></td>
+    <td valign="middle">Faqat videoni yuklash uchun (siz bergan havola va uning sayti) hamda yangilanishni GitHub'dan tekshirish uchun</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/send.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Xato yuborish ixtiyoriy</b></td>
+    <td valign="middle">Xato jurnalini faqat o'zingiz xohlasangiz yuborasiz</td>
+  </tr>
+</table>
+
+Ishonmasangiz, tekshirib ko'ring: kod ochiq, ilova so'raydigan ruxsatlar [`AndroidManifest.xml`](app/src/main/AndroidManifest.xml) da ochiq yozilgan.
 
 ## <img src="docs/icons/circle-help.svg" width="26" height="26" alt=""> Tez-tez so'raladigan savollar
 
@@ -170,7 +196,7 @@ Yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama va ro'yxatdan o'ti
 
 <br>
 
-Muallif Vohid bu muammodan o'zi zerikkan va boshqa ilovalarda o'ziga kerakli imkoniyatlarni topmagan, shuning uchun telefonda mustaqil ishlaydigan ilovani o'zi yaratdi. Muallifning serveri yo'q, reklama yoki ma'lumot sotib daromad ham olinmaydi. Yuklashni ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi. Ilova yoqsa, repoga Star bosing yoki do'stlaringizga ayting.
+Muallif Vohid ilovani o'zi uchun yaratgan va reklama yoki ma'lumot sotib daromad olmaydi. Serveri ham yo'q, shuning uchun xarajat ham yo'q. Yuklashni ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi. Yoqsa, repoga Star bosing yoki do'stlaringizga ayting.
 
 </details>
 
@@ -179,7 +205,7 @@ Muallif Vohid bu muammodan o'zi zerikkan va boshqa ilovalarda o'ziga kerakli imk
 
 <br>
 
-Sozlamalar → Cookies bo'limida o'sha saytga kiring yoki brauzerdan saqlangan `cookies.txt` faylini import qiling. Ilova sizning nomingizdan yuklaydi. Parol saqlanmaydi, faqat kirish belgisi (cookie) saqlanadi.
+Sozlamalar → Cookies bo'limida o'sha saytga kiring. Parol saqlanmaydi, faqat kirganingizni bildiruvchi belgi (cookie) saqlanadi.
 
 </details>
 
@@ -188,7 +214,7 @@ Sozlamalar → Cookies bo'limida o'sha saytga kiring yoki brauzerdan saqlangan `
 
 <br>
 
-Sozlamalardan yt-dlp ni yangilang (bosh sahifadagi sariq kartochka ham shuni qiladi). Yordam bermasa, Sozlamalar → Muammolarni tekshirish → «Xato jurnali» → Nusxalash va [shu yerga](../../issues/new/choose) yuboring.
+Avval Sozlamalardan yt-dlp ni yangilang. Yordam bermasa, Sozlamalar → Muammolarni tekshirish → «Xato jurnali» dan nusxa olib, [shu yerga](../../issues/new/choose) yuboring.
 
 </details>
 
@@ -206,7 +232,7 @@ Yuklash to'xtaydi va internet qaytganda o'zi davom etadi, boshidan boshlamaydi.
 
 <br>
 
-Android 10+ orqa fondagi ilovaga buferni o'qishga ruxsat bermaydi, shu sabab xavfsiz yo'l tanlandi: Sozlamalar → Maxfiylik → «Bildirishnomada tugma» ni yoqing yoki Tezkor sozlamalarga «Buferdan yuklash» plitkasini qo'shing. Havolani nusxalab shuni bosasiz va «Yuklaymi?» savoliga «Ha» deysiz.
+Havolani nusxalab, bildirishnomadagi tugmani yoki Tezkor sozlamalardagi «Buferdan yuklash» plitkasini bosasiz. Tugma Sozlamalar → Maxfiylik dan yoqiladi. Android 10 dan boshlab ilova buferni o'zi o'qiy olmaydi, shuning uchun shunday.
 
 </details>
 
@@ -215,7 +241,7 @@ Android 10+ orqa fondagi ilovaga buferni o'qishga ruxsat bermaydi, shu sabab xav
 
 <br>
 
-Bildirishnoma yuklash tugaganini bildirish uchun. Batareya cheklovisiz ishlash esa ekran o'chiq paytda yuklash to'xtab qolmasligi uchun. Ikkalasini ham Sozlamalardan o'chirib qo'yish mumkin.
+Bildirishnoma yuklash tugaganini bildiradi. Batareya ruxsati esa ekran o'chganda yuklash to'xtab qolmasligi uchun kerak. Ikkalasini ham o'chirib qo'ysangiz bo'ladi.
 
 </details>
 
@@ -234,9 +260,10 @@ Bildirishnoma yuklash tugaganini bildirish uchun. Batareya cheklovisiz ishlash e
 <br>
 
 - APK hajmi taxminan 80 MB: ichida yt-dlp va ffmpeg bor.
-- Instagram kabi saytlar ba'zan kirishni talab qiladi (Sozlamalar → Cookies). Saytlar o'zgarib turgani uchun ba'zan yt-dlp yangilanishini kutish kerak.
+- Instagram kabi saytlar ba'zan kirishni talab qiladi (Sozlamalar → Cookies).
+- Sayt o'zgarsa, yuklash vaqtincha to'xtashi mumkin: yt-dlp ni yangilang.
 - Audio faqat MP3 ko'rinishida yuklanadi.
-- Play Market'da yo'q: yangi versiya chiqsa «Ilova haqida» da yangilash kartasi chiqadi yoki APK'ni Releases'dan yuklaysiz.
+- Play Market'da yo'q: APK'ni shu yerdan yuklaysiz, yangilanishni ilovaning o'zi bildiradi.
 
 </details>
 
