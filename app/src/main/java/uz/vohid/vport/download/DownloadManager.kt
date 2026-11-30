@@ -47,9 +47,6 @@ object DownloadManager {
 
     private const val HISTORY_LIMIT = 100
     private const val UI_INTERVAL_MS = 500L
-    private val ITEM_REGEX = Regex("""Downloading item (\d+) of (\d+)""")
-    private val SPEED_REGEX = Regex("""\bat\s+(\d+(?:\.\d+)?\s?[KMGT]?i?B/s)""")
-    private val FFMPEG_TIME_REGEX = Regex("""time=(\d+):(\d{2}):(\d{2})""")
 
     private lateinit var app: Context
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -64,13 +61,7 @@ object DownloadManager {
     val queue: StateFlow<List<String>> = waitQueue.asStateFlow()
 
     /** Navbatdagi yuklashni boshqa o'ringa o'tkazadi (sudrab tartiblash uchun). */
-    fun moveInQueue(id: String, toIndex: Int) = waitQueue.update { list ->
-        if (id !in list) return@update list
-        val m = list.toMutableList()
-        m.remove(id)
-        m.add(toIndex.coerceIn(0, m.size), id)
-        m
-    }
+    fun moveInQueue(id: String, toIndex: Int) = waitQueue.update { moveInList(it, id, toIndex) }
 
     /** Yuklashni navbatning eng boshiga olib chiqadi: bo'sh joy chiqishi bilan birinchi bo'lib yuklanadi. */
     fun moveToFront(id: String) = moveInQueue(id, 0)
@@ -419,25 +410,22 @@ object DownloadManager {
                 YoutubeDL.getInstance().execute(buildRequest(item, dir, s), id) { percent, eta, line ->
                     EngineLog.add(line)
                     if ("already been recorded in the archive" in line) skipped++
-                    ITEM_REGEX.find(line)?.let {
-                        index = it.groupValues[1].toInt()
-                        total = it.groupValues[2].toInt()
+                    ProgressParser.playlistItem(line)?.let { (i, t) ->
+                        index = i
+                        total = t
                     }
-                    SPEED_REGEX.find(line)?.let { speed = it.groupValues[1].replace("iB", "B") }
+                    ProgressParser.speed(line)?.let { speed = it }
                     // Qismni yuklashda yt-dlp foiz bermaydi: ffmpeg "time=00:01:20" qatoridan hisoblanadi
                     if (item.sectionStart != null && item.sectionEnd != null) {
-                        FFMPEG_TIME_REGEX.find(line)?.let {
-                            val (h, m, sec) = it.destructured
-                            val done = h.toLong() * 3600 + m.toLong() * 60 + sec.toLong()
-                            val len = (item.sectionEnd - item.sectionStart).coerceAtLeast(1L)
-                            val p = (done.toFloat() / len).coerceIn(0f, 0.99f)
+                        ProgressParser.ffmpegSeconds(line)?.let { done ->
+                            val p = ProgressParser.sectionProgress(done, item.sectionStart, item.sectionEnd)
                             mutate(id) { cur -> cur.copy(progress = maxOf(cur.progress, p), detail = "Qism yuklanmoqda…") }
                         }
                     }
                     val nowMs = android.os.SystemClock.elapsedRealtime()
                     if (percent >= 0f && (nowMs - lastUiMs >= UI_INTERVAL_MS || percent >= 100f)) {
                         lastUiMs = nowMs
-                        val overall = if (total > 1) ((index - 1) + percent / 100f) / total else percent / 100f
+                        val overall = ProgressParser.overall(index, total, percent)
                         val parts = buildList {
                             if (total > 1) add("$index/$total")
                             speed?.let { add(it) }
