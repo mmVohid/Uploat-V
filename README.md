@@ -54,32 +54,32 @@ Yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama va ro'yxatdan o'ti
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/zap.svg" width="28" height="28" alt=""></td>
     <td width="220" valign="middle"><b>Bir bosishda</b></td>
-    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Havolani ulashing, qolganini ilova qiladi: botga yozish ham, navbat kutish ham yo'q</td>
+    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Havolani ulashing, tamom. Botga yozish ham, navbat kutish ham yo'q</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/ban.svg" width="28" height="28" alt=""></td>
-    <td width="220" valign="middle"><b>Reklamasiz va hisobsiz</b></td>
-    <td valign="middle">Banner ham, obuna ham, ro'yxatdan o'tish ham yo'q</td>
+    <td width="220" valign="middle"><b>Reklamasiz</b></td>
+    <td valign="middle">Reklama ham, obuna ham, ro'yxatdan o'tish ham yo'q</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/lock.svg" width="28" height="28" alt=""></td>
     <td width="220" valign="middle"><b>Havolangiz sizda qoladi</b></td>
-    <td valign="middle">Havola faqat videoning o'z saytiga boradi, hech kimga yuborilmaydi</td>
+    <td valign="middle">Havola faqat video saytiga boradi, boshqa hech kimga emas</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/clapperboard.svg" width="28" height="28" alt=""></td>
-    <td width="220" valign="middle"><b>O'zingiz tanlaysiz</b></td>
-    <td valign="middle">Video sifati (360p dan 1080p gacha) yoki faqat musiqa (MP3). Fayl hajmi oldindan ko'rinadi</td>
+    <td width="220" valign="middle"><b>Siz tanlaysiz</b></td>
+    <td valign="middle">Video sifatini yoki faqat musiqani (MP3) tanlaysiz</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/refresh-cw.svg" width="28" height="28" alt=""></td>
     <td width="220" valign="middle"><b>Buzilib qolmaydi</b></td>
-    <td valign="middle">Sayt o'zgarib yuklash to'xtasa, yt-dlp ni ilovaning o'zida yangilaysiz</td>
+    <td valign="middle">Yuklash to'xtab qolsa, ilovaning o'zida bir bosishda yangilaysiz</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/code-xml.svg" width="28" height="28" alt=""></td>
-    <td width="220" valign="middle"><b>Ochiq va tekshiriladigan</b></td>
-    <td valign="middle">Butun kod shu repoda (GPL-3.0), yashirin narsa yo'q</td>
+    <td width="220" valign="middle"><b>Ochiq kod</b></td>
+    <td valign="middle">Kod hammaga ochiq, yashirin narsa yo'q</td>
   </tr>
 </table>
 
