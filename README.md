@@ -42,33 +42,38 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 >
 > **Talab:** Android 10 yoki yangisi, arm64 telefon (deyarli hamma zamonaviy telefonlar).
 
-## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port
+## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port'dan foydalanish kerak?
 
 <table width="100%">
   <tr>
-    <td width="56" align="center" valign="middle"><img src="docs/icons/ban.svg" width="28" height="28" alt=""></td>
-    <td width="190" valign="middle"><b>Reklamasiz</b></td>
-    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Banner ham, obuna ham, majburiy hisob ham yo'q</td>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/zap.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Bir bosishda</b></td>
+    <td valign="middle"><img align="right" width="880" height="1" src="docs/pixel.png" alt="">Havolani ulashing, qolganini ilova qiladi: botga yozish ham, navbat kutish ham yo'q</td>
   </tr>
   <tr>
-    <td width="56" align="center" valign="middle"><img src="docs/icons/code-xml.svg" width="28" height="28" alt=""></td>
-    <td width="190" valign="middle"><b>Ochiq kod</b></td>
-    <td valign="middle">Butun kod shu repoda, GPL-3.0</td>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/ban.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Reklamasiz va hisobsiz</b></td>
+    <td valign="middle">Banner ham, obuna ham, ro'yxatdan o'tish ham yo'q</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/lock.svg" width="28" height="28" alt=""></td>
-    <td width="190" valign="middle"><b>Maxfiy</b></td>
-    <td valign="middle">Hech narsa muallif serveriga yuborilmaydi</td>
+    <td width="220" valign="middle"><b>Havolangiz sizda qoladi</b></td>
+    <td valign="middle">Havola faqat videoning o'z saytiga boradi, hech kimga yuborilmaydi</td>
+  </tr>
+  <tr>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/clapperboard.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>O'zingiz tanlaysiz</b></td>
+    <td valign="middle">Video sifati (360p dan 1080p gacha) yoki faqat musiqa (MP3). Fayl hajmi oldindan ko'rinadi</td>
   </tr>
   <tr>
     <td width="56" align="center" valign="middle"><img src="docs/icons/refresh-cw.svg" width="28" height="28" alt=""></td>
-    <td width="190" valign="middle"><b>Doim ishlaydi</b></td>
-    <td valign="middle">Sayt o'zgarib yuklash buzilsa, yt-dlp ni ilovaning o'zida yangilaysiz</td>
+    <td width="220" valign="middle"><b>Buzilib qolmaydi</b></td>
+    <td valign="middle">Sayt o'zgarib yuklash to'xtasa, yt-dlp ni ilovaning o'zida yangilaysiz</td>
   </tr>
   <tr>
-    <td width="56" align="center" valign="middle"><img src="docs/icons/zap.svg" width="28" height="28" alt=""></td>
-    <td width="190" valign="middle"><b>Tez</b></td>
-    <td valign="middle">Boshqa ilovadan «Ulashish» orqali bir bosishda yuklanadi</td>
+    <td width="56" align="center" valign="middle"><img src="docs/icons/code-xml.svg" width="28" height="28" alt=""></td>
+    <td width="220" valign="middle"><b>Ochiq va tekshiriladigan</b></td>
+    <td valign="middle">Butun kod shu repoda (GPL-3.0), yashirin narsa yo'q</td>
   </tr>
 </table>
 
