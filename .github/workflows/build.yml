@@ -87,10 +87,25 @@ jobs:
         run: |
           TAG="v$VERSION_NAME"
           # GitHub yuklashda vaqti-vaqti bilan xato beradi (APK katta): 3 marta urinadi
+          # Reliz matni: CHANGELOG.md dagi shu versiya bo'limi + APK'ning SHA-256 qiymati
+          SHA=$(sha256sum V-Port.apk | cut -d' ' -f1)
+          awk -v v="$VERSION_NAME" '
+            $0 ~ "^## Versiya " v "( |$)" { on=1; next }
+            on && /^## / { exit }
+            on { print }
+          ' CHANGELOG.md | sed -e '/./,$!d' > "$RUNNER_TEMP/notes.md"
+          [ -s "$RUNNER_TEMP/notes.md" ] || echo "Barqaror versiya $VERSION_NAME." > "$RUNNER_TEMP/notes.md"
+          {
+            echo
+            echo "---"
+            echo "**V-Port.apk SHA-256:** \`$SHA\`"
+            echo
+            echo "Commit: ${GITHUB_SHA::7}. Imzoni tekshirish: README → «APK rasmiy ekanini qanday tekshiraman»."
+          } >> "$RUNNER_TEMP/notes.md"
           for i in 1 2 3; do
             if gh release create "$TAG" V-Port.apk --latest --target "$GITHUB_SHA" \
                  --title "V-Port $VERSION_NAME" \
-                 --notes "Barqaror versiya $VERSION_NAME. Commit: ${GITHUB_SHA::7}"; then
+                 --notes-file "$RUNNER_TEMP/notes.md"; then
               exit 0
             fi
             echo "Urinish $i muvaffaqiyatsiz, qayta urinaman"
