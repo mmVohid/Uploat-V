@@ -77,6 +77,7 @@ object EngineUpdater {
                 updateDirect(context, repo)
             } catch (e: Throwable) {
                 if (e is CancellationException) throw e
+                runCatching { ErrorLog.add("yt-dlp yangilash", errorReport(e)) }
                 UpdateResult("Yangilab bo'lmadi: ${reason(e)}", ok = false, updated = false)
             }
         }
@@ -248,6 +249,13 @@ object EngineUpdater {
 
     private fun reason(e: Throwable): String = when (e) {
         is UnknownHostException -> "GitHub'ga ulanib bo'lmadi (internet yoki DNS)"
-        else -> "${e::class.simpleName}: ${e.message.orEmpty()}".trim().take(140)
+        else -> {
+            val chain = generateSequence(e) { t -> t.cause?.takeIf { it !== t } }.take(4).toList()
+            val kinds = chain.joinToString(" ← ") { t ->
+                t.javaClass.simpleName + t.message?.trim()?.takeIf { it.isNotEmpty() }?.let { ": ${it.take(100)}" }.orEmpty()
+            }
+            val at = chain.last().stackTrace.firstOrNull()?.let { " @ ${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }.orEmpty()
+            (kinds + at).take(320)
+        }
     }
 }

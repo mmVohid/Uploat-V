@@ -45,6 +45,7 @@ class VPortApp : Application() {
                 FFmpeg.getInstance().init(this@VPortApp)
                 engineReady.complete(Unit)
             } catch (e: Throwable) {
+                runCatching { uz.vohid.vport.download.ErrorLog.add("yt-dlp dvigateli ishga tushmadi", uz.vohid.vport.download.errorReport(e)) }
                 engineReady.completeExceptionally(e)
                 return@launch
             }
