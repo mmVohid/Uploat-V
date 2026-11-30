@@ -15,22 +15,6 @@ Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 <a href="../../releases/latest"><img alt="Versiya" width="120" src="https://img.shields.io/github/v/release/mmVohid/V-Port?style=flat-square&label=versiya&color=3B82F6"></a>
 </div>
 
-
-<details>
-<summary><b>APK haqiqiyligini tekshirish</b></summary>
-
-<br>
-
-Rasmiy relizlar doimiy kalit bilan imzolangan. Imzo barmoq izi (SHA-256):
-
-```
-CD:2D:5B:34:FD:78:C5:77:71:EC:37:63:94:63:0F:55:DC:0F:56:72:89:E3:90:57:CC:EC:89:A8:78:FD:BD:FD
-```
-
-Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqsa, bu rasmiy APK emas, o'rnatmang.
-
-</details>
-
 <details>
 <summary><b>Qanday muammoni hal qiladi?</b></summary>
 
@@ -197,6 +181,21 @@ Ishonmasangiz, tekshirib ko'ring: kod ochiq, ilova so'raydigan ruxsatlar [`Andro
 <br>
 
 Muallif Vohid ilovani o'zi uchun yaratgan va reklama yoki ma'lumot sotib daromad olmaydi. Serveri ham yo'q, shuning uchun xarajat ham yo'q. Yuklashni ochiq kodli [yt-dlp](https://github.com/yt-dlp/yt-dlp) bajaradi. Yoqsa, repoga Star bosing yoki do'stlaringizga ayting.
+
+</details>
+
+<details>
+<summary><b>APK rasmiy ekanini qanday tekshiraman</b></summary>
+
+<br>
+
+Rasmiy relizlar doimiy kalit bilan imzolangan. Imzo barmoq izi (SHA-256):
+
+```
+CD:2D:5B:34:FD:78:C5:77:71:EC:37:63:94:63:0F:55:DC:0F:56:72:89:E3:90:57:CC:EC:89:A8:78:FD:BD:FD
+```
+
+Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqsa, bu rasmiy APK emas, o'rnatmang.
 
 </details>
 
