@@ -31,16 +31,16 @@ Tekshirish: `apksigner verify --print-certs V-Port.apk`. Boshqa barmoq izi chiqs
 
 </details>
 
-> **Qanday muammoni hal qiladi?**
-> Ijtimoiy tarmoqdagi yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama ko'p va ro'yxatdan o'tish so'raladi. Telegram botlar esa obuna bo'lishni, navbat kutishni talab qiladi, katta faylni yuklamaydi va havolangizni bot egasi ko'radi.
+> Qanday muammoni hal qiladi?
+> Yoqqan videoni telefonga saqlash oson emas. Saytlarda reklama va ro'yxatdan o'tish bor. Telegram botlarda obuna, navbat va fayl hajmi cheklovi bor, havolangizni esa bot egasi ko'radi.
 >
-> **V-Port buni oddiy qiladi.** Havolani ulashasiz, video yoki musiqa (MP3) telefoningizga tushadi. Reklama yo'q, ro'yxatdan o'tish yo'q, havolangiz hech kimga yuborilmaydi.
+> V-Port buni oddiy qiladi. Havolani ulashasiz, video yoki MP3 telefoningizga tushadi. Reklama yo'q, ro'yxatdan o'tish yo'q, havolangiz hech kimga yuborilmaydi.
 >
-> **Nega bu loyiha bepul** Muallif Muhammadamin (Vohid) bu muammodan o'zi zerikkan. Boshqa ilovalarda unga kerakli imkoniyatlar yo'q edi, shuning uchun o'ziga mos, telefonda mustaqil ishlaydigan ilovani o'zi yaratdi. Reklama yoki ma'lumot sotib daromad olinmaydi.
+> Nega bepul? Muallif Muhammadamin (Vohid) bu muammodan zerikib, o'ziga kerakli imkoniyatlari bor ilovani o'zi yaratdi. Reklama ham, ma'lumot sotish ham yo'q, shuning uchun pul so'ralmaydi.
 >
-> **Hammasi o'zingizniki.** Internet ham, telefon xotirasi ham, yuklangan fayllar ham sizniki. V-Port telefon zaryadkasining simiga o'xshaydi: tokni o'tkazib turadi, qolgan hamma narsa o'zingizniki.
+> Hammasi o'zingizniki. Internet ham, xotira ham, fayllar ham sizniki. V-Port telefon zaryadkasining simiga o'xshaydi: tokni o'tkazadi, qolgani o'zingizniki.
 >
-> **Talab:** Android 10 yoki yangisi, arm64 telefon (deyarli hamma zamonaviy telefonlar).
+> Talab: Android 10 yoki yangisi, arm64 telefon.
 
 ## <img src="docs/icons/sparkles.svg" width="26" height="26" alt=""> Nega V-Port'dan foydalanish kerak?
 
