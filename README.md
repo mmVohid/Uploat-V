@@ -104,7 +104,6 @@ Android 10+ orqa fondagi ilovaga buferni o'qishga ruxsat bermaydi, shu sabab xav
 
 **Cheklovlar bormi?**
 - APK hajmi taxminan 80 MB: ichida yt-dlp va ffmpeg bor.
-- Faqat arm64 qurilmalar (deyarli barcha zamonaviy telefonlar) va Android 10 yoki yangisi.
 - Instagram kabi saytlar ba'zan kirishni talab qiladi (Sozlamalar → Cookies). Saytlar o'zgarib turgani uchun ba'zan yt-dlp yangilanishini kutish kerak.
 - Audio faqat MP3 ko'rinishida yuklanadi.
 - Play Market'da yo'q: yangi versiya chiqsa «Ilova haqida» da yangilash kartasi chiqadi yoki APK'ni Releases'dan yuklaysiz.
@@ -120,11 +119,6 @@ Android 10+ orqa fondagi ilovaga buferni o'qishga ruxsat bermaydi, shu sabab xav
 - Internet faqat videoni yuklash uchun (siz bergan havola va uning sayti) hamda yt-dlp va ilova yangilanishini GitHub'dan tekshirish uchun ishlatiladi.
 - Cookie, tarix va sozlamalar faqat telefoningizda saqlanadi. Xato jurnalini siz o'zingiz xohlasangiz yuborasiz.
 - Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopib qo'yish mumkin.
-- Rasmiy APK imzosi quyida «APK haqiqiyligini tekshirish» bo'limida.
-
-## Tillar
-
-O'zbekcha (mavjud) · English (tez orada)
 
 ## O'rnatish
 
@@ -132,7 +126,7 @@ O'zbekcha (mavjud) · English (tez orada)
 2. APK'ni oching va «Noma'lum manbalardan o'rnatish» ruxsatini bering.
 3. Birinchi ochilganda ilova bildirishnoma va xotira ruxsatlarini so'raydi.
 
-Talablar: Android 10 va undan yuqori, arm64 qurilma.
+Talablar: Android 10 va undan yuqori, arm64 qurilma (deyarli barcha zamonaviy telefonlar).
 
 <details>
 <summary><b>APK haqiqiyligini tekshirish</b></summary>
